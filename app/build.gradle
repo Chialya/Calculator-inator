@@ -14,7 +14,16 @@ android {
 
     signingConfigs {
         release {
-            if (rootProject.file("secure.properties").exists()) {
+            def keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+            if (keystorePath && file(keystorePath).exists()) {
+                // CI: Keystore kommt aus dem Secret DSK_SIGNING (siehe .github/workflows/android.yml),
+                // Passwörter/Alias ebenfalls aus Secrets/Workflow, nie hier im Repo ablegen.
+                storeFile file(keystorePath)
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+            } else if (rootProject.file("secure.properties").exists()) {
+                // Lokaler Fallback fuer Builds ausserhalb der CI.
                 Properties props = new Properties()
                 props.load(new FileInputStream(rootProject.file("secure.properties")))
 
@@ -33,7 +42,8 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            if (rootProject.file("secure.properties").exists()) {
+            def keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+            if ((keystorePath && file(keystorePath).exists()) || rootProject.file("secure.properties").exists()) {
                 signingConfig signingConfigs.release
             }
         }
