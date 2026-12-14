@@ -38,10 +38,15 @@ jobs:
     - name: Build-Log in Job-Zusammenfassung
       if: failure()
       run: |
+        set +e
         {
           echo '### Build fehlgeschlagen – letzte 200 Zeilen'
           echo '```'
-          tail -n 200 build.log
+          if [ -f build.log ]; then
+            tail -n 200 build.log
+          else
+            echo "Kein build.log vorhanden - der Fehlschlag ist vor dem Schritt \"Build with Gradle\" aufgetreten (z. B. beim Checkout oder bei Setup-Java)."
+          fi
           echo '```'
         } >> "$GITHUB_STEP_SUMMARY"
 
@@ -49,10 +54,21 @@ jobs:
     # Dieser Branch ist NICHT in "on: push" eingetragen, löst also keinen neuen Lauf aus.
     # Der Inhalt ist als rohe Datei ohne GitHub-Login lesbar, z. B. über
     # https://raw.githubusercontent.com/<owner>/<repo>/ci-logs/ci-last-error.log
+    #
+    # Wichtig: "set +e" steht bewusst ganz oben. Ohne das bricht die Standard-Shell
+    # von GitHub Actions (läuft mit "-e", d. h. erster Fehler beendet das Skript sofort)
+    # genau dann ab, wenn build.log fehlt (Fehlschlag vor dem Gradle-Build) - und dann
+    # würde auch "git push" nie ausgeführt, der ci-logs-Branch bliebe veraltet stehen.
     - name: Build-Fehler auf ci-logs committen
       if: failure()
       run: |
-        tail -n 200 build.log > ci-last-error.log
+        set +e
+
+        if [ -f build.log ]; then
+          tail -n 200 build.log > ci-last-error.log
+        else
+          echo "Kein build.log vorhanden - der Fehlschlag ist vor dem Schritt \"Build with Gradle\" aufgetreten (z. B. beim Checkout oder bei Setup-Java). Die genaue Fehlermeldung steht nur im Job-Log in der GitHub-Oberfläche." > ci-last-error.log
+        fi
         {
           echo ""
           echo "---"
@@ -64,18 +80,14 @@ jobs:
         git config user.name "github-actions[bot]"
         git config user.email "github-actions[bot]@users.noreply.github.com"
 
-        git fetch origin ci-logs || true
+        git fetch origin ci-logs
         if git show-ref --verify --quiet refs/remotes/origin/ci-logs; then
           git checkout -B ci-logs origin/ci-logs
         else
           git checkout --orphan ci-logs
-          git rm -rf . >/dev/null 2>&1 || true
+          git rm -rf . >/dev/null 2>&1
         fi
 
-        cp /dev/null /tmp/placeholder 2>/dev/null || true
-        mkdir -p "$(dirname ci-last-error.log)" 2>/dev/null || true
-        git checkout main -- ci-last-error.log 2>/dev/null || true
-        # ci-last-error.log liegt bereits im Arbeitsverzeichnis (siehe oben)
         git add ci-last-error.log
-        git commit -m "CI-Fehlerbericht für $GITHUB_SHA" || echo "nichts zu committen"
+        git commit -m "CI-Fehlerbericht für $GITHUB_SHA"
         git push origin ci-logs
