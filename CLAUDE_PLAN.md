@@ -16,11 +16,12 @@ App auf den neuesten Stand bringen und für Android 17 (API 37) fit machen. Fork
 - Kursdienst: **Frankfurter v1** (`api.frankfurter.dev/v1/latest`, ohne Schlüssel, kostenlos, Open Source; Referenzkurse, kein Live-Handel). Grundentscheidung 14.12.2026, am selben Tag präzisiert: **v1 statt v2** gewählt, weil v1 fast dasselbe Antwortformat wie bisher liefert (`{base, date, rates}`-Objekt) und daher kaum Codeänderungen braucht. v2 (`/v2/rates`) liefert stattdessen ein Array einzelner Datensätze (`{date, base, quote, rate}`) ohne `rates`-Objekt und hätte Modell und Deserializer größer umgebaut. v1 ist laut Frankfurter-Doku nicht abgeschaltet, nur „deprecated zugunsten v2, bleibt aber unbegrenzt verfügbar“. Kurse bleiben lokal gespeichert (Offline-Betrieb). Neben dem Ergebnis ein Hinweis „Kurse: Frankfurter“ (erwünscht, nicht Pflicht).
 
 ## Aktueller Zustand (14.12.2026)
-- CI zuletzt grün (Commit `45d2f60`, Lauf #11). Seither zwei weitere Commits gepusht, CI-Lauf dazu noch nicht bestätigt: `1b290b0e` (A3, APK-Artifact) und `0745ab14` (B5, EUR-Fix).
+- CI zuletzt grün (Commit `45d2f60`, Lauf #11). Seither drei weitere Commits gepusht, CI-Lauf dazu noch nicht bestätigt: `1b290b0e` (A3, APK-Artifact), `0745ab14` (B5, EUR-Fix), `826d55b5` (B4, Quellenlink).
 - **Gerätetest B3/B4 durchgeführt (14.12.2026):** App startet, stürzt nicht ab, Umrechnung funktioniert (1 USD → 1,43 CAD). Dabei zwei neue Fehler gefunden:
-  - **EUR fehlte in der Währungsliste** – Ursache: fehlender `base`-Parameter beim API-Aufruf, Frankfurter nimmt dann EUR als Basis, Basiswährung erscheint nie in `rates`. **B5 jetzt im Code behoben** (Commit `0745ab14`): Basiswährung wird zusätzlich mit Kurs 1.0 gespeichert. Noch nicht per CI/Gerät getestet.
-  - **Anzeige von Position 2 rutscht teils unter den Swap-Button** – rein optischer Fehler, auf Wunsch des Nutzers nicht sofort behoben, auf Feature-/Fehler-Liste (Schritt F1).
-- Noch offen: B4-Rest (Quellenhinweis „Kurse: Frankfurter“, Offline-/Fehlerfall-UI). Toolchain und Zielplattform sonst auf Stand Mai 2023 (SDK 33, Schritt C/D).
+  - **EUR fehlte in der Währungsliste** – im Code behoben (B5, Commit `0745ab14`), noch nicht per CI/Gerät getestet.
+  - **Anzeige von Position 2 rutscht teils unter den Swap-Button** – rein optischer Fehler, auf Feature-/Fehler-Liste (Schritt F1), nicht behoben.
+- **B4, Quellenhinweis (Teil 1):** In Einstellungen → Über stand noch ein Menüpunkt „Currency API Used“, der auf die alte API `exchangerate.host` verlinkte (Rest aus der Zeit vor B2). Link auf `https://www.frankfurter.dev/` korrigiert (Commit `826d55b5`). Noch offen: Hinweis direkt neben dem Umrechnungsergebnis (laut Entscheidung gewünscht, aber nicht Pflicht) sowie Offline-/Fehlerfall-Verhalten in der UI (aktuell: bei fehlgeschlagenem Abruf passiert in der UI nichts Sichtbares außer dass die Ladeanzeige verschwindet – keine Fehlermeldung).
+- Toolchain und Zielplattform sonst auf Stand Mai 2023 (SDK 33, Schritt C/D).
 
 ## Schritte
 Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
@@ -33,9 +34,9 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 ### B. Währungsrechner reparieren (eigentlicher Funktionsfehler)
 - ☑ B1 Kursdienst gewählt: Frankfurter v1 (siehe Entscheidungen).
 - ☑ B2 Basis-URL in `Data.kt` auf `https://api.frankfurter.dev/v1/` umgestellt. CI grün (Commit `367e4fe`), vom Nutzer bestätigt.
-- ☑ B3 Fehler behoben: Absturz bei Fehlerantwort, falsches Datumsformat. CI grün (Commit `45d2f60`, Lauf #11), **per Gerätetest bestätigt** (14.12.2026): App stürzt nicht ab, Umrechnung liefert ein Ergebnis.
-- ◐ B4 Offline-Verhalten und Fehlermeldung prüfen; Quellenhinweis anzeigen. Grundfunktion per Gerätetest ok, Rest offen – **nächster Schritt**.
-- ◐ B5 EUR fehlte in der Liste, weil der API-Aufruf keine Basiswährung angibt. Im Code behoben (Commit `0745ab14`): Basiswährung zusätzlich mit Kurs `1.0` gespeichert. Noch nicht per CI/Gerät getestet.
+- ☑ B3 Fehler behoben: Absturz bei Fehlerantwort, falsches Datumsformat. CI grün (Commit `45d2f60`, Lauf #11), per Gerätetest bestätigt (14.12.2026).
+- ◐ B4 Quellenhinweis Teil 1 (alter API-Link in Einstellungen korrigiert, Commit `826d55b5`) erledigt. Noch offen: Hinweis neben dem Ergebnis, Offline-/Fehlerfall-UI.
+- ◐ B5 EUR-Fix im Code umgesetzt (Commit `0745ab14`). Noch nicht per CI/Gerät getestet.
 
 ### C. Toolchain schrittweise (je Schritt ein Build)
 - ☐ C1 Gradle-Wrapper + Android-Gradle-Plugin auf aktuelle stabile Version. Dabei auch `actions/checkout` und `actions/setup-java` im CI-Workflow auf aktuelle Version heben (derzeit `@v3`).
@@ -71,3 +72,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 14.12.2026 | Gerätetest: App stürzt nicht ab, Umrechnung funktioniert (1 USD → 1,43 CAD). Zwei neue Fehler gefunden: EUR fehlt (B5), Position-2-Anzeige rutscht (F1) | – | – | teilweise erfolgreich |
 | 14.12.2026 | A3 CI lädt Debug-APK als Artifact hoch | `1b290b0e` | offen | – |
 | 14.12.2026 | B5 EUR-Fix: Basiswährung zusätzlich mit Kurs 1.0 gespeichert | `0745ab14` | offen | – |
+| 14.12.2026 | B4 Teil 1: veralteten API-Link in Einstellungen auf Frankfurter korrigiert | `826d55b5` | offen | – |
