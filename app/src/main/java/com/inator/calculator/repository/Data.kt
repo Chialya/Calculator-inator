@@ -47,6 +47,10 @@ class Data(context: Context) {
             currency.rates?.forEach {
                 putFloat(it.code, it.value)
             }
+            // Die Basiswaehrung selbst liefert Frankfurter nicht in "rates" (ihr Kurs zu sich
+            // selbst waere immer 1.0), deshalb fehlte sie bisher in der Auswahlliste (z. B. EUR,
+            // da kein "base"-Parameter gesetzt ist und Frankfurter dann EUR als Basis nimmt).
+            currency.base?.let { base -> putFloat(base, 1f) }
         }
     }
 
