@@ -5,6 +5,12 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'Release-APK veröffentlichen (GitHub Release + F-Droid-Index anstoßen)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -127,3 +133,58 @@ jobs:
         git add ci-last-error.log
         git commit -m "CI-Fehlerbericht für $GITHUB_SHA"
         git push origin ci-logs
+
+  # Läuft nur, wenn der Nutzer es ausdrücklich erlaubt: entweder manuell über
+  # "Run workflow" mit angehaktem "release", oder über einen Push, dessen
+  # Commit-Nachricht "[publish-release]" enthält. Veröffentlicht dieselbe
+  # signierte Release-APK aus dem build-Job als GitHub-Release in diesem
+  # Repository UND im Repository FDroid-Repository und stößt dort per
+  # repository_dispatch die Aktualisierung des F-Droid-Index an.
+  publish-release:
+    name: Release veröffentlichen und F-Droid-Index anstoßen
+    needs: build
+    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.release) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publish-release]')) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Signierte Release-APK herunterladen
+        uses: actions/download-artifact@v4
+        with:
+          name: release-apk
+          path: apk
+
+      - name: Release in Calculator-inator und FDroid-Repository veröffentlichen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FDROID_REPO_TOKEN: ${{ secrets.FDROID_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN"
+          test -n "$FDROID_REPO_TOKEN" || { echo "GitHub Secret FDROID_REPO_TOKEN fehlt."; exit 1; }
+
+          APK=$(find apk -maxdepth 1 -name '*.apk' -print -quit)
+          test -n "$APK" || { echo "Keine Release-APK im Artifact gefunden."; exit 1; }
+          RELEASE_APK="calculator-inator-${{ github.run_number }}.apk"
+          mv "$APK" "$RELEASE_APK"
+
+          TAG="calculator-inator-build-${{ github.run_number }}"
+          TITLE="Calculator-inator – Build ${{ github.run_number }}"
+          NOTES="Calculator-inator: Android-Taschenrechner mit Einheiten- und Währungsumrechner. Zum Installieren die APK herunterladen und öffnen."
+
+          GH_TOKEN="$GH_TOKEN" gh release create "$TAG" "$RELEASE_APK" \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --title "$TITLE" \
+            --notes "$NOTES"
+
+          GH_TOKEN="$FDROID_REPO_TOKEN" gh release create "$TAG" "$RELEASE_APK" \
+            --repo Chialya/FDroid-Repository \
+            --title "$TITLE" \
+            --notes "$NOTES"
+
+          GH_TOKEN="$FDROID_REPO_TOKEN" gh api --method POST repos/Chialya/FDroid-Repository/dispatches \
+            -f event_type=calculator-inator-apk-ready \
+            -F client_payload[tag]="$TAG"
+          echo "Calculator-inator-APK in beiden Repositories veröffentlicht; F-Droid-Indexierung angestoßen."
