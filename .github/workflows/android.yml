@@ -1,5 +1,6 @@
 name: Android CI
 
+# Lauf erneut ausgelöst, um die neue Job-Zusammenfassung zu testen
 on:
   push:
     branches: [ main ]
