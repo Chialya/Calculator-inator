@@ -70,9 +70,16 @@ class Data(context: Context) {
 
         call.enqueue(object : Callback<Currency?> {
             override fun onResponse(call: Call<Currency?>, response: Response<Currency?>) {
-                saveExchangeRates(response.body()!!)
-                isFetching.postValue(false)
-                doOnComplete(true)
+                // Vorher: response.body()!! ohne Pruefung -> Absturz bei Fehlerantwort oder leerem Body.
+                val currency = response.body()
+                if (response.isSuccessful && currency != null) {
+                    saveExchangeRates(currency)
+                    isFetching.postValue(false)
+                    doOnComplete(true)
+                } else {
+                    isFetching.postValue(false)
+                    doOnComplete(false)
+                }
             }
 
             override fun onFailure(call: Call<Currency?>, t: Throwable) {
@@ -93,7 +100,8 @@ class Data(context: Context) {
             Currency(
                 true,
                 preferenceRates.getString("_base", null)!!,
-                SimpleDateFormat("yyyy-MM-DD", Locale.getDefault()).parse(
+                // Vorher: "yyyy-MM-DD" (DD = Tag im Jahr) statt "yyyy-MM-dd" (Tag im Monat) -> falsches Datum.
+                SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).parse(
                     preferenceRates.getString(
                         "_date",
                         null
