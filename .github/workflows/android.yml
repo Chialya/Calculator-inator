@@ -23,4 +23,14 @@ jobs:
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
     - name: Build with Gradle
-      run: ./gradlew build
+      shell: bash
+      run: ./gradlew build 2>&1 | tee build.log
+    - name: Build-Log in Summary (letzte 200 Zeilen)
+      if: failure()
+      run: |
+        {
+          echo '### Build fehlgeschlagen – letzte 200 Zeilen'
+          echo '```'
+          tail -n 200 build.log
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
