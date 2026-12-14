@@ -12,6 +12,9 @@ App auf den neuesten Stand bringen und für Android 17 (API 37) fit machen. Fork
 - Versionsnummern von Bibliotheken vor dem jeweiligen Schritt per Suche prüfen, nicht aus dem Gedächtnis setzen.
 - Kommunikation: Deutsch, knapp, Alltagssprache. MD-Dateien kurz halten, Veraltetes ersetzen statt anhängen.
 
+## Entscheidungen
+- Kursdienst: **Frankfurter** (`api.frankfurter.dev`, ohne Schlüssel, kostenlos, Open Source; Referenzkurse, kein Live-Handel). Entschieden 14.12.2026. Optional später `open.er-api.com` als zweite Quelle (Bedingungen vorher prüfen). Kurse bleiben lokal gespeichert (Offline-Betrieb). Neben dem Ergebnis ein Hinweis „Kurse: Frankfurter“ (erwünscht, nicht Pflicht).
+
 ## Aktueller Zustand (14.12.2026)
 - Analyse abgeschlossen, nichts am App-Code geändert (siehe `CLAUDE_WISSEN.md`).
 - Zwei Hauptprobleme: (1) Währungsumrechnung hängt an `exchangerate.host`, das inzwischen einen Zugangsschlüssel verlangt → vermutlich kaputt. (2) Toolchain und Zielplattform auf Stand Mai 2023 (SDK 33).
@@ -25,10 +28,10 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☐ A2 Nur den Workflow reparieren: JDK 17, `checkout`/`setup-java` auf aktuelle Version, Java-Toolchain im `app/build.gradle` auf 17. Ziel: Build grün mit unverändertem Code.
 
 ### B. Währungsrechner reparieren (eigentlicher Funktionsfehler)
-- ☐ B1 Neuen Kursdienst wählen (Nutzerentscheid): ohne Schlüssel, kostenlos, HTTPS, Lizenz prüfen. Kandidaten per Suche prüfen.
-- ☐ B2 Schnittstelle und Antwortmodell (`JsonPlaceholderApi`, `CurrencyDeserializer`, `Currency`) auf den neuen Dienst umstellen.
+- ☑ B1 Kursdienst gewählt: Frankfurter (siehe Entscheidungen).
+- ☐ B2 Aktuelles Antwortformat von Frankfurter (v2 `/v2/rates` mit Basiswährung) ansehen, dann Schnittstelle und Antwortmodell (`JsonPlaceholderApi`, `CurrencyDeserializer`, `Currency`, Basis-URL in `Data.kt`) umstellen.
 - ☐ B3 Fehler beheben: `response.body()!!` ohne Prüfung (Absturz bei Fehlerantwort); Datumsformat beim Lesen `yyyy-MM-DD` statt `yyyy-MM-dd`.
-- ☐ B4 Offline-Verhalten und Fehlermeldung prüfen; Gerätetest.
+- ☐ B4 Offline-Verhalten und Fehlermeldung prüfen; Quellenhinweis anzeigen; Gerätetest.
 
 ### C. Toolchain schrittweise (je Schritt ein Build)
 - ☐ C1 Gradle-Wrapper + Android-Gradle-Plugin auf aktuelle stabile Version.
@@ -53,3 +56,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | Datum | Punkt | Commit | Build | Gerätetest |
 |---|---|---|---|---|
 | 14.12.2026 | Analyse Android 17, Dateien angelegt, Plan erstellt | – | – | – |
+| 14.12.2026 | B1 Kursdienst Frankfurter gewählt | – | – | – |
