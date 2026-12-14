@@ -10,7 +10,7 @@ App auf den neuesten Stand bringen und für Android 17 (API 37) fit machen. Fork
 - Kleine Schritte: pro Schritt ein Commit und ein CI-Lauf. Jeder Schritt nur nach Freigabe des Nutzers; danach diese Datei aktualisieren.
 - Chat kann nichts bauen oder testen: Erfolg erst melden, wenn der Nutzer den grünen CI-Lauf oder den Gerätetest bestätigt hat.
 - Versionsnummern von Bibliotheken vor dem jeweiligen Schritt per Suche prüfen, nicht aus dem Gedächtnis setzen.
-- Kommunikation: Deutsch, knapp, Alltagssprache. MD-Dateien kurz halten, Veraltetes ersetzen statt anhängen.
+- Kommunikation: Deutsch, knapp, Alltagssprache, einfach erklären. Dem Nutzer immer präzise sagen, wenn er selbst etwas tun soll. MD-Dateien kurz halten, Veraltetes ersetzen statt anhängen.
 
 ## Entscheidungen
 - Kursdienst: **Frankfurter** (`api.frankfurter.dev`, ohne Schlüssel, kostenlos, Open Source; Referenzkurse, kein Live-Handel). Entschieden 14.12.2026. Optional später `open.er-api.com` als zweite Quelle (Bedingungen vorher prüfen). Kurse bleiben lokal gespeichert (Offline-Betrieb). Neben dem Ergebnis ein Hinweis „Kurse: Frankfurter“ (erwünscht, nicht Pflicht).
@@ -18,13 +18,14 @@ App auf den neuesten Stand bringen und für Android 17 (API 37) fit machen. Fork
 ## Aktueller Zustand (14.12.2026)
 - Analyse abgeschlossen, nichts am App-Code geändert (siehe `CLAUDE_WISSEN.md`).
 - Zwei Hauptprobleme: (1) Währungsumrechnung hängt an `exchangerate.host`, das inzwischen einen Zugangsschlüssel verlangt → vermutlich kaputt. (2) Toolchain und Zielplattform auf Stand Mai 2023 (SDK 33).
-- Verdacht: Der CI-Workflow nutzt JDK 11, AGP 8.x braucht JDK 17 → CI vermutlich seit dem AGP-8-Commit rot. Erst prüfen.
+- Verdacht: Der CI-Workflow nutzt JDK 11, AGP 8.x braucht JDK 17 → CI vermutlich seit dem AGP-8-Commit rot.
+- CI: Workflows sind im Fork aktiviert (Nutzer). Bis zu diesem Commit gab es noch nie einen Lauf, weil seit der Aktivierung nichts gepusht wurde. Der Commit, der diese Zeile einträgt, startet den ersten Lauf mit dem unveränderten Workflow (JDK 11) – er zeigt, ob der Verdacht stimmt.
 
 ## Schritte
 Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 
 ### A. Build wieder grün
-- ☐ A1 Letzten CI-Lauf ansehen (grün oder rot, Fehlermeldung).
+- ◐ A1 Ersten CI-Lauf abwarten (wird durch den Commit dieser Plan-Änderung gestartet) und Ergebnis ansehen: grün oder rot, bei Rot die Fehlermeldung aus dem Schritt „Build with Gradle“.
 - ☐ A2 Nur den Workflow reparieren: JDK 17, `checkout`/`setup-java` auf aktuelle Version, Java-Toolchain im `app/build.gradle` auf 17. Ziel: Build grün mit unverändertem Code.
 
 ### B. Währungsrechner reparieren (eigentlicher Funktionsfehler)
@@ -57,3 +58,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 |---|---|---|---|---|
 | 14.12.2026 | Analyse Android 17, Dateien angelegt, Plan erstellt | – | – | – |
 | 14.12.2026 | B1 Kursdienst Frankfurter gewählt | – | – | – |
+| 14.12.2026 | A1 gestartet: erster CI-Lauf wird durch diesen Commit ausgelöst | – | läuft | – |
