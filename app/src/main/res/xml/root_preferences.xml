@@ -15,7 +15,7 @@
         <Preference android:title="@string/message_currency">
             <intent
                 android:action="android.intent.action.VIEW"
-                android:data="https://exchangerate.host/" />
+                android:data="https://www.frankfurter.dev/" />
         </Preference>
     </PreferenceCategory>
 
