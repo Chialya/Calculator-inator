@@ -25,9 +25,36 @@ jobs:
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
+
+    # Entschlüsselt den Release-Signierschlüssel aus dem Secret DSK_SIGNING (Base64-codierte
+    # .jks-Datei) in einen temporären Pfad und prüft mit keytool, dass Alias und Passwort
+    # passen, bevor der eigentliche Build startet. Der Pfad landet als nicht-geheimer Wert
+    # in ANDROID_KEYSTORE_PATH (GITHUB_ENV); die Passwörter selbst werden nirgends geloggt.
+    - name: DSK-Signierschlüssel vorbereiten
+      shell: bash
+      env:
+        DSK_SIGNING: ${{ secrets.DSK_SIGNING }}
+        ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      run: |
+        set -euo pipefail
+        test -n "${DSK_SIGNING:-}"
+        test -n "${ANDROID_KEYSTORE_PASSWORD:-}"
+        test -n "${ANDROID_KEY_ALIAS:-}"
+        echo "$DSK_SIGNING" | base64 --decode > "$RUNNER_TEMP/dsk-signing.jks"
+        test -s "$RUNNER_TEMP/dsk-signing.jks"
+        keytool -list -keystore "$RUNNER_TEMP/dsk-signing.jks" \
+          -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
+        echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/dsk-signing.jks" >> "$GITHUB_ENV"
+
     - name: Build with Gradle
       shell: bash
+      env:
+        ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
       run: ./gradlew build 2>&1 | tee build.log
+
     - name: Debug-APK als Artifact hochladen
       if: success()
       uses: actions/upload-artifact@v4
@@ -35,6 +62,15 @@ jobs:
         name: debug-apk
         path: app/build/outputs/apk/debug/*.apk
         if-no-files-found: warn
+
+    - name: Signierte Release-APK als Artifact hochladen
+      if: success()
+      uses: actions/upload-artifact@v4
+      with:
+        name: release-apk
+        path: app/build/outputs/apk/release/*.apk
+        if-no-files-found: warn
+
     - name: Build-Log in Job-Zusammenfassung
       if: failure()
       run: |
