@@ -1,6 +1,6 @@
 # Calculator-inator – Projektwissen
 
-Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen und Prüfergebnisse. Stand 14.12.2026 (per Lesezugriff erhoben, nichts gebaut oder getestet).
+Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen und Prüfergebnisse. Stand 14.12.2026.
 
 ## Herkunft
 - Fork von `prathameshmm02/Calculator-inator`, GPL-3.0. Gemeinsame Basis `cba0d5a` (09.05.2023, „Upgrade to AGP 8.x“), danach nur Doku-Commits.
@@ -13,8 +13,13 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen und Prüfergebnisse. Stand 14
 - Gradle-Wrapper 8.0, AGP 8.0.1, Kotlin 1.8.21, KSP 1.8.21-1.0.11, Plugin `com.github.ben-manes.versions` 0.46.0.
 - Bibliotheken: AppCompat 1.6.1, core-ktx 1.10.0, ConstraintLayout 2.1.4, Material 1.9.0, Room 2.5.1 (KSP), Lifecycle 2.6.1, Coroutines 1.7.0, Retrofit 2.9.0 + converter-gson, Preference-ktx 1.2.0, mXparser 5.2.1.
 - Release: R8 `minifyEnabled` + `shrinkResources`; Signatur nur, wenn `secure.properties` im Wurzelordner existiert (Schlüsselwerte nie auslesen oder ausgeben).
-- CI `.github/workflows/android.yml`: bei Push/PR auf `main`, `ubuntu-latest`, `actions/checkout@v3`, `setup-java@v3` mit JDK 11 (temurin), `./gradlew build`. Verdacht: AGP 8.x verlangt JDK 17 → CI vermutlich rot (ungeprüft).
 - Wurzelordner: `.github`, `app`, `fastlane`, `gradle`, `renovate.json`, `LICENSE`, `README.md`.
+
+## CI (`.github/workflows/android.yml`)
+- Push/PR auf `main`, `ubuntu-latest`, `actions/checkout@v3`, `setup-java@v3`, `./gradlew build`.
+- **Fix 14.12.2026 (A1/A2 erledigt):** Erster Lauf (JDK 11) schlug wie erwartet fehl: „Android Gradle plugin requires Java 17 to run. You are currently using Java 11.“ Behoben durch `java-version: '17'` in `setup-java`. Lauf #6 (Commit `142903c`) danach grün. `checkout`/`setup-java` sind weiterhin auf `@v3` (veraltet, Warnung), Umstellung auf aktuelle Versionen noch offen (gehört in Schritt C).
+- **CI-Fehlerlogs auslesen (für neue Chats ohne Claude Code):** Die GitHub-Schnittstelle für Claude Chat kann keine Actions-Logs/Checks lesen. Der Workflow schreibt deshalb bei `if: failure()` die letzten 200 Zeilen von `build.log` zusätzlich in `ci-last-error.log` auf dem eigenen, von `on: push` ausgenommenen Branch `ci-logs` (verhindert Endlosschleife) und committet/pusht das dorthin (`permissions: contents: write`). Lesbar ohne Login über `get_file_contents` mit `ref: refs/heads/ci-logs`, Pfad `ci-last-error.log`. Zusätzlich steht derselbe Auszug in der Job-Zusammenfassung (`$GITHUB_STEP_SUMMARY`), die ist aber clientseitig gerendert und per WebFetch/Connector nicht lesbar – daher der `ci-logs`-Weg als primärer Mechanismus.
+- Issues sind im Repo deaktiviert (ausprobiert, 410-Fehler) – kein Weg für Fehlerberichte.
 
 ## Architektur
 - Paket `com.inator.calculator`: `activities`, `adapters`, `extensions`, `fragments`, `helper`, `model`, `prefs`, `repository`, `util`, `viewmodel`, `views`, `widget`, dazu `App.kt`.
