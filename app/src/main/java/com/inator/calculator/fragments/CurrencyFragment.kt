@@ -12,6 +12,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import com.google.android.material.R as MaterialR
 import com.inator.calculator.R
 import com.inator.calculator.adapters.SpinnerAdapter
 import com.inator.calculator.databinding.FragmentCurrencyBinding
@@ -30,6 +31,10 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
 
     private var _binding: FragmentCurrencyBinding? = null
     private val binding get() = _binding!!
+
+    // Datum des zuletzt gespeicherten Kursstands, fuer den Hinweistext bei fehlgeschlagenem Abruf.
+    private var lastKnownRateDate: String? = null
+    private var lastFetchFailed: Boolean = false
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         _binding = FragmentCurrencyBinding.bind(view)
@@ -54,9 +59,19 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
                 binding.progressBar.isVisible = it
             }
 
+        exchangeRatesViewModel.getLastFetchFailed().observe(viewLifecycleOwner) { failed ->
+            lastFetchFailed = failed
+            updateRateInfo()
+        }
+
         exchangeRatesViewModel.getExchangeRates(requireContext()).observe(
             viewLifecycleOwner
         ) {
+            if (it?.date != null) {
+                lastKnownRateDate =
+                    SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(it.date)
+            }
+            updateRateInfo()
             if (it?.rates != null) {
                 binding.currencySpinner1.adapter = SpinnerAdapter(
                     requireContext(),
@@ -83,6 +98,29 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
         }
 
         setUpViews()
+    }
+
+    // Zeigt unter dem Ergebnisfeld entweder den Quellenhinweis oder, falls der letzte Abruf
+    // fehlgeschlagen ist (z. B. offline), einen roten Warnhinweis mit dem Stand der gecachten Kurse.
+    private fun updateRateInfo() {
+        val typedValue = android.util.TypedValue()
+        if (lastFetchFailed) {
+            requireContext().theme.resolveAttribute(
+                MaterialR.attr.colorError, typedValue, true
+            )
+            binding.rateInfo.setTextColor(typedValue.data)
+            binding.rateInfo.text = lastKnownRateDate?.let {
+                getString(R.string.rate_stale_no_connection, it)
+            } ?: getString(R.string.rate_unavailable_no_connection)
+        } else {
+            requireContext().theme.resolveAttribute(
+                android.R.attr.textColorSecondary, typedValue, true
+            )
+            binding.rateInfo.setTextColor(typedValue.data)
+            binding.rateInfo.text = lastKnownRateDate?.let {
+                getString(R.string.rate_source_with_date, it)
+            } ?: getString(R.string.rate_source)
+        }
     }
 
 
