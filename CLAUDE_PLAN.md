@@ -14,13 +14,14 @@ App auf den neuesten Stand bringen und für Android 17 (API 37) fit machen. Fork
 
 ## Entscheidungen
 - Kursdienst: **Frankfurter v1** (`api.frankfurter.dev/v1/latest`, ohne Schlüssel, kostenlos, Open Source; Referenzkurse, kein Live-Handel). Grundentscheidung 14.12.2026, am selben Tag präzisiert: **v1 statt v2** gewählt, weil v1 fast dasselbe Antwortformat wie bisher liefert (`{base, date, rates}`-Objekt) und daher kaum Codeänderungen braucht. v2 (`/v2/rates`) liefert stattdessen ein Array einzelner Datensätze (`{date, base, quote, rate}`) ohne `rates`-Objekt und hätte Modell und Deserializer größer umgebaut. v1 ist laut Frankfurter-Doku nicht abgeschaltet, nur „deprecated zugunsten v2, bleibt aber unbegrenzt verfügbar“. Kurse bleiben lokal gespeichert (Offline-Betrieb). Neben dem Ergebnis ein Hinweis „Kurse: Frankfurter“ (erwünscht, nicht Pflicht).
+- **Bestätigt 14.12.2026:** Frankfurter erfüllt ausdrücklich die Anforderung „kein API-Key, keine Registrierung“ (Nutzer wollte keinen Key besorgen müssen) – war bereits mit B1 erfüllt, der Nutzer hat es noch einmal ausdrücklich bestätigt.
+- **Feedback 14.12.2026:** Der Quellenhinweis in Einstellungen → Über ist dem Nutzer zu unauffällig/wird vermutlich niemand finden. Spricht dafür, den (laut Entscheidung ohnehin gewünschten) Hinweis zusätzlich direkt neben dem Ergebnis zu zeigen statt nur in den Einstellungen.
 
 ## Aktueller Zustand (14.12.2026)
-- CI zuletzt grün (Commit `45d2f60`, Lauf #11). Seither drei weitere Commits gepusht, CI-Lauf dazu noch nicht bestätigt: `1b290b0e` (A3, APK-Artifact), `0745ab14` (B5, EUR-Fix), `826d55b5` (B4, Quellenlink).
-- **Gerätetest B3/B4 durchgeführt (14.12.2026):** App startet, stürzt nicht ab, Umrechnung funktioniert (1 USD → 1,43 CAD). Dabei zwei neue Fehler gefunden:
-  - **EUR fehlte in der Währungsliste** – im Code behoben (B5, Commit `0745ab14`), noch nicht per CI/Gerät getestet.
-  - **Anzeige von Position 2 rutscht teils unter den Swap-Button** – rein optischer Fehler, auf Feature-/Fehler-Liste (Schritt F1), nicht behoben.
-- **B4, Quellenhinweis (Teil 1):** In Einstellungen → Über stand noch ein Menüpunkt „Currency API Used“, der auf die alte API `exchangerate.host` verlinkte (Rest aus der Zeit vor B2). Link auf `https://www.frankfurter.dev/` korrigiert (Commit `826d55b5`). Noch offen: Hinweis direkt neben dem Umrechnungsergebnis (laut Entscheidung gewünscht, aber nicht Pflicht) sowie Offline-/Fehlerfall-Verhalten in der UI (aktuell: bei fehlgeschlagenem Abruf passiert in der UI nichts Sichtbares außer dass die Ladeanzeige verschwindet – keine Fehlermeldung).
+- **CI-Lauf #19 vom Nutzer bestätigt: grün.** Deckt die drei zuletzt gepushten Commits ab: `1b290b0e` (A3, APK-Artifact), `0745ab14` (B5, EUR-Fix), `826d55b5` (B4 Teil 1, Quellenlink).
+- Gerätetest zu B5 (EUR jetzt in der Liste?) und zum korrigierten Link steht noch aus.
+- **B4 Rest, nächster Schritt:** Hinweis direkt neben dem Ergebnis anzeigen (zusätzlich zum Link in den Einstellungen, da dieser laut Nutzer-Feedback zu unauffällig ist) sowie Offline-/Fehlerfall in der UI sichtbar machen (aktuell: bei fehlgeschlagenem Abruf passiert in der UI nichts Sichtbares außer dass die Ladeanzeige verschwindet).
+- Zwei bekannte, noch offene Punkte aus dem Gerätetest: F1 (optischer Fehler, Position-2-Anzeige rutscht unter Swap-Button) – auf Feature-Liste.
 - Toolchain und Zielplattform sonst auf Stand Mai 2023 (SDK 33, Schritt C/D).
 
 ## Schritte
@@ -29,14 +30,14 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 ### A. Build wieder grün
 - ☑ A1 Ersten CI-Lauf abgewartet: rot wie vermutet, Fehler „Android Gradle plugin requires Java 17 to run. You are currently using Java 11.“
 - ☑ A2 Workflow repariert: `setup-java` auf JDK 17 gestellt. Build grün (Lauf #6, Commit `142903c`). `checkout`/`setup-java` bleiben vorerst `@v3` (Update auf aktuelle Actions-Version gehört in Schritt C, nicht einzeln vorgezogen).
-- ◐ A3 CI lud keine installierbare APK hoch, nur Kompilier-Check. Schritt `actions/upload-artifact@v4` ergänzt (Debug-APK, Commit `1b290b0e`). Noch nicht per CI-Lauf bestätigt.
+- ☑ A3 CI lud keine installierbare APK hoch, nur Kompilier-Check. Schritt `actions/upload-artifact@v4` ergänzt (Debug-APK, Commit `1b290b0e`). CI grün (Lauf #19, Nutzer bestätigt). Gerätetest (Artifact tatsächlich herunterladbar?) steht noch aus.
 
 ### B. Währungsrechner reparieren (eigentlicher Funktionsfehler)
-- ☑ B1 Kursdienst gewählt: Frankfurter v1 (siehe Entscheidungen).
+- ☑ B1 Kursdienst gewählt: Frankfurter v1 (siehe Entscheidungen). Vom Nutzer am 14.12.2026 noch einmal ausdrücklich als passend bestätigt (kein API-Key/keine Registrierung nötig).
 - ☑ B2 Basis-URL in `Data.kt` auf `https://api.frankfurter.dev/v1/` umgestellt. CI grün (Commit `367e4fe`), vom Nutzer bestätigt.
 - ☑ B3 Fehler behoben: Absturz bei Fehlerantwort, falsches Datumsformat. CI grün (Commit `45d2f60`, Lauf #11), per Gerätetest bestätigt (14.12.2026).
-- ◐ B4 Quellenhinweis Teil 1 (alter API-Link in Einstellungen korrigiert, Commit `826d55b5`) erledigt. Noch offen: Hinweis neben dem Ergebnis, Offline-/Fehlerfall-UI.
-- ◐ B5 EUR-Fix im Code umgesetzt (Commit `0745ab14`). Noch nicht per CI/Gerät getestet.
+- ◐ B4 Quellenhinweis Teil 1 (alter API-Link in Einstellungen korrigiert, Commit `826d55b5`) im Code erledigt, CI grün (Lauf #19). Noch offen (nächster Schritt): Hinweis zusätzlich neben dem Ergebnis, Offline-/Fehlerfall-UI.
+- ◐ B5 EUR-Fix im Code umgesetzt (Commit `0745ab14`), CI grün (Lauf #19). Gerätetest (ist EUR jetzt in der Liste?) steht noch aus.
 
 ### C. Toolchain schrittweise (je Schritt ein Build)
 - ☐ C1 Gradle-Wrapper + Android-Gradle-Plugin auf aktuelle stabile Version. Dabei auch `actions/checkout` und `actions/setup-java` im CI-Workflow auf aktuelle Version heben (derzeit `@v3`).
@@ -70,6 +71,6 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 14.12.2026 | B2 Währungsrechner auf Frankfurter v1 umgestellt (Entscheidung v2→v1 präzisiert) | `367e4fe` | grün (Nutzer bestätigt) | – |
 | 14.12.2026 | B3 Zwei Codefehler behoben (Absturz bei Fehlerantwort, Datumsformat) | `45d2f60` | grün (Nutzer bestätigt, Lauf #11) | – |
 | 14.12.2026 | Gerätetest: App stürzt nicht ab, Umrechnung funktioniert (1 USD → 1,43 CAD). Zwei neue Fehler gefunden: EUR fehlt (B5), Position-2-Anzeige rutscht (F1) | – | – | teilweise erfolgreich |
-| 14.12.2026 | A3 CI lädt Debug-APK als Artifact hoch | `1b290b0e` | offen | – |
-| 14.12.2026 | B5 EUR-Fix: Basiswährung zusätzlich mit Kurs 1.0 gespeichert | `0745ab14` | offen | – |
-| 14.12.2026 | B4 Teil 1: veralteten API-Link in Einstellungen auf Frankfurter korrigiert | `826d55b5` | offen | – |
+| 14.12.2026 | A3 CI lädt Debug-APK als Artifact hoch | `1b290b0e` | grün (Lauf #19, Nutzer bestätigt) | – |
+| 14.12.2026 | B5 EUR-Fix: Basiswährung zusätzlich mit Kurs 1.0 gespeichert | `0745ab14` | grün (Lauf #19, Nutzer bestätigt) | – |
+| 14.12.2026 | B4 Teil 1: veralteten API-Link in Einstellungen auf Frankfurter korrigiert | `826d55b5` | grün (Lauf #19, Nutzer bestätigt) | – |
