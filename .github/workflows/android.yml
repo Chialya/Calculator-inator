@@ -28,6 +28,13 @@ jobs:
     - name: Build with Gradle
       shell: bash
       run: ./gradlew build 2>&1 | tee build.log
+    - name: Debug-APK als Artifact hochladen
+      if: success()
+      uses: actions/upload-artifact@v4
+      with:
+        name: debug-apk
+        path: app/build/outputs/apk/debug/*.apk
+        if-no-files-found: warn
     - name: Build-Log in Job-Zusammenfassung
       if: failure()
       run: |
