@@ -29,9 +29,9 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen und Prüfergebnisse. Stand 14
 - Einheitenumrechner (`ConverterRepository`): Faktoren aus String-Arrays in `res`, Temperatur separat gerechnet; keine Netzwerkabhängigkeit.
 
 ## Währungsumrechnung (`repository/Data.kt`)
-- Retrofit-Basis `https://api.exchangerate.host/`, Aufruf `GET latest`; `CurrencyDeserializer` erwartet Felder `success`, `base`, `date`, `rates`. Kurse in SharedPreferences `Exchange-Rates`.
-- `exchangerate.host` verlangt laut Drittquellen inzwischen einen Zugangsschlüssel (Fehler `missing_access_key`), Endpunkt heißt dort `/live`. Die App sendet keinen Schlüssel → Umrechnung vermutlich seit Jahren defekt. Nicht in der App getestet.
-- Fehler: `response.body()!!` ohne Prüfung auf Erfolg/Null (Absturz bei Fehlerantwort). Kurse werden mit `yyyy-MM-dd` gespeichert, aber mit `yyyy-MM-DD` gelesen (`DD` = Tag im Jahr) → falsches Datum.
+- **Stand 14.12.2026 (B2 erledigt, noch nicht per CI/Gerät getestet):** Retrofit-Basis umgestellt auf `https://api.frankfurter.dev/v1/` (Frankfurter, kein Schlüssel nötig), Aufruf weiterhin `GET latest`. Antwortformat `{amount, base, date, rates}` entspricht bis auf das fehlende Feld `success` dem alten Schema. `CurrencyDeserializer` liest `success` jetzt nur noch, wenn im JSON vorhanden (Default `true`), da der restliche Code das Feld nirgends auswertet. Kurse weiterhin in SharedPreferences `Exchange-Rates`.
+- Frankfurter v2 (`/v2/rates`) wurde geprüft und verworfen: liefert ein Array einzelner Datensätze (`{date, base, quote, rate}`, ein Eintrag je Währungspaar) statt eines `rates`-Objekts, hätte Modell (`Currency`) und Deserializer deutlich größer umgebaut. v1 gilt laut Frankfurter-Doku als „deprecated zugunsten v2“, bleibt aber unbegrenzt verfügbar.
+- **Offene Fehler (Schritt B3, unverändert durch B2):** `response.body()!!` ohne Prüfung auf Erfolg/Null (Absturz bei Fehlerantwort). Kurse werden mit `yyyy-MM-dd` gespeichert, aber mit `yyyy-MM-DD` gelesen (`DD` = Tag im Jahr) → falsches Datum.
 
 ## Eignung für Android 17 (API 37)
 - **Laufen unter Android 17:** wahrscheinlich ja (Ziel 33, nur „alle Apps“-Änderungen greifen). Nicht auf einem Gerät getestet.

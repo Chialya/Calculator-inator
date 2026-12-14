@@ -61,7 +61,7 @@ class Data(context: Context) {
             .registerTypeAdapter(Currency::class.java, CurrencyDeserializer())
             .create()
         val jsonPlaceholderApi = Retrofit.Builder()
-            .baseUrl("https://api.exchangerate.host/")
+            .baseUrl("https://api.frankfurter.dev/v1/")
             .addConverterFactory(GsonConverterFactory.create(gson))
             .build()
             .create<JsonPlaceholderApi>()

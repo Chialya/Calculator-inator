@@ -13,12 +13,13 @@ App auf den neuesten Stand bringen und für Android 17 (API 37) fit machen. Fork
 - Kommunikation: Deutsch, knapp, Alltagssprache, einfach erklären. Dem Nutzer immer präzise sagen, wenn er selbst etwas tun soll. MD-Dateien kurz halten, Veraltetes ersetzen statt anhängen.
 
 ## Entscheidungen
-- Kursdienst: **Frankfurter** (`api.frankfurter.dev`, ohne Schlüssel, kostenlos, Open Source; Referenzkurse, kein Live-Handel). Entschieden 14.12.2026. Optional später `open.er-api.com` als zweite Quelle (Bedingungen vorher prüfen). Kurse bleiben lokal gespeichert (Offline-Betrieb). Neben dem Ergebnis ein Hinweis „Kurse: Frankfurter“ (erwünscht, nicht Pflicht).
+- Kursdienst: **Frankfurter v1** (`api.frankfurter.dev/v1/latest`, ohne Schlüssel, kostenlos, Open Source; Referenzkurse, kein Live-Handel). Grundentscheidung 14.12.2026, am selben Tag präzisiert: **v1 statt v2** gewählt, weil v1 fast dasselbe Antwortformat wie bisher liefert (`{base, date, rates}`-Objekt) und daher kaum Codeänderungen braucht. v2 (`/v2/rates`) liefert stattdessen ein Array einzelner Datensätze (`{date, base, quote, rate}`) ohne `rates`-Objekt und hätte Modell und Deserializer größer umgebaut. v1 ist laut Frankfurter-Doku nicht abgeschaltet, nur „deprecated zugunsten v2, bleibt aber unbegrenzt verfügbar“. Kurse bleiben lokal gespeichert (Offline-Betrieb). Neben dem Ergebnis ein Hinweis „Kurse: Frankfurter“ (erwünscht, nicht Pflicht).
 
 ## Aktueller Zustand (14.12.2026)
 - CI ist grün (Lauf #6, Commit `142903c`): JDK 11 → 17 behoben (Schritt A abgeschlossen).
-- Noch offen: Währungsumrechnung hängt an `exchangerate.host`, das inzwischen einen Zugangsschlüssel verlangt → vermutlich kaputt (Schritt B). Toolchain und Zielplattform sonst auf Stand Mai 2023 (SDK 33, Schritt C/D).
-- Am App-Code selbst wurde noch nichts geändert, nur CI-Workflow und die drei `CLAUDE_*.md`-Dateien.
+- B2 umgesetzt, noch nicht per CI/Gerät geprüft: Währungsrechner läuft jetzt gegen `https://api.frankfurter.dev/v1/latest` statt `exchangerate.host` (`Data.kt`), `CurrencyDeserializer` toleriert das bei Frankfurter fehlende Feld `success`.
+- Noch offen: die beiden bekannten Codefehler (Absturz bei Fehlerantwort, falsches Datumsformat) sind noch nicht behoben (Schritt B3). Toolchain und Zielplattform sonst auf Stand Mai 2023 (SDK 33, Schritt C/D).
+- Am App-Code wurden bisher nur die Dateien aus B2 geändert, dazu CI-Workflow und die drei `CLAUDE_*.md`-Dateien.
 
 ## Schritte
 Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
@@ -28,8 +29,8 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ A2 Workflow repariert: `setup-java` auf JDK 17 gestellt. Build grün (Lauf #6, Commit `142903c`). `checkout`/`setup-java` bleiben vorerst `@v3` (Update auf aktuelle Actions-Version gehört in Schritt C, nicht einzeln vorgezogen).
 
 ### B. Währungsrechner reparieren (eigentlicher Funktionsfehler)
-- ☑ B1 Kursdienst gewählt: Frankfurter (siehe Entscheidungen).
-- ☐ B2 Aktuelles Antwortformat von Frankfurter (v2 `/v2/rates` mit Basiswährung) ansehen, dann Schnittstelle und Antwortmodell (`JsonPlaceholderApi`, `CurrencyDeserializer`, `Currency`, Basis-URL in `Data.kt`) umstellen.
+- ☑ B1 Kursdienst gewählt: Frankfurter v1 (siehe Entscheidungen).
+- ☑ B2 Basis-URL in `Data.kt` auf `https://api.frankfurter.dev/v1/` umgestellt. `CurrencyDeserializer` liest `success` nur noch, wenn vorhanden (Default `true`), da Frankfurter es nicht liefert und der Code es nirgends auswertet. Endpunktpfad `latest` und Antwortstruktur (`base`, `date`, `rates`-Objekt) blieben gleich, `Currency`/`Rate`/`JsonPlaceholderApi` unverändert. Noch nicht per CI/Gerät getestet.
 - ☐ B3 Fehler beheben: `response.body()!!` ohne Prüfung (Absturz bei Fehlerantwort); Datumsformat beim Lesen `yyyy-MM-DD` statt `yyyy-MM-dd`.
 - ☐ B4 Offline-Verhalten und Fehlermeldung prüfen; Quellenhinweis anzeigen; Gerätetest.
 
@@ -59,3 +60,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 14.12.2026 | B1 Kursdienst Frankfurter gewählt | – | – | – |
 | 14.12.2026 | A1 erster CI-Lauf: rot, JDK-Fehler wie vermutet | `47b2250` | rot | – |
 | 14.12.2026 | A2 Workflow auf JDK 17 umgestellt, zusätzlich `ci-logs`-Branch für Fehlerlogs eingerichtet | `142903c` | grün | – |
+| 14.12.2026 | B2 Währungsrechner auf Frankfurter v1 umgestellt (Entscheidung v2→v1 präzisiert) | siehe nächster CI-Lauf | noch offen | – |

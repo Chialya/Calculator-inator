@@ -19,8 +19,13 @@ class CurrencyDeserializer : JsonDeserializer<Currency> {
         }
         val obj = json.asJsonObject
 
-        // let Gson handle the other 3 properties
-        val success = context.deserialize<Boolean?>(obj.get("success"), Boolean::class.java)
+        // "success" kommt nur von exchangerate.host; Frankfurter liefert das Feld nicht.
+        // Der restliche Code wertet es nirgends aus, daher Default true, wenn es fehlt.
+        val success = if (obj.has("success")) {
+            context.deserialize<Boolean?>(obj.get("success"), Boolean::class.java)
+        } else {
+            true
+        }
         val base = context.deserialize<String?>(obj.get("base"), String::class.java)
         val date = context.deserialize<Date?>(obj.get("date"), Date::class.java)
 
