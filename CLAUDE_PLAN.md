@@ -3,26 +3,53 @@
 **Zweck:** Gedächtnis für neue Chats. Plan, Fortschritt und aktueller Zustand an einem Ort. Technikwissen steht in `CLAUDE_WISSEN.md`.
 
 ## Ziel
-Prüfen und ggf. herstellen, dass die App für Android 17 (API 37) geeignet ist. Auftrag vom 14.12.2026 war zunächst nur die Analyse.
+App auf den neuesten Stand bringen und für Android 17 (API 37) fit machen. Fork von `prathameshmm02/Calculator-inator` (Basis `cba0d5a`, 09.05.2023, GPL-3.0); der Original-Entwickler hat seit Mai 2023 nichts mehr am Code geändert.
 
 ## Feste Rahmenbedingungen
-- Repo `Chialya/Calculator-inator`.
-- Änderungen nur nach Freigabe durch den Nutzer; nach jedem Schritt diese Datei aktualisieren.
-- Kommunikation: Deutsch, knapp, Alltagssprache.
-- MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen.
+- Repo `Chialya/Calculator-inator`, Branch `main`.
+- Kleine Schritte: pro Schritt ein Commit und ein CI-Lauf. Jeder Schritt nur nach Freigabe des Nutzers; danach diese Datei aktualisieren.
+- Chat kann nichts bauen oder testen: Erfolg erst melden, wenn der Nutzer den grünen CI-Lauf oder den Gerätetest bestätigt hat.
+- Versionsnummern von Bibliotheken vor dem jeweiligen Schritt per Suche prüfen, nicht aus dem Gedächtnis setzen.
+- Kommunikation: Deutsch, knapp, Alltagssprache. MD-Dateien kurz halten, Veraltetes ersetzen statt anhängen.
 
 ## Aktueller Zustand (14.12.2026)
-- Analyse abgeschlossen (siehe `CLAUDE_WISSEN.md`): Zielplattform 33, Toolchain alt, vermutlich lauffähig unter Android 17, nicht für Ziel 37 vorbereitet.
-- Es wurde nichts gebaut, getestet oder am Code geändert.
+- Analyse abgeschlossen, nichts am App-Code geändert (siehe `CLAUDE_WISSEN.md`).
+- Zwei Hauptprobleme: (1) Währungsumrechnung hängt an `exchangerate.host`, das inzwischen einen Zugangsschlüssel verlangt → vermutlich kaputt. (2) Toolchain und Zielplattform auf Stand Mai 2023 (SDK 33).
+- Verdacht: Der CI-Workflow nutzt JDK 11, AGP 8.x braucht JDK 17 → CI vermutlich seit dem AGP-8-Commit rot. Erst prüfen.
 
-## Offene Punkte (Vorschläge, noch nicht freigegeben)
+## Schritte
 Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
-- ☐ P1 Prüfung abschließen: Layouts, Themes, `CurrencyFragment`/Netzwerk, `.github`-Workflows, `fastlane`.
-- ☐ P2 Toolchain aktualisieren (AGP, Gradle, Kotlin, KSP, Room, Material) und bauen; Android-17-Emulator-Test.
-- ☐ P3 `compileSdk`/`targetSdk` schrittweise erhöhen, Edge-to-Edge mit Window-Insets umsetzen.
-- ☐ P4 Widget-Fehler: `BACKSPACE` bei leerer Eingabe absichern.
+
+### A. Build wieder grün
+- ☐ A1 Letzten CI-Lauf ansehen (grün oder rot, Fehlermeldung).
+- ☐ A2 Nur den Workflow reparieren: JDK 17, `checkout`/`setup-java` auf aktuelle Version, Java-Toolchain im `app/build.gradle` auf 17. Ziel: Build grün mit unverändertem Code.
+
+### B. Währungsrechner reparieren (eigentlicher Funktionsfehler)
+- ☐ B1 Neuen Kursdienst wählen (Nutzerentscheid): ohne Schlüssel, kostenlos, HTTPS, Lizenz prüfen. Kandidaten per Suche prüfen.
+- ☐ B2 Schnittstelle und Antwortmodell (`JsonPlaceholderApi`, `CurrencyDeserializer`, `Currency`) auf den neuen Dienst umstellen.
+- ☐ B3 Fehler beheben: `response.body()!!` ohne Prüfung (Absturz bei Fehlerantwort); Datumsformat beim Lesen `yyyy-MM-DD` statt `yyyy-MM-dd`.
+- ☐ B4 Offline-Verhalten und Fehlermeldung prüfen; Gerätetest.
+
+### C. Toolchain schrittweise (je Schritt ein Build)
+- ☐ C1 Gradle-Wrapper + Android-Gradle-Plugin auf aktuelle stabile Version.
+- ☐ C2 Kotlin + KSP (müssen zusammenpassen).
+- ☐ C3 AndroidX: core, appcompat, lifecycle, preference, constraintlayout.
+- ☐ C4 Room (Datenbank für den Verlauf); Verlauf nach Update testen.
+- ☐ C5 Material, Coroutines, Retrofit/Gson, mXparser.
+
+### D. Android 17
+- ☐ D1 `compileSdk` auf 37 (Warnungen/Lint-Fehler beheben), `targetSdk` noch unverändert.
+- ☐ D2 `targetSdk` auf 37.
+- ☐ D3 Edge-to-Edge: Window-Insets in `MainActivity` und `SettingsActivity`; Layouts prüfen.
+- ☐ D4 Manifest und Widget: `allowBackup`/Backup-Regeln, Zurück-Geste prüfen, Widget-Fehler `BACKSPACE` bei leerer Eingabe.
+- ☐ D5 Test auf Android-17-Emulator oder Gerät (Nutzer).
+
+### E. Fork-Identität und Veröffentlichung (Nutzerentscheide)
+- ☐ E1 `README.md`: Links/Badges auf das eigene Repo, Hinweis „Fork von …“, Lizenz bleibt GPL-3.0.
+- ☐ E2 App-ID: `com.inator.calculator` beibehalten oder ändern (bei eigener Signatur lassen sich Installationen des Originals nicht überschreiben).
+- ☐ E3 `fastlane`-Metadaten und Release-Weg (z. B. gemeinsame F-Droid-Paketquelle) festlegen.
 
 ## Fortschritt
 | Datum | Punkt | Commit | Build | Gerätetest |
 |---|---|---|---|---|
-| 14.12.2026 | Analyse Android 17, Dateien angelegt | – | – | – |
+| 14.12.2026 | Analyse Android 17, Dateien angelegt, Plan erstellt | – | – | – |
