@@ -1,15 +1,52 @@
-Exception in thread "main" java.lang.RuntimeException: Could not load wrapper properties from '/home/runner/work/Calculator-inator/Calculator-inator/gradle/wrapper/gradle-wrapper.properties'.
-	at org.gradle.wrapper.WrapperExecutor.<init>(WrapperExecutor.java:63)
-	at org.gradle.wrapper.WrapperExecutor.forWrapperPropertiesFile(WrapperExecutor.java:46)
-	at org.gradle.wrapper.GradleWrapperMain.main(GradleWrapperMain.java:62)
-Caused by: java.lang.RuntimeException: No value with key 'distributionUrl' specified in wrapper properties file '/home/runner/work/Calculator-inator/Calculator-inator/gradle/wrapper/gradle-wrapper.properties'.
-	at org.gradle.wrapper.WrapperExecutor.reportMissingProperty(WrapperExecutor.java:141)
-	at org.gradle.wrapper.WrapperExecutor.readDistroUrl(WrapperExecutor.java:80)
-	at org.gradle.wrapper.WrapperExecutor.prepareDistributionUri(WrapperExecutor.java:69)
-	at org.gradle.wrapper.WrapperExecutor.<init>(WrapperExecutor.java:55)
-	... 2 more
+Downloading https://services.gradle.org/distributions/gradle-9.6.0-bin.zip
+.............10%.............20%..............30%.............40%..............50%.............60%.............70%..............80%.............90%..............100%
+
+Welcome to Gradle 9.6.0!
+
+Here are the highlights of this release:
+ - Improved Configuration Cache hit rates
+ - Additional CLI rendering options
+ - Important project hierarchy lookup deprecations
+
+For more details see https://docs.gradle.org/9.6.0/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :app
+WARNING: The option setting 'android.enableR8.fullMode=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+WARNING: The option setting 'android.nonFinalResIds=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+WARNING: The option setting 'android.enableJetifier=true' is deprecated.
+The current default is 'false'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+
+FAILURE: Build failed with an exception.
+
+* Where:
+Build file '/home/runner/work/Calculator-inator/Calculator-inator/app/build.gradle' line: 1
+
+* What went wrong:
+A problem occurred evaluating project ':app'.
+> Failed to apply plugin 'com.android.internal.application'.
+   > The option 'android.defaults.buildfeatures.buildconfig' is deprecated.
+     The current default is 'false'.
+     It was removed in version 9.0 of the Android Gradle plugin.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 28s
 
 ---
-Run: https://github.com/Chialya/Calculator-inator/actions/runs/49675780151
-Commit: 24dc81010cd8a61b1cac107cfdf6021064b4574f
-Zeit: 2026-12-15T23:39:04Z
+Run: https://github.com/Chialya/Calculator-inator/actions/runs/49675940686
+Commit: 55e76e34d45224f3e86a74682224da8d1aa8a436
+Zeit: 2026-12-15T23:40:28Z
