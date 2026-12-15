@@ -1,274 +1,77 @@
-name: Android CI
+# Calculator-inator – Ziel, Status und Modernisierungsplan
 
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
-    inputs:
-      mode:
-        description: 'Was soll gebaut werden?'
-        type: choice
-        options:
-          - debug
-          - release
-        default: debug
+## Ziel
+Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah am bisherigen Calculator-inator.
+- Programmiersprache: Kotlin (bereits vollständig Kotlin; siehe Bestandsaufnahme unten).
+- Zielplattform: mindestens Android 16 (API 36), bevorzugt Android 17 (API 37).
+- `compileSdk` und `targetSdk` werden schrittweise auf 36 und anschließend 37 angehoben.
+- `minSdk 21` bleibt zunächst erhalten. Das Ziel Android 16/17 bedeutet ausdrücklich nicht, ältere Android-Versionen aus der Unterstützung zu entfernen.
+- Keine unnötige Neuentwicklung oder Architektur-Umbauten. Bestehende Funktionen, App-ID, Signatur und F-Droid-Veröffentlichung bleiben erhalten.
 
-permissions:
-  contents: write
+## Aktueller Stand (16.12.2026)
+- Fork von `prathameshmm02/Calculator-inator`, GPL-3.0, Basis `cba0d5a` (09.05.2023).
+- Aktueller gültiger und vom Nutzer installierter/getesteter Release: Build 50.
+- App-ID: `de.dasuku.calculator_inator`; Quellcode-Namespace: `com.inator.calculator`.
+- Frankfurter v1 ist der Kursdienst; gespeicherte Kurse ermöglichen Offline-Nutzung.
+- F3 Quellenhinweis behoben und gepusht: Commit `46299fd` (Ursache: `textColorSecondary` ist eine `ColorStateList`, keine direkt nutzbare Farbe). Offline-Verhalten noch separat testen.
+- EUR ist in der Währungsliste vorhanden (Gerätetest bestätigt).
+- Zuletzt erfolgreich gebaut: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4, Room 2.7.2 und `compileSdk 36` (Debug-CI-Lauf 49673886211).
+- Aktuelle Toolchain-Umstellung: AGP 9.5.3, Gradle 9.6.0, integriertes Kotlin (AGP-Standard KGP 2.2.10) und KSP 2.3.15. Debug-CI-Lauf 49675780151 scheiterte zunächst, weil beim vorherigen Commit Dateien falsch zugeordnet wurden; die Dateien werden im Folgecommit wiederhergestellt. Der eigentliche Toolchain-Build ist damit noch nicht validiert.
+- `compileSdk 36`, `targetSdk 33` und `minSdk 21` bleiben unverändert.
+- Bekannte offene Punkte: F1 Spinner-Position im Währungsumrechner; B6 aktuelle Wechselkurse möglichst im Release-Build mitliefern; E1 README-Badges und Links korrigieren.
 
-jobs:
-  # Einzige Stelle, an der entschieden wird, OB und WAS in diesem Lauf gebaut wird.
-  #
-  # Push (git push / Datei-Upload im Web):
-  #   - Nur ein Debug-Build ist darüber auslösbar, und auch das nur, wenn die
-  #     Commit-Nachricht eine EIGENE, EXAKTE Zeile "Build-Mode: debug" enthält
-  #     (Groß-/Kleinschreibung egal, Leerzeichen drumherum egal). Die Zeile muss
-  #     für sich allein stehen - kommt der Text nur irgendwo in einem Satz vor
-  #     (z. B. in einer Erklärung dieses Mechanismus), zählt das NICHT als Treffer.
-  #     Damit kann z. B. ein Commit, der diesen Workflow selbst beschreibt, sich
-  #     nicht versehentlich selbst auslösen.
-  #   - Release ist über einen Push NIE auslösbar, auch nicht mit irgendeiner
-  #     Commit-Marke. Das verhindert kategorisch ein versehentliches Release.
-  #   - Ohne diese exakte Zeile: mode=none, der build-Job läuft gar nicht erst an
-  #     (kein Checkout, kein Gradle, keine APK) - egal was/wie viele Dateien
-  #     geändert wurden.
-  #
-  # Manueller Lauf ("Run workflow"):
-  #   - mode = Auswahl im Dropdown (debug oder release). Das ist der EINZIGE Weg,
-  #     einen Release-Build + Veröffentlichung anzustoßen.
-  determine-mode:
-    runs-on: ubuntu-latest
-    outputs:
-      mode: ${{ steps.mode.outputs.mode }}
-    steps:
-      - name: Modus bestimmen
-        id: mode
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            MODE="${{ inputs.mode }}"
-          elif [ "${{ github.event_name }}" = "push" ]; then
-            MSG=$(cat <<'EOF'
-          ${{ github.event.head_commit.message }}
-          EOF
-          )
-            # ^...$ verankert pro Zeile (grep arbeitet zeilenweise) - es zaehlt
-            # nur eine Zeile, die GENAU (abgesehen von Leerraum) "Build-Mode: debug"
-            # lautet, niemals ein Teiltreffer irgendwo im Fliesstext.
-            if printf '%s\n' "$MSG" | grep -Eqi '^[[:space:]]*Build-Mode:[[:space:]]*debug[[:space:]]*$'; then
-              MODE="debug"
-            else
-              MODE="none"
-            fi
-          else
-            MODE="none"
-          fi
-          echo "Ermittelter Modus: $MODE"
-          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+## Bestandsaufnahme
+- Repository-Baum enthält **40 Kotlin-Dateien und keine Java-Quelldateien**. Eine Java-zu-Kotlin-Massenmigration ist daher nicht erforderlich.
+- Ausgangsbasis vor der Modernisierung: AGP 8.0.1, Gradle 8.0, Kotlin 1.8.21, KSP 1.8.21-1.0.11 und Java-/JVM-Ziel 11.
+- Bibliotheken sind teilweise weiterhin veraltet (u. a. AppCompat 1.6.1, Core 1.10.0, Lifecycle 2.6.1, Coroutines 1.7.0, Material 1.9.0, Retrofit 2.9.0).
+- CI verwendet JDK 17. Debug-Builds werden über die exakte Commit-Zeile ausgelöst; Releases ausschließlich manuell über „Run workflow“.
 
-  build:
-    needs: determine-mode
-    if: needs.determine-mode.outputs.mode != 'none'
-    outputs:
-      version_name: ${{ steps.version.outputs.version_name }}
+## Modernisierungsplan
 
-    runs-on: ubuntu-latest
-    env:
-      IS_RELEASE: ${{ needs.determine-mode.outputs.mode == 'release' }}
+Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 
-    steps:
-    - uses: actions/checkout@v3
-    - name: set up JDK 17
-      uses: actions/setup-java@v3
-      with:
-        java-version: '17'
-        distribution: 'temurin'
-        cache: gradle
+### 1. Build-Basis
+- ☑ 1.1 Bestandsaufnahme: Quellsprachen, Gradle-Konfiguration, CI und Android-SDK-Ziele geprüft.
+- ☑ 1.2 Erste Toolchain-Stufe: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4 und Java/JVM 17; Debug-CI erfolgreich.
+- ☑ 1.3 Room auf 2.7.2 aktualisiert und `compileSdk 36` gesetzt; Debug-CI erfolgreich.
+- ◐ 1.4 Migration auf AGP 9.5.3, Gradle 9.6.0, integriertes Kotlin und KSP 2.3.15; Debug-CI-Prüfung ausstehend.
 
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
+### 2. Android 16 als Mindestziel
+- ☑ 2.1 `compileSdk 36` gesetzt und im Debug-CI-Lauf 49673886211 erfolgreich gebaut.
+- ☐ 2.2 `targetSdk 36` setzen und die dadurch aktivierten Verhaltensänderungen prüfen.
+- ☐ 2.3 Edge-to-Edge und Window-Insets in MainActivity, SettingsActivity und Fragment-Layouts umsetzen.
+- ☐ 2.4 Manifest, Backup-Regeln, Zurück-Geste und Widget-Verhalten prüfen.
+- ☐ 2.5 Debug-Build und Gerätetest auf Android 16.
 
-    # Versionsbezeichnung aus Build-Nummer + Datum/Uhrzeit statt einer statischen Nummer,
-    # die mit der des Original-Projekts identisch waere (versionCode 7 / versionName 1.3.0).
-    # versionCode bleibt dadurch ausserdem bei jedem Lauf eindeutig steigend.
-    - name: Versionsbezeichnung festlegen
-      id: version
-      shell: bash
-      run: |
-        set -euo pipefail
-        BUILD_TIME="$(TZ='Europe/Berlin' date +'%d.%m.%Y %H:%M')"
-        VERSION_NAME="Build ${{ github.run_number }} ($BUILD_TIME)"
-        echo "ANDROID_VERSION_CODE=${{ github.run_number }}" >> "$GITHUB_ENV"
-        echo "ANDROID_VERSION_NAME=$VERSION_NAME" >> "$GITHUB_ENV"
-        echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+### 3. Android 17 als bevorzugtes Ziel
+- ☑ 3.1 Stabile AGP-Version mit API-37-Unterstützung ausgewählt: AGP 9.5.3.
+- ☐ 3.2 `compileSdk 37` setzen und neue Lint-/API-Warnungen beheben.
+- ☐ 3.3 `targetSdk 37` setzen und alle damit verbundenen Verhaltensänderungen prüfen.
+- ☐ 3.4 Android-17-spezifische Änderungen, Berechtigungen, Widgets, Insets und System-Back-Verhalten testen.
+- ☐ 3.5 Debug-Build und Gerätetest auf Android 17.
 
-    # Entschlüsselt den Release-Signierschlüssel aus dem Secret DSK_SIGNING (Base64-codierte
-    # .jks-Datei) in einen temporären Pfad und prüft mit keytool, dass Alias und Passwort
-    # passen, bevor der eigentliche Build startet. Der Pfad landet als nicht-geheimer Wert
-    # in ANDROID_KEYSTORE_PATH (GITHUB_ENV); die Passwörter selbst werden nirgends geloggt.
-    # Läuft nur bei mode=release - und das ist (siehe oben) ausschliesslich über einen
-    # manuellen Lauf erreichbar, nie über einen Push.
-    - name: DSK-Signierschlüssel vorbereiten
-      if: env.IS_RELEASE == 'true'
-      shell: bash
-      env:
-        DSK_SIGNING: ${{ secrets.DSK_SIGNING }}
-        ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-        ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-      run: |
-        set -euo pipefail
-        test -n "${DSK_SIGNING:-}"
-        test -n "${ANDROID_KEYSTORE_PASSWORD:-}"
-        test -n "${ANDROID_KEY_ALIAS:-}"
-        echo "$DSK_SIGNING" | base64 --decode > "$RUNNER_TEMP/dsk-signing.jks"
-        test -s "$RUNNER_TEMP/dsk-signing.jks"
-        keytool -list -keystore "$RUNNER_TEMP/dsk-signing.jks" \
-          -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
-        echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/dsk-signing.jks" >> "$GITHUB_ENV"
+### 4. Kotlin und Architektur
+- ☐ 4.1 Bestehenden Kotlin-Code auf aktuelle Compiler-Warnungen und veraltete Android-/Kotlin-APIs prüfen.
+- ☐ 4.2 Nur dort modernisieren, wo es Stabilität, Wartbarkeit oder Android-Kompatibilität verbessert; keine pauschale Neuschreibung.
+- ☐ 4.3 Coroutines, Lifecycle, Room/KSP und Netzwerkzugriff auf zueinander passende stabile Versionen aktualisieren.
+- ☐ 4.4 Room-Datenbank und Verlauf nach jedem relevanten Update testen.
+- ☐ 4.5 Alte Gradle-Properties, Jetifier und nicht mehr benötigte Konfigurationen erst entfernen, wenn nachweislich entbehrlich.
 
-    # mode=release: baut NUR die signierte Release-Variante (inkl. vollem "build",
-    # das auch die Release-Tests/Lint mit abdeckt) - es entsteht dabei bewusst
-    # keine Debug-APK. mode=debug: baut NUR die Debug-Variante. Beide Modi sind
-    # exklusiv, nie wird in einem Lauf beides gebaut.
-    - name: Build with Gradle
-      shell: bash
-      env:
-        ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-        ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-        ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-      run: |
-        set -euo pipefail
-        if [ "$IS_RELEASE" = "true" ]; then
-          ./gradlew assembleRelease testReleaseUnitTest lintRelease 2>&1 | tee build.log
-        else
-          ./gradlew assembleDebug testDebugUnitTest lintDebug 2>&1 | tee build.log
-        fi
+### 5. Bibliotheken und Abschluss
+- ☐ 5.1 AndroidX Core, AppCompat, ConstraintLayout, Preference und Lifecycle aktualisieren.
+- ☐ 5.2 Material, Room, Coroutines, Retrofit/Gson und mXparser einzeln aktualisieren und testen.
+- ☐ 5.3 Lizenz-/F-Droid-Verträglichkeit aller Abhängigkeiten prüfen.
+- ☐ 5.4 Unit-Tests, Lint, Debug- und Release-Build erfolgreich durchlaufen lassen.
+- ☐ 5.5 Abschließender Geräte- und Offline-Test; erst danach neuen Release erstellen.
 
-    - name: Debug-APK als Artifact hochladen
-      if: success() && env.IS_RELEASE == 'false'
-      uses: actions/upload-artifact@v4
-      with:
-        name: debug-apk
-        path: app/build/outputs/apk/debug/*.apk
-        if-no-files-found: warn
+### 6. Weitere offene Projektpunkte
+- ☐ F1 Kosmetischer Fehler: `currencySpinner2` kann nach Auswahl über den Suchdialog unter den Swap-Button rutschen. Details in `CLAUDE_WISSEN.md`.
+- ☐ B6 Möglichst aktuelle Wechselkurse bereits beim Release-Build als Asset mitliefern und beim ersten Start lokal übernehmen.
+- ☑ A9 Debug-Trigger durch den erfolgreichen Debug-CI-Lauf 49673886211 bestätigt.
+- ☐ E1 README-Badges und Links vom Original auf das eigene Repository umstellen.
 
-    - name: Signierte Release-APK als Artifact hochladen
-      if: success() && env.IS_RELEASE == 'true'
-      uses: actions/upload-artifact@v4
-      with:
-        name: release-apk
-        path: app/build/outputs/apk/release/*.apk
-        if-no-files-found: warn
-
-    - name: Build-Log in Job-Zusammenfassung
-      if: failure()
-      run: |
-        set +e
-        {
-          echo '### Build fehlgeschlagen – letzte 200 Zeilen'
-          echo '```'
-          if [ -f build.log ]; then
-            tail -n 200 build.log
-          else
-            echo "Kein build.log vorhanden - der Fehlschlag ist vor dem Schritt \"Build with Gradle\" aufgetreten (z. B. beim Checkout oder bei Setup-Java)."
-          fi
-          echo '```'
-        } >> "$GITHUB_STEP_SUMMARY"
-
-    # Committet den Fehlerausschnitt auf den eigenen Branch "ci-logs".
-    # Dieser Branch ist NICHT in "on: push" eingetragen, löst also keinen neuen Lauf aus.
-    # Der Inhalt ist als rohe Datei ohne GitHub-Login lesbar, z. B. über
-    # https://raw.githubusercontent.com/<owner>/<repo>/ci-logs/ci-last-error.log
-    #
-    # Wichtig: "set +e" steht bewusst ganz oben. Ohne das bricht die Standard-Shell
-    # von GitHub Actions (läuft mit "-e", d. h. erster Fehler beendet das Skript sofort)
-    # genau dann ab, wenn build.log fehlt (Fehlschlag vor dem Gradle-Build) - und dann
-    # würde auch "git push" nie ausgeführt, der ci-logs-Branch bliebe veraltet stehen.
-    - name: Build-Fehler auf ci-logs committen
-      if: failure()
-      run: |
-        set +e
-
-        if [ -f build.log ]; then
-          tail -n 200 build.log > ci-last-error.log
-        else
-          echo "Kein build.log vorhanden - der Fehlschlag ist vor dem Schritt \"Build with Gradle\" aufgetreten (z. B. beim Checkout oder bei Setup-Java). Die genaue Fehlermeldung steht nur im Job-Log in der GitHub-Oberfläche." > ci-last-error.log
-        fi
-        {
-          echo ""
-          echo "---"
-          echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          echo "Commit: $GITHUB_SHA"
-          echo "Zeit: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-        } >> ci-last-error.log
-
-        git config user.name "github-actions[bot]"
-        git config user.email "github-actions[bot]@users.noreply.github.com"
-
-        git fetch origin ci-logs
-        if git show-ref --verify --quiet refs/remotes/origin/ci-logs; then
-          git checkout -B ci-logs origin/ci-logs
-        else
-          git checkout --orphan ci-logs
-          git rm -rf . >/dev/null 2>&1
-        fi
-
-        git add ci-last-error.log
-        git commit -m "CI-Fehlerbericht für $GITHUB_SHA"
-        git push origin ci-logs
-
-  # Läuft nur bei mode=release - und das ist ausschliesslich über einen manuellen
-  # "Run workflow"-Lauf mit Dropdown-Auswahl "release" erreichbar, niemals über
-  # einen Push. Veröffentlicht die signierte Release-APK aus dem build-Job als
-  # GitHub-Release in diesem Repository UND im Repository FDroid-Repository und
-  # stößt dort per repository_dispatch die Aktualisierung des F-Droid-Index an.
-  publish-release:
-    name: Release veröffentlichen und F-Droid-Index anstoßen
-    needs: [ determine-mode, build ]
-    if: needs.determine-mode.outputs.mode == 'release'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Signierte Release-APK herunterladen
-        uses: actions/download-artifact@v4
-        with:
-          name: release-apk
-          path: apk
-
-      - name: Release in Calculator-inator und FDroid-Repository veröffentlichen
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          FDROID_REPO_TOKEN: ${{ secrets.FDROID_REPO_TOKEN }}
-          VERSION_NAME: ${{ needs.build.outputs.version_name }}
-        run: |
-          set -euo pipefail
-          test -n "$GH_TOKEN"
-          test -n "$FDROID_REPO_TOKEN" || { echo "GitHub Secret FDROID_REPO_TOKEN fehlt."; exit 1; }
-
-          APK=$(find apk -maxdepth 1 -name '*.apk' -print -quit)
-          test -n "$APK" || { echo "Keine Release-APK im Artifact gefunden."; exit 1; }
-          RELEASE_APK="calculator-inator-${{ github.run_number }}.apk"
-          mv "$APK" "$RELEASE_APK"
-
-          TAG="calculator-inator-build-${{ github.run_number }}"
-          TITLE="Calculator-inator – $VERSION_NAME"
-          NOTES="Calculator-inator: Android-Taschenrechner mit Einheiten- und Währungsumrechner. Zum Installieren die APK herunterladen und öffnen."
-
-          GH_TOKEN="$GH_TOKEN" gh release create "$TAG" "$RELEASE_APK" \
-            --repo "${{ github.repository }}" \
-            --target "${{ github.sha }}" \
-            --title "$TITLE" \
-            --notes "$NOTES"
-
-          GH_TOKEN="$FDROID_REPO_TOKEN" gh release create "$TAG" "$RELEASE_APK" \
-            --repo Chialya/FDroid-Repository \
-            --title "$TITLE" \
-            --notes "$NOTES"
-
-          GH_TOKEN="$FDROID_REPO_TOKEN" gh api --method POST repos/Chialya/FDroid-Repository/dispatches \
-            -f event_type=calculator-inator-apk-ready \
-            -F client_payload[tag]="$TAG"
-          echo "Calculator-inator-APK in beiden Repositories veröffentlicht; F-Droid-Indexierung angestoßen."
+## Vorgehen
+- Jeder technische Schritt bleibt klein und erhält einen eigenen Commit.
+- Nach jedem Schritt einen Debug-Build auslösen und CI-Ergebnis prüfen; Releases nur manuell und nur nach ausdrücklicher Veröffentlichungsentscheidung.
+- Bibliotheksversionen vor jedem Schritt aktuell recherchieren und Kompatibilität prüfen.
+- Build-Erfolg oder Gerätetests erst als bestätigt markieren, wenn der Nutzer das Ergebnis geprüft hat.
