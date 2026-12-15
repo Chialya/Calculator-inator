@@ -3,29 +3,69 @@ name: Android CI
 on:
   push:
     branches: [ main ]
-    paths-ignore:
-      - '**/*.md'
-  pull_request:
-    branches: [ main ]
-    paths-ignore:
-      - '**/*.md'
   workflow_dispatch:
     inputs:
-      release:
-        description: 'Release-APK bauen und veröffentlichen (GitHub Release + F-Droid-Index anstoßen)'
-        type: boolean
-        default: false
+      mode:
+        description: 'Was soll gebaut werden?'
+        type: choice
+        options:
+          - debug
+          - release
+        default: debug
 
 permissions:
   contents: write
 
 jobs:
+  # Einzige Stelle, an der entschieden wird, OB und WAS in diesem Lauf gebaut wird.
+  # Normaler Push/Datei-Upload ohne besondere Kennzeichnung => mode=none, der
+  # nachfolgende build-Job läuft dann gar nicht erst an (kein Checkout, kein Gradle,
+  # keine APK - egal welche oder wie viele Dateien geändert wurden).
+  #
+  # Schalter (jeweils EINER, nie beide gleichzeitig):
+  #   - Commit-Nachricht enthält "[build-debug]"     => mode=debug
+  #   - Commit-Nachricht enthält "[publish-release]" => mode=release
+  #   - Manueller Lauf über "Run workflow"            => mode = Auswahl im Dropdown
+  # Ohne einen dieser Auslöser: mode=none, nichts wird gebaut.
+  determine-mode:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+    steps:
+      - name: Modus bestimmen
+        id: mode
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODE="${{ inputs.mode }}"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            MSG=$(cat <<'EOF'
+          ${{ github.event.head_commit.message }}
+          EOF
+          )
+            if printf '%s' "$MSG" | grep -qF '[publish-release]'; then
+              MODE="release"
+            elif printf '%s' "$MSG" | grep -qF '[build-debug]'; then
+              MODE="debug"
+            else
+              MODE="none"
+            fi
+          else
+            MODE="none"
+          fi
+          echo "Ermittelter Modus: $MODE"
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: determine-mode
+    if: needs.determine-mode.outputs.mode != 'none'
     outputs:
       version_name: ${{ steps.version.outputs.version_name }}
-      is_release: ${{ steps.release_check.outputs.is_release }}
 
     runs-on: ubuntu-latest
+    env:
+      IS_RELEASE: ${{ needs.determine-mode.outputs.mode == 'release' }}
 
     steps:
     - uses: actions/checkout@v3
@@ -38,24 +78,6 @@ jobs:
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
-
-    # Einzige Stelle, an der entschieden wird, ob dieser Lauf ein Release ist:
-    # entweder manuell über "Run workflow" mit angehaktem "release", oder über
-    # einen Push, dessen Commit-Nachricht "[publish-release]" enthält. Alle
-    # anderen Schritte (Signierschlüssel, Release-Variante, Veröffentlichung)
-    # richten sich nach IS_RELEASE/is_release statt die Bedingung zu wiederholen.
-    - name: Release-Bedingung bestimmen
-      id: release_check
-      shell: bash
-      run: |
-        set -euo pipefail
-        if [ "${{ (github.event_name == 'workflow_dispatch' && inputs.release) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publish-release]')) }}" = "true" ]; then
-          echo "IS_RELEASE=true" >> "$GITHUB_ENV"
-          echo "is_release=true" >> "$GITHUB_OUTPUT"
-        else
-          echo "IS_RELEASE=false" >> "$GITHUB_ENV"
-          echo "is_release=false" >> "$GITHUB_OUTPUT"
-        fi
 
     # Versionsbezeichnung aus Build-Nummer + Datum/Uhrzeit statt einer statischen Nummer,
     # die mit der des Original-Projekts identisch waere (versionCode 7 / versionName 1.3.0).
@@ -75,8 +97,7 @@ jobs:
     # .jks-Datei) in einen temporären Pfad und prüft mit keytool, dass Alias und Passwort
     # passen, bevor der eigentliche Build startet. Der Pfad landet als nicht-geheimer Wert
     # in ANDROID_KEYSTORE_PATH (GITHUB_ENV); die Passwörter selbst werden nirgends geloggt.
-    # Läuft nur bei einem Release-Lauf - an jedem normalen Push wird ohnehin keine
-    # Release-Variante gebaut, der Schlüssel würde also nur ungenutzt entschlüsselt.
+    # Läuft nur bei mode=release - bei mode=debug würde der Schlüssel ungenutzt entschlüsselt.
     - name: DSK-Signierschlüssel vorbereiten
       if: env.IS_RELEASE == 'true'
       shell: bash
@@ -95,10 +116,10 @@ jobs:
           -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
         echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/dsk-signing.jks" >> "$GITHUB_ENV"
 
-    # An einem normalen Push/PR wird nur die Debug-Variante gebaut und geprüft -
-    # die signierte Release-Variante entsteht nur, wenn IS_RELEASE=true ist (siehe
-    # oben), damit nicht bei jedem Push zwei APKs gebaut werden, obwohl nur eine
-    # davon jemals genutzt wird.
+    # mode=release: baut NUR die signierte Release-Variante (inkl. vollem "build",
+    # das auch die Release-Tests/Lint mit abdeckt) - es entsteht dabei bewusst
+    # keine Debug-APK. mode=debug: baut NUR die Debug-Variante. Beide Modi sind
+    # exklusiv, nie wird in einem Lauf beides gebaut.
     - name: Build with Gradle
       shell: bash
       env:
@@ -108,13 +129,13 @@ jobs:
       run: |
         set -euo pipefail
         if [ "$IS_RELEASE" = "true" ]; then
-          ./gradlew build 2>&1 | tee build.log
+          ./gradlew assembleRelease testReleaseUnitTest lintRelease 2>&1 | tee build.log
         else
           ./gradlew assembleDebug testDebugUnitTest lintDebug 2>&1 | tee build.log
         fi
 
     - name: Debug-APK als Artifact hochladen
-      if: success()
+      if: success() && env.IS_RELEASE == 'false'
       uses: actions/upload-artifact@v4
       with:
         name: debug-apk
@@ -186,16 +207,14 @@ jobs:
         git commit -m "CI-Fehlerbericht für $GITHUB_SHA"
         git push origin ci-logs
 
-  # Läuft nur, wenn der build-Job eine Release-Bedingung festgestellt hat
-  # (manuell über "Run workflow" mit angehaktem "release", oder Push mit
-  # "[publish-release]" in der Commit-Nachricht). Veröffentlicht dieselbe
-  # signierte Release-APK aus dem build-Job als GitHub-Release in diesem
-  # Repository UND im Repository FDroid-Repository und stößt dort per
-  # repository_dispatch die Aktualisierung des F-Droid-Index an.
+  # Läuft nur bei mode=release. Veröffentlicht die signierte Release-APK aus dem
+  # build-Job als GitHub-Release in diesem Repository UND im Repository
+  # FDroid-Repository und stößt dort per repository_dispatch die Aktualisierung
+  # des F-Droid-Index an.
   publish-release:
     name: Release veröffentlichen und F-Droid-Index anstoßen
-    needs: build
-    if: needs.build.outputs.is_release == 'true'
+    needs: [ determine-mode, build ]
+    if: needs.determine-mode.outputs.mode == 'release'
     runs-on: ubuntu-latest
     permissions:
       contents: write
