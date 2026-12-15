@@ -8,42 +8,50 @@ App auf den neuesten Stand bringen und für Android 17 (API 37) fit machen. Fork
 ## Feste Rahmenbedingungen
 - Repo `Chialya/Calculator-inator`, Branch `main`.
 - Kleine Schritte: pro Schritt ein Commit und ein CI-Lauf. Jeder Schritt nur nach Freigabe des Nutzers; danach diese Datei aktualisieren.
-- Chat kann nichts bauen oder testen: Erfolg erst melden, wenn der Nutzer den grünen CI-Lauf oder den Gerätetest bestätigt hat. CI-Fehler selbst lassen sich über den Branch `ci-logs` auslesen (siehe `CLAUDE.md`/`CLAUDE_WISSEN.md`) – **funktioniert aber nur, wenn der Fehler im Gradle-Build selbst auftritt; schlägt ein früherer Schritt fehl (z. B. Checkout), bleibt der Log-Eintrag stehen und muss der Nutzer per Screenshot liefern.**
+- Chat kann nichts bauen oder testen: Erfolg erst melden, wenn der Nutzer den grünen CI-Lauf oder den Gerätetest bestätigt hat. CI-Fehler selbst lassen sich über den Branch `ci-logs` auslesen (siehe `CLAUDE.md`/`CLAUDE_WISSEN.md`) – funktioniert aber nur, wenn der Fehler im Gradle-Build selbst auftritt; schlägt ein früherer Schritt fehl, muss der Nutzer die Fehlermeldung per Screenshot liefern.
 - Versionsnummern von Bibliotheken vor dem jeweiligen Schritt per Suche prüfen, nicht aus dem Gedächtnis setzen.
 - Kommunikation: Deutsch, knapp, Alltagssprache, einfach erklären. Dem Nutzer immer präzise sagen, wenn er selbst etwas tun soll. MD-Dateien kurz halten, Veraltetes ersetzen statt anhängen.
+- **Wichtig (15.12.2026):** Zwischen Chat-Sitzungen können auch andere Claude-Instanzen (z. B. Claude Code) oder der Nutzer selbst direkt am Repo arbeiten, ohne diese Datei zu aktualisieren. Bei Zweifeln am aktuellen Stand: Commit-Historie und die tatsächlichen Dateien im Repo prüfen, nicht blind auf diese Datei verlassen.
 
 ## Entscheidungen
-- Kursdienst: **Frankfurter v1** (`api.frankfurter.dev/v1/latest`, ohne Schlüssel, kostenlos, Open Source; Referenzkurse, kein Live-Handel). Grundentscheidung 14.12.2026, am selben Tag präzisiert: **v1 statt v2** gewählt, weil v1 fast dasselbe Antwortformat wie bisher liefert (`{base, date, rates}`-Objekt) und daher kaum Codeänderungen braucht. v2 (`/v2/rates`) liefert stattdessen ein Array einzelner Datensätze (`{date, base, quote, rate}`) ohne `rates`-Objekt und hätte Modell und Deserializer größer umgebaut. v1 ist laut Frankfurter-Doku nicht abgeschaltet, nur „deprecated zugunsten v2, bleibt aber unbegrenzt verfügbar“. Vom Nutzer am 14.12.2026 noch einmal ausdrücklich bestätigt: kein API-Key, keine Registrierung nötig.
+- Kursdienst: **Frankfurter v1** (`api.frankfurter.dev/v1/latest`, ohne Schlüssel, kostenlos, Open Source; Referenzkurse, kein Live-Handel). Grundentscheidung 14.12.2026, am selben Tag präzisiert: **v1 statt v2** gewählt, weil v1 fast dasselbe Antwortformat wie bisher liefert (`{base, date, rates}`-Objekt) und daher kaum Codeänderungen braucht. v1 ist laut Frankfurter-Doku nicht abgeschaltet, nur „deprecated zugunsten v2, bleibt aber unbegrenzt verfügbar“.
 - Offline-Betrieb: Kurse werden lokal in SharedPreferences gespeichert und beim Start/Refresh weiterverwendet, auch wenn ein Abruf fehlschlägt – das gab es schon vor diesem Projekt, nicht neu gebaut.
-- Quellenhinweis (14.12.2026 umgesetzt, siehe B4): kleiner Text unter dem Ergebnisfeld, normal „Rates: Frankfurter · updated \<Datum\>“, bei fehlgeschlagenem Abruf rot „No connection – showing last known rates from \<Datum\>“ (bzw. ohne Datum, falls noch nie Kurse geladen wurden). Zusätzlich existiert weiterhin der Link in Einstellungen → Über.
-- Wunsch des Nutzers (14.12.2026, noch nicht umgesetzt): Kurse sollen möglichst schon beim Release-Build mitgeliefert werden, damit die App auch direkt nach der Installation ohne ersten Online-Abruf einen (wenn auch mit der Zeit veraltenden) Kurs anzeigen kann. Als Schritt **B6** aufgenommen.
+- Quellenhinweis (14.12.2026 umgesetzt, siehe B4): kleiner Text unter dem Ergebnisfeld, normal „Rates: Frankfurter · updated \<Datum\>“, bei fehlgeschlagenem Abruf rot „No connection – showing last known rates from \<Datum\>“. Zusätzlich existiert weiterhin der Link in Einstellungen → Über.
+- Wunsch des Nutzers (14.12.2026, noch nicht umgesetzt): Kurse sollen möglichst schon beim Release-Build mitgeliefert werden. Als Schritt **B6** aufgenommen.
+- **App-ID (15.12.2026 entschieden, E2):** bleibt `com.inator.calculator`. Durch die eigene Signatur (DSK-Schlüssel, siehe A5) überschreibt das weder Installationen des Originals noch wird es von ihnen überschrieben.
+- **Release-Weg (15.12.2026 entschieden, E3):** Veröffentlichung über GitHub Release in diesem Repo **und** im gemeinsamen Repo `Chialya/FDroid-Repository` (wie bei [[shade]]/Synocourier), inkl. automatischem Anstoß der F-Droid-Indexierung. Ausgelöst nur bewusst, nie automatisch bei jedem Push (siehe A6).
+- **Versionsbezeichnung (15.12.2026 entschieden):** `versionName`/Release-Titel zeigen „Build ## (Datum Uhrzeit)“ statt einer statischen Nummer, die mit dem Original-Projekt identisch wäre. Grund: der Nutzer bemängelte, dass der erste Testrelease (Build 35) noch `versionCode 7`/`versionName 1.3.0` zeigte – exakt wie das unveränderte Original.
 
-## Aktueller Zustand (14.12.2026)
-- CI-Lauf #19 vom Nutzer bestätigt grün für `1b290b0e` (A3), `0745ab14` (B5), `826d55b5` (B4 Teil 1).
-- Danach vier weitere Commits zu B4 Teil 2 (`20ca51d3`/`c603525a`/`dbc6d57f`/`08eef2b0`) – Lauf dazu laut Nutzer zunächst fehlgeschlagen (#25), Ursache war unklar, da der `ci-logs`-Branch nicht aktualisiert wurde.
-- **CI-Lauf #27 vom Nutzer bestätigt grün.** B4 (Teil 1+2) damit im CI bestätigt; Gerätetest zu B4 (Hinweistext, Offline-Warnung) und B5 (EUR in der Liste?) steht noch aus.
-- **`ci-logs`-Mechanismus repariert (A4, Commit `d31fc79`):** Schritt „Build-Fehler auf ci-logs committen“ bricht jetzt nicht mehr ab, wenn `build.log` fehlt (Fehlschlag vor dem Gradle-Build) – schreibt dann einen Platzhaltertext statt abzubrechen, `git push` läuft in jedem Fall. CI-Lauf dazu (Push auf `main`) noch nicht vom Nutzer bestätigt.
-- **Release-Signierschlüssel reintegriert (A5, Commit `3c2d411` im Workflow; `app/build.gradle` dazu bereits von anderer Instanz/Sitzung passend umgebaut, vor diesem Commit auf `main`):** CI entschlüsselt jetzt das Secret `DSK_SIGNING` (Base64-`.jks`, Alias `synocourier`, gemeinsamer Schlüssel mit [[shade]]/Synocourier) in einen temporären Keystore, prüft ihn per `keytool`, und `app/build.gradle` signiert damit den Release-Build über die Umgebungsvariablen `ANDROID_KEYSTORE_PATH`/`_PASSWORD`/`ANDROID_KEY_ALIAS`/`ANDROID_KEY_PASSWORD`. Lokaler Fallback über `secure.properties` bleibt erhalten. Release-APK wird zusätzlich zur Debug-APK als Artifact „release-apk“ hochgeladen. CI-Lauf dazu noch nicht vom Nutzer bestätigt.
-- Ein bekannter, offener Punkt aus dem Gerätetest: F1 (optischer Fehler, Position-2-Anzeige rutscht unter Swap-Button) – auf Feature-Liste.
-- Toolchain und Zielplattform sonst auf Stand Mai 2023 (SDK 33, Schritt C/D).
+## Aktueller Zustand (15.12.2026)
+- **CI-Build #30 vom Nutzer bestätigt grün.** Damit sind A4 (ci-logs-Fix) und A5 (Release-Signierschlüssel) im CI bestätigt.
+- **A6 Veröffentlichungsweg eingerichtet (Commit `259e5e6`):** neuer Job `publish-release`, läuft nur bei `workflow_dispatch` (Haken „release“) oder wenn die Commit-Message `[publish-release]` enthält. Veröffentlicht die signierte Release-APK als GitHub-Release in diesem Repo und in `Chialya/FDroid-Repository` (F-Droid-Metadaten dort: `fdroid/metadata/com.inator.calculator.yml`) und stößt per `repository_dispatch` die F-Droid-Indexierung an.
+- **Testweise ausgelöst (15.12.2026):** Build 35 – laut Nutzer ein bewusster Test der Anbindung an die alternative Paketquelle, kein regulärer Release. GitHub-Release `calculator-inator-build-35` existiert entsprechend in beiden Repos.
+- **Zwei Korrekturen danach (15.12.2026):**
+  - Toter `IssueTracker`-Link in `FDroid-Repository/fdroid/metadata/com.inator.calculator.yml` entfernt (Issues sind im Calculator-inator-Repo deaktiviert, 410-Fehler; kein Ersatzlink vorhanden).
+  - Versionsbezeichnung umgestellt: `app/build.gradle` liest `versionCode`/`versionName` jetzt aus `ANDROID_VERSION_CODE`/`ANDROID_VERSION_NAME` (von der CI gesetzt: Build-Nummer + Datum/Uhrzeit Europe/Berlin), lokaler Fallback bleibt `7`/`1.3.0-dev`. Der Release-Titel im `publish-release`-Job verwendet dieselbe Bezeichnung (Job-Output `version_name`), damit App und GitHub-Release denselben Text zeigen. Noch kein CI-Lauf dazu vom Nutzer bestätigt.
+- `ANDROID_KEY_ALIAS` wird hier als eigenes Secret übergeben statt wie bei [[shade]]/Synocourier fest im Workflow zu stehen – laut Nutzer technisch unterschiedlich umgesetzt (vermutlich von verschiedenen Claude-Instanzen), kommt aber aufs selbe hinaus. Keine Änderung nötig.
+- Gerätetest zu B4 (Hinweistext, Offline-Warnung) und B5 (EUR in der Liste) steht weiterhin aus.
+- Bekannter offener Punkt: F1 (kosmetischer Fehler, Position-2-Anzeige rutscht unter Swap-Button).
+- **Zu beachten:** Toolchain/Zielplattform sind weiterhin auf Stand Mai 2023 (SDK 33); Schritt C (Toolchain) und D (Android 17) wurden noch nicht begonnen, obwohl über A6 bereits ein (als Test deklarierter) Release veröffentlicht wurde.
 
 ## Schritte
 Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 
 ### A. Build wieder grün
 - ☑ A1 Ersten CI-Lauf abgewartet: rot wie vermutet, Fehler „Android Gradle plugin requires Java 17 to run. You are currently using Java 11.“
-- ☑ A2 Workflow repariert: `setup-java` auf JDK 17 gestellt. Build grün (Lauf #6, Commit `142903c`). `checkout`/`setup-java` bleiben vorerst `@v3` (Update auf aktuelle Actions-Version gehört in Schritt C, nicht einzeln vorgezogen).
-- ☑ A3 CI lud keine installierbare APK hoch, nur Kompilier-Check. Schritt `actions/upload-artifact@v4` ergänzt (Debug-APK, Commit `1b290b0e`). CI grün (Lauf #19, Nutzer bestätigt).
-- ◐ A4 `ci-logs`-Mechanismus repariert (Commit `d31fc79`, siehe „Aktueller Zustand“ oben). CI-Lauf noch nicht vom Nutzer bestätigt.
-- ◐ A5 **Neu:** Release-Signierschlüssel (DSK, Secrets `DSK_SIGNING`/`ANDROID_KEYSTORE_PASSWORD`/`ANDROID_KEY_ALIAS`/`ANDROID_KEY_PASSWORD`) wieder eingebunden, genauso wie bei [[shade]]/Synocourier (Commit `3c2d411` im Workflow). CI-Lauf noch nicht vom Nutzer bestätigt.
+- ☑ A2 Workflow repariert: `setup-java` auf JDK 17 gestellt. Build grün (Lauf #6, Commit `142903c`).
+- ☑ A3 `actions/upload-artifact@v4` ergänzt (Debug-APK, Commit `1b290b0e`). CI grün (Lauf #19, Nutzer bestätigt).
+- ☑ A4 `ci-logs`-Mechanismus repariert (Commit `d31fc79`). CI grün (Build #30, Nutzer bestätigt).
+- ☑ A5 Release-Signierschlüssel (DSK, Secrets `DSK_SIGNING`/`ANDROID_KEYSTORE_PASSWORD`/`ANDROID_KEY_ALIAS`/`ANDROID_KEY_PASSWORD`) eingebunden, genauso wie bei [[shade]]/Synocourier (`app/build.gradle`: Commit `db9af694`; Workflow: Commit `3c2d411`). CI grün (Build #30, Nutzer bestätigt).
+- ☑ A6 **Veröffentlichungsweg** eingerichtet (Commit `259e5e6`): Job `publish-release`, GitHub Release + `Chialya/FDroid-Repository` + F-Droid-Index-Dispatch (siehe „Aktueller Zustand“). Versionsbezeichnung dazu am 15.12.2026 korrigiert (Commits `bf29dcb`/`3b57342`), CI-Lauf dazu noch nicht bestätigt.
 
 ### B. Währungsrechner reparieren (eigentlicher Funktionsfehler)
 - ☑ B1 Kursdienst gewählt: Frankfurter v1 (siehe Entscheidungen).
 - ☑ B2 Basis-URL in `Data.kt` auf `https://api.frankfurter.dev/v1/` umgestellt. CI grün (Commit `367e4fe`), vom Nutzer bestätigt.
-- ☑ B3 Fehler behoben: Absturz bei Fehlerantwort, falsches Datumsformat. CI grün (Commit `45d2f60`, Lauf #11), per Gerätetest bestätigt (14.12.2026).
+- ☑ B3 Fehler behoben: Absturz bei Fehlerantwort, falsches Datumsformat. CI grün (Commit `45d2f60`, Lauf #11), per Gerätetest bestätigt.
 - ◐ B4 Quellenhinweis Teil 1 (`826d55b5`) + Teil 2 (`20ca51d3`/`c603525a`/`dbc6d57f`/`08eef2b0`) im Code umgesetzt. CI grün (Lauf #27, Nutzer bestätigt). Gerätetest steht noch aus.
 - ◐ B5 EUR-Fix im Code umgesetzt (Commit `0745ab14`), CI grün (Lauf #19). Gerätetest steht noch aus.
-- ☐ B6 **Neu (Wunsch des Nutzers):** Kurse sollen schon im Release-Build enthalten sein, nicht erst beim ersten Online-Abruf geladen werden. Grobidee: CI holt beim Bauen aktuelle Kurse und legt sie als Asset in der APK ab; App lädt diese Datei nur, wenn noch gar kein SharedPreferences-Cache existiert (erster Start). Mitgelieferte Kurse werden mit jedem Build älter – nur Startwert, kein Ersatz für den normalen Online-Abruf. Eigener, größerer Schritt, noch nicht begonnen.
+- ☐ B6 **Neu (Wunsch des Nutzers):** Kurse sollen schon im Release-Build enthalten sein. Grobidee: CI holt beim Bauen aktuelle Kurse und legt sie als Asset in der APK ab; App lädt diese Datei nur beim allerersten Start. Noch nicht begonnen.
 
 ### C. Toolchain schrittweise (je Schritt ein Build)
 - ☐ C1 Gradle-Wrapper + Android-Gradle-Plugin auf aktuelle stabile Version. Dabei auch `actions/checkout` und `actions/setup-java` im CI-Workflow auf aktuelle Version heben (derzeit `@v3`).
@@ -59,13 +67,13 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☐ D4 Manifest und Widget: `allowBackup`/Backup-Regeln, Zurück-Geste prüfen, Widget-Fehler `BACKSPACE` bei leerer Eingabe.
 - ☐ D5 Test auf Android-17-Emulator oder Gerät (Nutzer).
 
-### E. Fork-Identität und Veröffentlichung (Nutzerentscheide)
-- ☐ E1 `README.md`: Links/Badges auf das eigene Repo, Hinweis „Fork von …“, Lizenz bleibt GPL-3.0.
-- ☐ E2 App-ID: `com.inator.calculator` beibehalten oder ändern (bei eigener Signatur lassen sich Installationen des Originals nicht überschreiben).
-- ☐ E3 `fastlane`-Metadaten und Release-Weg (z. B. gemeinsame F-Droid-Paketquelle) festlegen.
+### E. Fork-Identität und Veröffentlichung
+- ☐ E1 `README.md`: Links/Badges auf das eigene Repo, Hinweis „Fork von …“, Lizenz bleibt GPL-3.0. Noch offen.
+- ☑ E2 App-ID bleibt `com.inator.calculator` (siehe Entscheidungen, 15.12.2026).
+- ☑ E3 Release-Weg: `Chialya/FDroid-Repository`, siehe A6 (15.12.2026).
 
 ### F. Feature-/Fehler-Liste (kein akuter Handlungsbedarf, nur gesammelt)
-- ☐ F1 Optischer Fehler im Währungsrechner: Anzeige von `currencySpinner2` (Position 2) rutscht nach Auswahl über den Such-Dialog teils unter den Swap-Button. Gefunden beim Gerätetest 14.12.2026, rein kosmetisch (kein Absturz). Details und Fix-Idee in `CLAUDE_WISSEN.md`, Abschnitt „Bekannte Fehler“.
+- ☐ F1 Optischer Fehler im Währungsrechner: Anzeige von `currencySpinner2` (Position 2) rutscht nach Auswahl über den Such-Dialog teils unter den Swap-Button. Details und Fix-Idee in `CLAUDE_WISSEN.md`, Abschnitt „Bekannte Fehler“.
 
 ## Fortschritt
 | Datum | Punkt | Commit | Build | Gerätetest |
@@ -74,10 +82,14 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 14.12.2026 | B1 Kursdienst Frankfurter gewählt | – | – | – |
 | 14.12.2026 | A1 erster CI-Lauf: rot, JDK-Fehler wie vermutet | `47b2250` | rot | – |
 | 14.12.2026 | A2 Workflow auf JDK 17 umgestellt, zusätzlich `ci-logs`-Branch für Fehlerlogs eingerichtet | `142903c` | grün | – |
-| 14.12.2026 | B2 Währungsrechner auf Frankfurter v1 umgestellt (Entscheidung v2→v1 präzisiert) | `367e4fe` | grün (Nutzer bestätigt) | – |
+| 14.12.2026 | B2 Währungsrechner auf Frankfurter v1 umgestellt | `367e4fe` | grün (Nutzer bestätigt) | – |
 | 14.12.2026 | B3 Zwei Codefehler behoben (Absturz bei Fehlerantwort, Datumsformat) | `45d2f60` | grün (Nutzer bestätigt, Lauf #11) | – |
-| 14.12.2026 | Gerätetest: App stürzt nicht ab, Umrechnung funktioniert (1 USD → 1,43 CAD). Zwei neue Fehler gefunden: EUR fehlt (B5), Position-2-Anzeige rutscht (F1) | – | – | teilweise erfolgreich |
+| 14.12.2026 | Gerätetest: App stürzt nicht ab, Umrechnung funktioniert. Zwei neue Fehler gefunden: EUR fehlt (B5), Position-2-Anzeige rutscht (F1) | – | – | teilweise erfolgreich |
 | 14.12.2026 | A3 CI lädt Debug-APK als Artifact hoch; B5 EUR-Fix; B4 Teil 1 Quellenlink korrigiert | `1b290b0e`/`0745ab14`/`826d55b5` | grün (Lauf #19, Nutzer bestätigt) | – |
-| 14.12.2026 | B4 Teil 2: Hinweistext/Offline-Warnung unter dem Ergebnisfeld, zunächst als rot gemeldet (Lauf #25), nach weiterer Prüfung grün bestätigt | `20ca51d3`/`c603525a`/`dbc6d57f`/`08eef2b0` | grün (Lauf #27, Nutzer bestätigt) | – |
-| 14.12.2026 | A4 ci-logs-Mechanismus repariert (greift jetzt auch bei Fehlschlag vor dem Gradle-Build) | `d31fc79` | noch nicht bestätigt | – |
-| 14.12.2026 | A5 Release-Signierschlüssel (DSK) aus Secrets reintegriert, Release-APK wird jetzt signiert und als Artifact hochgeladen | `3c2d411` (Workflow), `app/build.gradle`-Seite bereits vorher auf `main` | noch nicht bestätigt | – |
+| 14.12.2026 | B4 Teil 2: Hinweistext/Offline-Warnung unter dem Ergebnisfeld | `20ca51d3`/`c603525a`/`dbc6d57f`/`08eef2b0` | grün (Lauf #27, Nutzer bestätigt) | – |
+| 14.12.2026 | A4 ci-logs-Mechanismus repariert | `d31fc79` | grün (Build #30, Nutzer bestätigt) | – |
+| 14.12.2026 | A5 Release-Signierschlüssel (DSK) eingebunden: `app/build.gradle` liest Keystore aus CI-Secrets | `db9af694` (build.gradle), `3c2d411` (Workflow) | grün (Build #30, Nutzer bestätigt) | – |
+| 14.12.2026 | A6 Veröffentlichungsweg eingerichtet: `publish-release`-Job (GitHub Release + FDroid-Repository + Index-Dispatch) | `259e5e6` | – | – |
+| 14.12.2026 | Testweise ausgelöst: Build 35 veröffentlicht (bewusster Test der FDroid-Anbindung, laut Nutzer) | – | grün | – |
+| 15.12.2026 | Toten `IssueTracker`-Link in F-Droid-Metadaten entfernt (im Repo `FDroid-Repository`) | `2cb76a7` (in `FDroid-Repository`) | – | – |
+| 15.12.2026 | Versionsbezeichnung auf „Build ## (Datum Uhrzeit)“ umgestellt (App + Release-Titel) | `bf29dcb` (build.gradle), `3b57342` (Workflow) | noch nicht bestätigt | – |
