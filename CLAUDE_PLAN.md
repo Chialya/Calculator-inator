@@ -1,7 +1,3 @@
-# Calculator-inator – Plan
-
-**Zweck:** Gedächtnis für neue Chats. Plan, Fortschritt und aktueller Zustand an einem Ort. Rahmenbedingungen/Regeln stehen in `CLAUDE_REGELN.md`, Technikwissen in `CLAUDE_WISSEN.md`, CI/Release-Details in `CLAUDE_CI.md`.
-
 ## Ziel
 App auf den neuesten Stand bringen und für Android 17 (API 37) fit machen. Fork von `prathameshmm02/Calculator-inator` (Basis `cba0d5a`, 09.05.2023, GPL-3.0); der Original-Entwickler hat seit Mai 2023 nichts mehr am Code geändert.
 
@@ -17,7 +13,7 @@ App auf den neuesten Stand bringen und für Android 17 (API 37) fit machen. Fork
 - **CI-Trigger (15.12.2026 entschieden, A9):** Normaler Push/Datei-Upload löst standardmäßig **gar keinen** Build mehr aus, unabhängig davon, welche oder wie viele Dateien geändert wurden (abgelöst: die anfängliche `paths-ignore`-Heuristik auf `**/*.md`). Stattdessen zwei exklusive, explizite Schalter: Debug-Build per eigener Commit-Zeile `Build-Mode: debug`; Release ausschließlich per manuellem „Run workflow“-Lauf. Grund für „Release nur manuell“: ein Commit, der den vorherigen Text-Trigger `[publish-release]` im Fließtext erklärte, hat sich damit selbst ausgelöst (siehe „Aktueller Zustand“) – Text-Matching in Commit-Nachrichten für etwas so Folgenreiches wie eine Veröffentlichung gilt seither als zu riskant.
 - **Build 50 als aktueller Release akzeptiert (15.12.2026, Nutzer):** Statt den versehentlichen Release zurückzunehmen, hat der Nutzer ältere Versionen/Tags/Releases entfernt und auch bei F-Droid bereinigt. `calculator-inator-build-50` ist damit bewusst der aktuell gültige Stand in beiden Repos (`Calculator-inator` und `FDroid-Repository`), kein Aufräum-Rückstand mehr.
 
-## Aktueller Zustand (15.12.2026)
+## Aktueller Zustand (16.12.2026)
 - **CI-Trigger grundlegend überarbeitet (A9, Commits `0a6624a` → `cb72599` → `f68030e`):** Siehe Entscheidungen oben. Dabei zunächst versehentlich **Build 50 veröffentlicht**: Der Commit `cb72599` erklärte den damaligen Mechanismus in seiner eigenen Commit-Nachricht und enthielt dabei wortwörtlich `[publish-release]` – das hat den Release-Trigger selbst ausgelöst, obwohl kein Release gewollt war. Mit `f68030e` ist der Mechanismus jetzt so gebaut, dass Release nie mehr über eine Commit-Nachricht auslösbar ist und die Debug-Marke eine eigene, exakte Zeile sein muss statt eines Teiltreffers im Fließtext.
 - **Build 50 als aktueller Release bestätigt (15.12.2026, Nutzer):** Statt zurückgenommen zu werden, ist Build 50 jetzt der offizielle, aktuelle Stand – ältere Versionen wurden entfernt, F-Droid bereinigt. **Installiert, getestet, funktioniert** (Nutzer bestätigt). Kein offener Aufräum-Punkt mehr dazu.
 - **Testrelease erfolgreich durchlaufen – vom Nutzer bestätigt:** Build 45 (GitHub-Release „Calculator-inator – Build 45 (15.12.2026 11:49)“, Tag `calculator-inator-build-45`) ist bei F-Droid sichtbar. Per direktem Blick in den ausgelieferten `index-v2.json` auf `gh-pages` verifiziert: zeigt korrekt `versionName "Build 45 (...)"`, `versionCode 45`, Paket `de.dasuku.calculator_inator`. Damit sind A7 (Release nur bei Veröffentlichungsabsicht) und A8 (F-Droid-Repository auf neue App-ID nachgezogen) gemeinsam im scharfen Test bestätigt. (Der genaue Build-Mechanismus aus A7 wurde durch A9 danach noch einmal überarbeitet, siehe oben – inhaltlich bleibt „Release nur bei Bedarf“ aber bestehen.)
@@ -26,7 +22,8 @@ App auf den neuesten Stand bringen und für Android 17 (API 37) fit machen. Fork
 - **Nebenfund behoben (15.12.2026, Commit `f2cecc6` in `FDroid-Repository`, auf Nutzerauftrag „eindeutige Fehler generell bereinigen“):** In `fdroid/metadata/de.dasuku.synocourier.yml` stand `AutoName: SynoCourier` statt `Name: SynoCourier` (Tippfehler). Hatte den Namen im Index nicht verhindert (`fdroidserver` nutzte offenbar einen Fallback), aber eindeutig falsch – korrigiert.
 - **App-ID geändert (siehe Entscheidungen, E2):** `app/build.gradle` (Commit `0493d442`) und `FDroid-Repository/fdroid/metadata/de.dasuku.calculator_inator.yml` (Metadatendatei umbenannt, Commits `0cd5883`/`cfde569`) sind entsprechend angepasst und per Testrelease bestätigt.
 - **A8 F-Droid-Repository auf App-ID-Wechsel nachgezogen (Commits `34f9ffd`, `d2a4f4b`, beide in `FDroid-Repository`), per Testrelease bestätigt:** erwartete Paket-ID/Metadatendatei in `publish-fdroid.yml` korrigiert, verwaiste Test-APK der alten App-ID entfernt.
-- Gerätetest zu B4 (Hinweistext, Offline-Warnung) und B5 (EUR in der Liste) steht weiterhin aus.
+- **Gerätetest B5 erfolgreich (16.12.2026, Nutzer):** EUR ist in der Währungsliste vorhanden.
+- **Gerätetest B4 nicht möglich (16.12.2026, Nutzer):** Offline-Test konnte nicht durchgeführt werden; dabei aber neu entdeckt: Beim Währungsumrechner erscheint gar kein Quellenhinweis – vermuteter Bug, siehe F3.
 - Bekannter offener Punkt: F1 (kosmetischer Fehler, Position-2-Anzeige rutscht unter Swap-Button).
 - `ANDROID_KEY_ALIAS` wird hier als eigenes Secret übergeben statt wie bei [[shade]]/Synocourier fest im Workflow zu stehen – kommt laut Nutzer aufs selbe hinaus, keine Änderung nötig.
 - **Zu beachten:** Toolchain/Zielplattform sind weiterhin auf Stand Mai 2023 (SDK 33); Schritt C (Toolchain) und D (Android 17) wurden noch nicht begonnen. Build 35 (14.12.2026) war ein bewusster Testrelease unter der alten App-ID/Versionsbezeichnung, kein regulärer Release; Build 45 (15.12.2026) ebenso ein bewusster Testrelease, diesmal unter der neuen App-ID; Build 50 (15.12.2026) ist – siehe oben – der aktuell gültige Release.
@@ -49,8 +46,8 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ B1 Kursdienst gewählt: Frankfurter v1 (siehe Entscheidungen).
 - ☑ B2 Basis-URL in `Data.kt` auf `https://api.frankfurter.dev/v1/` umgestellt. CI grün (Commit `367e4fe`), vom Nutzer bestätigt.
 - ☑ B3 Fehler behoben: Absturz bei Fehlerantwort, falsches Datumsformat. CI grün (Commit `45d2f60`, Lauf #11), per Gerätetest bestätigt.
-- ◐ B4 Quellenhinweis Teil 1 (`826d55b5`) + Teil 2 (`20ca51d3`/`c603525a`/`dbc6d57f`/`08eef2b0`) im Code umgesetzt. CI grün (Lauf #27, Nutzer bestätigt). Gerätetest steht noch aus.
-- ◐ B5 EUR-Fix im Code umgesetzt (Commit `0745ab14`), CI grün (Lauf #19). Gerätetest steht noch aus.
+- ◐ B4 Quellenhinweis Teil 1 (`826d55b5`) + Teil 2 (`20ca51d3`/`c603525a`/`dbc6d57f`/`08eef2b0`) im Code umgesetzt. CI grün (Lauf #27, Nutzer bestätigt). Gerätetest (16.12.2026): Quellenhinweis erscheint nicht – siehe F3. Offline-Test bisher nicht möglich.
+- ☑ B5 EUR-Fix im Code umgesetzt (Commit `0745ab14`), CI grün (Lauf #19). Per Gerätetest bestätigt (16.12.2026): EUR ist in der Liste vorhanden.
 - ☐ B6 **Neu (Wunsch des Nutzers):** Kurse sollen schon im Release-Build enthalten sein. Grobidee: CI holt beim Bauen aktuelle Kurse und legt sie als Asset in der APK ab; App lädt diese Datei nur beim allerersten Start. Noch nicht begonnen.
 
 ### C. Toolchain schrittweise (je Schritt ein Build)
@@ -75,6 +72,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 ### F. Feature-/Fehler-Liste (kein akuter Handlungsbedarf, nur gesammelt)
 - ☐ F1 Optischer Fehler im Währungsrechner: Anzeige von `currencySpinner2` (Position 2) rutscht nach Auswahl über den Such-Dialog teils unter den Swap-Button. Details und Fix-Idee in `CLAUDE_WISSEN.md`, Abschnitt „Bekannte Fehler“.
 - ◐ F2 `CurrentVersion`/`CurrentVersionCode` in F-Droid-Metadatendateien wurden vom `publish-fdroid.yml`-Workflow nie auf `main` zurückgeschrieben (betraf Calculator-inator, [[shade]] und Synocourier gleichermaßen, gemeinsamer Workflow). Fix umgesetzt (Commit `d6b444d` in `FDroid-Repository`), Bestätigung erst beim jeweils nächsten echten Release jeder App. Siehe „Aktueller Zustand“.
+- ☐ F3 **Neu (16.12.2026):** Beim Währungsumrechner erscheint kein Quellenhinweis (der in B4 implementierte Text unter dem Ergebnisfeld). Bei Gerätetest festgestellt, Offline-Test dabei nicht möglich. Vermuteter Bug, Ursache noch nicht untersucht.
 
 ## Fortschritt
 Ältere Einträge (14.12.2026: Projektstart, A1–A5, B1–B4 Anfang) stehen nur noch im Git-Log, nicht mehr hier.
@@ -94,3 +92,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 15.12.2026 | A9 Versuch 1: `paths-ignore` auf `**/*.md` (kein Build bei reinen Markdown-Pushes) | `0a6624a` | grün (lief durch, da eigener Commit selbst .yml änderte) | – |
 | 15.12.2026 | A9 Versuch 2: explizite Modi `debug`/`release`/`none` per Commit-Text bzw. Dropdown – **Nebenwirkung:** Commit-Nachricht erklärte `[publish-release]` im Fließtext und löste dadurch selbst einen Release aus | `cb72599` | veröffentlicht als Build 50 – **vom Nutzer nachträglich als gültiger Release akzeptiert** (ältere Versionen entfernt, F-Droid bereinigt), installiert und getestet, funktioniert | ja (Nutzer) |
 | 15.12.2026 | A9 Versuch 3 (aktueller Stand): Release nur noch per manuellem Workflow-Lauf, Debug nur per eigener exakter Commit-Zeile `Build-Mode: debug` | `f68030e` | noch nicht per echtem CI-Lauf bestätigt | – |
+| 16.12.2026 | B5 per Gerätetest bestätigt (EUR vorhanden); B4-Gerätetest nicht möglich, dabei F3 entdeckt (kein Quellenhinweis) | – | – | ja (B5) / nein (B4, F3 neu) |
