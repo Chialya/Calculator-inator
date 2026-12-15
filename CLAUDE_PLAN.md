@@ -16,8 +16,8 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - F3 Quellenhinweis behoben und gepusht: Commit `46299fd` (Ursache: `textColorSecondary` ist eine `ColorStateList`, keine direkt nutzbare Farbe). Offline-Verhalten noch separat testen.
 - EUR ist in der Währungsliste vorhanden (Gerätetest bestätigt).
 - Zuletzt erfolgreich gebaut: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4, Room 2.7.2 und `compileSdk 36` (Debug-CI-Lauf 49673886211).
-- Aktuelle Toolchain-Umstellung: AGP 9.5.3, Gradle 9.6.0, integriertes Kotlin (AGP-Standard KGP 2.2.10) und KSP 2.3.15. Debug-CI-Lauf 49675780151 scheiterte wegen der fehlerhaften Dateizuordnung des vorherigen Commits. Die Dateien wurden wiederhergestellt. Lauf 49675940686 erreichte AGP 9.5.3, scheiterte an der in AGP 9 entfernten globalen BuildConfig-Property; BuildConfig wird nun explizit im App-Modul aktiviert. Der Toolchain-Build ist noch nicht validiert.
-- `compileSdk 36`, `targetSdk 33` und `minSdk 21` bleiben unverändert.
+- Aktuelle Toolchain-Umstellung: AGP 9.5.3, Gradle 9.6.0, integriertes Kotlin (AGP-Standard KGP 2.2.10) und KSP 2.3.15 sind mit dem letzten Debug-CI-Lauf erfolgreich validiert. BuildConfig ist explizit im App-Modul aktiviert.
+- `compileSdk 36`, `targetSdk 36` und `minSdk 21`; die Android-16-Verhaltensänderungen werden jetzt geprüft.
 - Bekannte offene Punkte: F1 Spinner-Position im Währungsumrechner; B6 aktuelle Wechselkurse möglichst im Release-Build mitliefern; E1 README-Badges und Links korrigieren.
 
 ## Bestandsaufnahme
@@ -34,11 +34,11 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ 1.1 Bestandsaufnahme: Quellsprachen, Gradle-Konfiguration, CI und Android-SDK-Ziele geprüft.
 - ☑ 1.2 Erste Toolchain-Stufe: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4 und Java/JVM 17; Debug-CI erfolgreich.
 - ☑ 1.3 Room auf 2.7.2 aktualisiert und `compileSdk 36` gesetzt; Debug-CI erfolgreich.
-- ◐ 1.4 Migration auf AGP 9.5.3, Gradle 9.6.0, integriertes Kotlin und KSP 2.3.15; BuildConfig-Konfiguration angepasst, Debug-CI-Prüfung ausstehend.
+- ☑ 1.4 Migration auf AGP 9.5.3, Gradle 9.6.0, integriertes Kotlin und KSP 2.3.15; Debug-CI erfolgreich.
 
 ### 2. Android 16 als Mindestziel
 - ☑ 2.1 `compileSdk 36` gesetzt und im Debug-CI-Lauf 49673886211 erfolgreich gebaut.
-- ☐ 2.2 `targetSdk 36` setzen und die dadurch aktivierten Verhaltensänderungen prüfen.
+- ◐ 2.2 `targetSdk 36` gesetzt; Debug-CI und anschließende Verhaltensprüfung ausstehend.
 - ☐ 2.3 Edge-to-Edge und Window-Insets in MainActivity, SettingsActivity und Fragment-Layouts umsetzen.
 - ☐ 2.4 Manifest, Backup-Regeln, Zurück-Geste und Widget-Verhalten prüfen.
 - ☐ 2.5 Debug-Build und Gerätetest auf Android 16.
