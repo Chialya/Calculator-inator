@@ -2,7 +2,7 @@ apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'com.google.devtools.ksp'
 android {
-    compileSdk 33
+    compileSdk 36
 
     defaultConfig {
         // App-ID bewusst getrennt vom Original (com.inator.calculator) und vom Quellcode-

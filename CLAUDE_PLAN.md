@@ -15,8 +15,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - Frankfurter v1 ist der Kursdienst; gespeicherte Kurse ermöglichen Offline-Nutzung.
 - F3 Quellenhinweis behoben und gepusht: Commit `46299fd` (Ursache: `textColorSecondary` ist eine `ColorStateList`, keine direkt nutzbare Farbe). Offline-Verhalten noch separat testen.
 - EUR ist in der Währungsliste vorhanden (Gerätetest bestätigt).
-- Toolchain wurde auf AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21 und KSP 2.2.21-2.0.4 aktualisiert; Java/Kotlin-Bytecodeziel ist 17. Der erste Debug-CI-Lauf scheiterte bei KSP mit `unexpected jvm signature V`; Ursache ist die bekannte KSP2-/Room-2.5.x-Inkompatibilität. Room wird deshalb auf 2.7.2 aktualisiert (KSP2-Unterstützung, weiterhin minSdk 21).
-- `compileSdk 33` / `targetSdk 33` bleiben bis zum erfolgreichen Toolchain-Build unverändert.
+- Toolchain: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4, Java/JVM 17. Room wurde auf 2.7.2 aktualisiert; damit ist der KSP-Fehler behoben, der nächste CI-Lauf scheiterte jedoch an der Mindestanforderung von Room/SQLite auf `compileSdk 34`. Deshalb wird `compileSdk` jetzt direkt auf 36 angehoben; `targetSdk 33` und `minSdk 21` bleiben zunächst unverändert.
 - Bekannte offene Punkte: F1 Spinner-Position im Währungsumrechner; B6 aktuelle Wechselkurse möglichst im Release-Build mitliefern; A9 finalen Debug-Trigger einmal durch echten CI-Lauf bestätigen.
 
 ## Bestandsaufnahme
@@ -36,7 +35,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☐ 1.4 Nach erfolgreichem Build auf AGP 9.x und die integrierte Kotlin-Unterstützung umstellen. Dafür Kotlin-Plugin-Konfiguration und KSP-Kompatibilität gezielt migrieren; nicht mehrere große Versionssprünge ungeprüft zusammenwerfen.
 
 ### 2. Android 16 als Mindestziel
-- ☐ 2.1 `compileSdk 36` setzen, Warnungen und Buildfehler beheben.
+- ◐ 2.1 `compileSdk 36` gesetzt (Build 62); CI erneut prüfen und verbleibende Buildfehler beheben.
 - ☐ 2.2 `targetSdk 36` setzen und die dadurch aktivierten Verhaltensänderungen prüfen.
 - ☐ 2.3 Edge-to-Edge und Window-Insets in MainActivity, SettingsActivity und Fragment-Layouts umsetzen.
 - ☐ 2.4 Manifest, Backup-Regeln, Zurück-Geste und Widget-Verhalten prüfen.
