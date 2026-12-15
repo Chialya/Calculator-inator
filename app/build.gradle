@@ -8,8 +8,13 @@ android {
         applicationId "com.inator.calculator"
         minSdk 21
         targetSdk 33
-        versionCode 7
-        versionName "1.3.0"
+        // CI setzt ANDROID_VERSION_CODE/ANDROID_VERSION_NAME (siehe .github/workflows/android.yml),
+        // damit die Versionsbezeichnung Build-Nummer + Datum/Uhrzeit zeigt statt einer statischen
+        // Nummer, die mit der des Original-Projekts identisch waere. Lokale Builds ohne diese
+        // Umgebungsvariablen fallen auf die alten Werte zurueck.
+        def ciVersionCode = System.getenv("ANDROID_VERSION_CODE")
+        versionCode ciVersionCode ? ciVersionCode.toInteger() : 7
+        versionName System.getenv("ANDROID_VERSION_NAME") ?: "1.3.0-dev"
     }
 
     signingConfigs {
