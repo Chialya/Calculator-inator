@@ -8,6 +8,9 @@ import android.view.inputmethod.InputMethodManager
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.getSystemService
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
@@ -36,6 +39,23 @@ class MainActivity : AppCompatActivity() {
         setTheme(R.style.Theme_Calculator)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        val initialPadding = intArrayOf(
+            binding.root.paddingLeft,
+            binding.root.paddingTop,
+            binding.root.paddingRight,
+            binding.root.paddingBottom
+        )
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, windowInsets ->
+            val systemBars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(
+                initialPadding[0] + systemBars.left,
+                initialPadding[1] + systemBars.top,
+                initialPadding[2] + systemBars.right,
+                initialPadding[3] + systemBars.bottom
+            )
+            windowInsets
+        }
         setSupportActionBar(binding.topAppBar)
         setUpViews()
     }
