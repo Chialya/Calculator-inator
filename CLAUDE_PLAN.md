@@ -40,7 +40,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ 2.1 `compileSdk 36` gesetzt und im Debug-CI-Lauf 49673886211 erfolgreich gebaut.
 - ☑ 2.2 `targetSdk 36` gesetzt; Debug-CI-Lauf #70 (49676998945) erfolgreich. Geräte-Verhaltensprüfung folgt nach den Insets-Anpassungen.
 - ☑ 2.3 Edge-to-Edge und Window-Insets umgesetzt: MainActivity und SettingsActivity behandeln Systemleisten-Insets am jeweiligen Activity-Root; Fragment-Inhalte liegen innerhalb des gepaddeten Main-Roots. Debug-CI-Lauf #72 (49677634459) erfolgreich.
-- ◐ 2.4 Manifest und Zurück-Geste statisch geprüft: keine festen Orientierungs-/Aspect-Ratio-Vorgaben, keine eigenen `onBackPressed`-/`KEYCODE_BACK`-Callbacks. Backup-Regeln und Widget-Verhalten noch prüfen.
+- ☑ 2.4 Statische Prüfung abgeschlossen: Manifest ohne Orientierungs-/Aspect-Ratio-Sperren, `allowBackup=true` ohne eigene Backup-Regeldatei; keine eigenen alten Back-Callbacks. Widget ist horizontal/vertikal skalierbar und nutzt ab API 23 immutable PendingIntents. Praktische Funktionsprüfung folgt mit 2.5.
 - ☐ 2.5 Debug-Build und Gerätetest auf Android 16; Insets, Tastatur und System-Zurück-Geste praktisch prüfen.
 
 ### 3. Android 17 als bevorzugtes Ziel
