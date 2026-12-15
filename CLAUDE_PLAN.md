@@ -15,14 +15,15 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - Frankfurter v1 ist der Kursdienst; gespeicherte Kurse ermöglichen Offline-Nutzung.
 - F3 Quellenhinweis behoben und gepusht: Commit `46299fd` (Ursache: `textColorSecondary` ist eine `ColorStateList`, keine direkt nutzbare Farbe). Offline-Verhalten noch separat testen.
 - EUR ist in der Währungsliste vorhanden (Gerätetest bestätigt).
-- Toolchain: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4, Java/JVM 17. Room 2.7.2 und `compileSdk 36` sind im Debug-CI-Lauf 49673886211 erfolgreich bestätigt. `targetSdk 33` und `minSdk 21` bleiben zunächst unverändert.
-- Bekannte offene Punkte: F1 Spinner-Position im Währungsumrechner; B6 aktuelle Wechselkurse möglichst im Release-Build mitliefern; A9 finalen Debug-Trigger einmal durch echten CI-Lauf bestätigen.
+- Zuletzt erfolgreich gebaut: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4, Room 2.7.2 und `compileSdk 36` (Debug-CI-Lauf 49673886211).
+- Aktueller Commit migriert auf AGP 9.6.0, Gradle 9.9.3, integriertes Kotlin (AGP-Standard KGP 2.5.0) und KSP 2.3.15. CI-Prüfung dieses Schritts steht noch aus. `compileSdk 36`, `targetSdk 33` und `minSdk 21` bleiben unverändert.
+- Bekannte offene Punkte: F1 Spinner-Position im Währungsumrechner; B6 aktuelle Wechselkurse möglichst im Release-Build mitliefern; E1 README-Badges und Links korrigieren.
 
 ## Bestandsaufnahme
 - Repository-Baum enthält **40 Kotlin-Dateien und keine Java-Quelldateien**. Eine Java-zu-Kotlin-Massenmigration ist daher nicht erforderlich.
-- Kotlin ist bisher 1.8.21; KSP 1.8.21-1.0.11; AGP 8.0.1; Gradle Wrapper 8.0; Java-/JVM-Ziel 11.
-- Bisherige Bibliotheken sind teilweise deutlich veraltet (u. a. AppCompat 1.6.1, Core 1.10.0, Room 2.5.1, Lifecycle 2.6.1, Coroutines 1.7.0, Material 1.9.0, Retrofit 2.9.0).
-- CI verwendet bereits JDK 17. Debug-Builds werden über die exakte Commit-Zeile ausgelöst; Releases ausschließlich manuell über „Run workflow“.
+- Ausgangsbasis vor der Modernisierung: AGP 8.0.1, Gradle 8.0, Kotlin 1.8.21, KSP 1.8.21-1.0.11 und Java-/JVM-Ziel 11.
+- Bibliotheken sind teilweise weiterhin veraltet (u. a. AppCompat 1.6.1, Core 1.10.0, Lifecycle 2.6.1, Coroutines 1.7.0, Material 1.9.0, Retrofit 2.9.0).
+- CI verwendet JDK 17. Debug-Builds werden über die exakte Commit-Zeile ausgelöst; Releases ausschließlich manuell über „Run workflow“.
 
 ## Modernisierungsplan
 
@@ -30,9 +31,9 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 
 ### 1. Build-Basis
 - ☑ 1.1 Bestandsaufnahme: Quellsprachen, Gradle-Konfiguration, CI und Android-SDK-Ziele geprüft.
-- ◐ 1.2 Erste Toolchain-Stufe: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4 und Java/JVM 17; erster Build scheiterte an Room 2.5.1 mit KSP2.
-- ◐ 1.3 Room auf 2.7.2 aktualisieren: behebt die bekannte KSP2-Verarbeitungsproblematik und erhält minSdk 21. Debug-Build danach erneut prüfen.
-- ☐ 1.4 Nach erfolgreichem Build auf AGP 9.x und die integrierte Kotlin-Unterstützung umstellen. Dafür Kotlin-Plugin-Konfiguration und KSP-Kompatibilität gezielt migrieren; nicht mehrere große Versionssprünge ungeprüft zusammenwerfen.
+- ☑ 1.2 Erste Toolchain-Stufe: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4 und Java/JVM 17; Debug-CI erfolgreich.
+- ☑ 1.3 Room auf 2.7.2 aktualisiert und `compileSdk 36` gesetzt; Debug-CI erfolgreich.
+- ◐ 1.4 Migration auf AGP 9.6.0, Gradle 9.9.3, integriertes Kotlin und KSP 2.3.15; Debug-CI-Prüfung ausstehend.
 
 ### 2. Android 16 als Mindestziel
 - ☑ 2.1 `compileSdk 36` gesetzt und im Debug-CI-Lauf 49673886211 erfolgreich gebaut.
