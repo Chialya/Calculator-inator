@@ -38,8 +38,8 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 
 ### 2. Android 16 als Mindestziel
 - ☑ 2.1 `compileSdk 36` gesetzt und im Debug-CI-Lauf 49673886211 erfolgreich gebaut.
-- ◐ 2.2 `targetSdk 36` gesetzt; Debug-CI und anschließende Verhaltensprüfung ausstehend.
-- ☐ 2.3 Edge-to-Edge und Window-Insets in MainActivity, SettingsActivity und Fragment-Layouts umsetzen.
+- ☑ 2.2 `targetSdk 36` gesetzt; Debug-CI-Lauf #70 (49676998945) erfolgreich. Geräte-Verhaltensprüfung folgt nach den Insets-Anpassungen.
+- ◐ 2.3 Edge-to-Edge und Window-Insets in MainActivity, SettingsActivity und Fragment-Layouts prüfen und umsetzen.
 - ☐ 2.4 Manifest, Backup-Regeln, Zurück-Geste und Widget-Verhalten prüfen.
 - ☐ 2.5 Debug-Build und Gerätetest auf Android 16.
 
