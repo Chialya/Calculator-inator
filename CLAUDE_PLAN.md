@@ -15,7 +15,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - Frankfurter v1 ist der Kursdienst; gespeicherte Kurse ermöglichen Offline-Nutzung.
 - F3 Quellenhinweis behoben und gepusht: Commit `46299fd` (Ursache: `textColorSecondary` ist eine `ColorStateList`, keine direkt nutzbare Farbe). Offline-Verhalten noch separat testen.
 - EUR ist in der Währungsliste vorhanden (Gerätetest bestätigt).
-- Toolchain: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4, Java/JVM 17. Room wurde auf 2.7.2 aktualisiert; damit ist der KSP-Fehler behoben, der nächste CI-Lauf scheiterte jedoch an der Mindestanforderung von Room/SQLite auf `compileSdk 34`. Deshalb wird `compileSdk` jetzt direkt auf 36 angehoben; `targetSdk 33` und `minSdk 21` bleiben zunächst unverändert.
+- Toolchain: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4, Java/JVM 17. Room 2.7.2 und `compileSdk 36` sind im Debug-CI-Lauf 49673886211 erfolgreich bestätigt. `targetSdk 33` und `minSdk 21` bleiben zunächst unverändert.
 - Bekannte offene Punkte: F1 Spinner-Position im Währungsumrechner; B6 aktuelle Wechselkurse möglichst im Release-Build mitliefern; A9 finalen Debug-Trigger einmal durch echten CI-Lauf bestätigen.
 
 ## Bestandsaufnahme
@@ -35,7 +35,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☐ 1.4 Nach erfolgreichem Build auf AGP 9.x und die integrierte Kotlin-Unterstützung umstellen. Dafür Kotlin-Plugin-Konfiguration und KSP-Kompatibilität gezielt migrieren; nicht mehrere große Versionssprünge ungeprüft zusammenwerfen.
 
 ### 2. Android 16 als Mindestziel
-- ◐ 2.1 `compileSdk 36` gesetzt; Debug-CI-Lauf für diese Änderung ausgelöst, Ergebnis noch offen.
+- ☑ 2.1 `compileSdk 36` gesetzt und im Debug-CI-Lauf 49673886211 erfolgreich gebaut.
 - ☐ 2.2 `targetSdk 36` setzen und die dadurch aktivierten Verhaltensänderungen prüfen.
 - ☐ 2.3 Edge-to-Edge und Window-Insets in MainActivity, SettingsActivity und Fragment-Layouts umsetzen.
 - ☐ 2.4 Manifest, Backup-Regeln, Zurück-Geste und Widget-Verhalten prüfen.
@@ -65,7 +65,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 ### 6. Weitere offene Projektpunkte
 - ☐ F1 Kosmetischer Fehler: `currencySpinner2` kann nach Auswahl über den Suchdialog unter den Swap-Button rutschen. Details in `CLAUDE_WISSEN.md`.
 - ☐ B6 Möglichst aktuelle Wechselkurse bereits beim Release-Build als Asset mitliefern und beim ersten Start lokal übernehmen.
-- ◐ A9 Finalen CI-Trigger aus Commit `f68030e` durch einen echten Debug-Lauf bestätigen.
+- ☑ A9 Debug-Trigger durch den erfolgreichen Debug-CI-Lauf 49673886211 bestätigt.
 - ☐ E1 README-Badges und Links vom Original auf das eigene Repository umstellen.
 
 ## Vorgehen
