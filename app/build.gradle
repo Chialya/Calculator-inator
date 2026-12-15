@@ -22,11 +22,14 @@ android {
     }
 
     signingConfigs {
-        release {
+        dsk {
             def keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
             if (keystorePath && file(keystorePath).exists()) {
                 // CI: Keystore kommt aus dem Secret DSK_SIGNING (siehe .github/workflows/android.yml),
-                // Passwörter/Alias ebenfalls aus Secrets/Workflow, nie hier im Repo ablegen.
+                // Passwörter/Alias ebenfalls aus Secrets/Workflow, nie hier im Repo ablegen. Gilt fuer
+                // Debug- und Release-Build gleichermassen (siehe buildTypes unten): Testbuilds aus der
+                // CI tragen dadurch dieselbe Signatur wie veroeffentlichte Releases und lassen sich
+                // gegenseitig per "App aktualisieren" ersetzen (wie bei Shade/Synocourier).
                 storeFile file(keystorePath)
                 storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
                 keyAlias System.getenv("ANDROID_KEY_ALIAS")
@@ -53,12 +56,20 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             def keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
             if ((keystorePath && file(keystorePath).exists()) || rootProject.file("secure.properties").exists()) {
-                signingConfig signingConfigs.release
+                signingConfig signingConfigs.dsk
             }
         }
         debug {
             applicationIdSuffix '.debug'
             versionNameSuffix '-DEBUG'
+            // Wie beim release-Build (oben): mit demselben DSK-Schluessel signieren, sofern
+            // verfuegbar, statt mit dem automatisch erzeugten Debug-Schluessel von Gradle, der
+            // sich pro CI-Lauf unterscheidet. Macht Debug-Testbuilds untereinander und gegenueber
+            // der signierten Release-APK updatefaehig (siehe Shade, gemeinsamer Schluessel/Alias).
+            def keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+            if ((keystorePath && file(keystorePath).exists()) || rootProject.file("secure.properties").exists()) {
+                signingConfig signingConfigs.dsk
+            }
         }
     }
     compileOptions {
