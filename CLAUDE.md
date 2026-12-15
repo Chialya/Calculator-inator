@@ -11,6 +11,7 @@ Maßgeblich sind die Aufträge des Nutzers und diese Dateien:
 - Kommunikation: Deutsch, knapp, Alltagssprache, beim Thema bleiben. Offen sagen, was nicht geprüft ist oder unbekannt bleibt; nichts raten.
 - Weitere Repos des Nutzers mit eigenen `CLAUDE_*.md`-Dateien: `Chialya/shade` (Android-Launcher, enthält auch die Regeln zur gemeinsamen F-Droid-Paketquelle) und `Chialya/SynoCourier`.
 - Secrets und Signaturschlüssel nie auslesen oder ausgeben. App-ID, Signatur und CI-Workflows nur mit ausdrücklicher Freigabe ändern.
+- Signierung: Auch Debug-Builds werden mit dem dsk-Schlüssel signiert (nicht mehr mit dem Android-Debug-Key).
 
 ## Start jeder Session
 1. Aktuellen Stand von `main` holen und Branch prüfen.
