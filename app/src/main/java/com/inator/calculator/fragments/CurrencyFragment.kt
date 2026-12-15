@@ -7,6 +7,7 @@ import android.text.TextWatcher
 import android.view.View
 import android.view.animation.AnimationUtils
 import android.widget.AdapterView
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -100,23 +101,34 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
         setUpViews()
     }
 
+    // Loest ein Theme-Farbattribut sicher auf. "textColorSecondary" & Co. sind meist ein
+    // ColorStateList-Selector (TYPE_REFERENCE), kein flacher Farbwert - dann liefert
+    // TypedValue.data eine Ressourcen-ID statt eines ARGB-Werts (frueherer Bug: Text unsichtbar,
+    // da die Ressourcen-ID direkt als Farbe gesetzt wurde). Bei TYPE_REFERENCE/TYPE_STRING daher
+    // ueber ContextCompat.getColorStateList() den tatsaechlichen Default-Farbwert holen.
+    private fun resolveThemeColor(attr: Int): Int {
+        val typedValue = android.util.TypedValue()
+        requireContext().theme.resolveAttribute(attr, typedValue, true)
+        return if (typedValue.type == android.util.TypedValue.TYPE_REFERENCE ||
+            typedValue.type == android.util.TypedValue.TYPE_STRING
+        ) {
+            ContextCompat.getColorStateList(requireContext(), typedValue.resourceId)
+                ?.defaultColor ?: typedValue.data
+        } else {
+            typedValue.data
+        }
+    }
+
     // Zeigt unter dem Ergebnisfeld entweder den Quellenhinweis oder, falls der letzte Abruf
     // fehlgeschlagen ist (z. B. offline), einen roten Warnhinweis mit dem Stand der gecachten Kurse.
     private fun updateRateInfo() {
-        val typedValue = android.util.TypedValue()
         if (lastFetchFailed) {
-            requireContext().theme.resolveAttribute(
-                MaterialR.attr.colorError, typedValue, true
-            )
-            binding.rateInfo.setTextColor(typedValue.data)
+            binding.rateInfo.setTextColor(resolveThemeColor(MaterialR.attr.colorError))
             binding.rateInfo.text = lastKnownRateDate?.let {
                 getString(R.string.rate_stale_no_connection, it)
             } ?: getString(R.string.rate_unavailable_no_connection)
         } else {
-            requireContext().theme.resolveAttribute(
-                android.R.attr.textColorSecondary, typedValue, true
-            )
-            binding.rateInfo.setTextColor(typedValue.data)
+            binding.rateInfo.setTextColor(resolveThemeColor(android.R.attr.textColorSecondary))
             binding.rateInfo.text = lastKnownRateDate?.let {
                 getString(R.string.rate_source_with_date, it)
             } ?: getString(R.string.rate_source)
