@@ -1,37 +1,15 @@
-Downloading https://services.gradle.org/distributions/gradle-8.0-bin.zip
-...........10%............20%............30%............40%............50%............60%...........70%............80%............90%............100%
-
-Welcome to Gradle 8.0!
-
-For more details see https://docs.gradle.org/8.0/release-notes.html
-
-Starting a Gradle Daemon (subsequent builds will be faster)
-
-FAILURE: Build failed with an exception.
-
-* Where:
-Build file '/home/runner/work/Calculator-inator/Calculator-inator/app/build.gradle' line: 1
-
-* What went wrong:
-A problem occurred evaluating project ':app'.
-> Failed to apply plugin 'com.android.internal.application'.
-   > Android Gradle plugin requires Java 17 to run. You are currently using Java 11.
-      Your current JDK is located in /usr/lib/jvm/temurin-11-jdk-amd64
-      You can try some of the following options:
-       - changing the IDE settings.
-       - changing the JAVA_HOME environment variable.
-       - changing `org.gradle.java.home` in `gradle.properties`.
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights.
-
-* Get more help at https://help.gradle.org
-
-BUILD FAILED in 28s
+Exception in thread "main" java.lang.RuntimeException: Could not load wrapper properties from '/home/runner/work/Calculator-inator/Calculator-inator/gradle/wrapper/gradle-wrapper.properties'.
+	at org.gradle.wrapper.WrapperExecutor.<init>(WrapperExecutor.java:63)
+	at org.gradle.wrapper.WrapperExecutor.forWrapperPropertiesFile(WrapperExecutor.java:46)
+	at org.gradle.wrapper.GradleWrapperMain.main(GradleWrapperMain.java:62)
+Caused by: java.lang.RuntimeException: No value with key 'distributionUrl' specified in wrapper properties file '/home/runner/work/Calculator-inator/Calculator-inator/gradle/wrapper/gradle-wrapper.properties'.
+	at org.gradle.wrapper.WrapperExecutor.reportMissingProperty(WrapperExecutor.java:141)
+	at org.gradle.wrapper.WrapperExecutor.readDistroUrl(WrapperExecutor.java:80)
+	at org.gradle.wrapper.WrapperExecutor.prepareDistributionUri(WrapperExecutor.java:69)
+	at org.gradle.wrapper.WrapperExecutor.<init>(WrapperExecutor.java:55)
+	... 2 more
 
 ---
-Run: https://github.com/Chialya/Calculator-inator/actions/runs/49252351497
-Commit: 98252e37aca094efa1ad043ad35856f183716136
-Zeit: 2026-12-14T09:16:47Z
+Run: https://github.com/Chialya/Calculator-inator/actions/runs/49675780151
+Commit: 24dc81010cd8a61b1cac107cfdf6021064b4574f
+Zeit: 2026-12-15T23:39:04Z
