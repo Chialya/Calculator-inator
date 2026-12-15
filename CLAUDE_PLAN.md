@@ -1,22 +1,9 @@
 # Calculator-inator – Plan
 
-**Zweck:** Gedächtnis für neue Chats. Plan, Fortschritt und aktueller Zustand an einem Ort. Technikwissen steht in `CLAUDE_WISSEN.md`.
+**Zweck:** Gedächtnis für neue Chats. Plan, Fortschritt und aktueller Zustand an einem Ort. Rahmenbedingungen/Regeln stehen in `CLAUDE_REGELN.md`, Technikwissen in `CLAUDE_WISSEN.md`, CI/Release-Details in `CLAUDE_CI.md`.
 
 ## Ziel
 App auf den neuesten Stand bringen und für Android 17 (API 37) fit machen. Fork von `prathameshmm02/Calculator-inator` (Basis `cba0d5a`, 09.05.2023, GPL-3.0); der Original-Entwickler hat seit Mai 2023 nichts mehr am Code geändert.
-
-## Feste Rahmenbedingungen
-- Repo `Chialya/Calculator-inator`, Branch `main`. Veröffentlichung zusätzlich über `Chialya/FDroid-Repository` (Branch `main` = Workflows/Metadaten, Branch `gh-pages` = ausgelieferter Index/Repo-Inhalt).
-- Kleine Schritte: pro Schritt ein Commit und ein CI-Lauf. Jeder Schritt nur nach Freigabe des Nutzers; danach diese Datei aktualisieren.
-- Chat kann nichts bauen oder testen: Erfolg erst melden, wenn der Nutzer den grünen CI-Lauf oder den Gerätetest bestätigt hat. CI-Fehler selbst lassen sich über den Branch `ci-logs` auslesen (siehe `CLAUDE.md`/`CLAUDE_WISSEN.md`) – funktioniert aber nur, wenn der Fehler im Gradle-Build selbst auftritt; schlägt ein früherer Schritt fehl, muss der Nutzer die Fehlermeldung per Screenshot liefern. Für einen reinen Push-Commit (kein PR) gibt es zudem kein Werkzeug, das den Actions-Laufstatus direkt abfragt – Releases/`ci-logs` sind der einzige indirekte Weg, sonst muss der Nutzer den Actions-Tab selbst prüfen.
-- Versionsnummern von Bibliotheken vor dem jeweiligen Schritt per Suche prüfen, nicht aus dem Gedächtnis setzen.
-- Kommunikation: Deutsch, knapp, Alltagssprache, einfach erklären. Dem Nutzer immer präzise sagen, wenn er selbst etwas tun soll. MD-Dateien kurz halten, Veraltetes ersetzen statt anhängen.
-- **Wichtig (15.12.2026):** Zwischen Chat-Sitzungen können auch andere Claude-Instanzen (z. B. Claude Code) oder der Nutzer selbst direkt am Repo arbeiten, ohne diese Datei zu aktualisieren. Bei Zweifeln am aktuellen Stand: Commit-Historie und die tatsächlichen Dateien im Repo prüfen, nicht blind auf diese Datei verlassen.
-- **Wichtig (15.12.2026):** Entscheidungen in dieser Datei (z. B. E2 App-ID) sind nicht in Stein gemeißelt – der Nutzer hat die App-ID einen Tag nach der ersten Entscheidung noch einmal geändert. Bei Unsicherheit lieber kurz nachfragen statt eine hier dokumentierte Entscheidung als endgültig zu behandeln.
-- **Wichtig (15.12.2026):** Eine Änderung an diesem Repo kann Folgewirkungen in `Chialya/FDroid-Repository` haben (fest verdrahtete Paket-IDs/Metadatendateinamen im dortigen `publish-fdroid.yml`, veröffentlichte APKs auf `gh-pages`). Bei App-ID-, Namens- oder Versionsänderungen immer auch dieses Repo mitprüfen, nicht nur Calculator-inator selbst.
-- **Werkzeug-Hinweis (15.12.2026, aktualisiert):** Es gibt kein Werkzeug im Chat, um einen `workflow_dispatch`-Lauf direkt auszulösen. Das ist seit der CI-Umstellung (siehe A9) auch kein Nachteil mehr: Ein Release ist bewusst **ausschließlich** über den manuellen „Run workflow“-Lauf im Actions-Tab (Dropdown „release“) auslösbar, nie über eine Commit-Nachricht – der Nutzer muss das also selbst im Actions-Tab anstoßen. Ein Debug-Build lässt sich dagegen per Commit auslösen, aber nur über eine **eigene, exakte Zeile** `Build-Mode: debug` in der Commit-Nachricht (kein Teiltreffer im Fließtext, siehe nächster Punkt).
-- **Wichtig – aus Fehler gelernt (15.12.2026):** Eine Commit-Nachricht, die diesen Trigger-Mechanismus selbst *erklärt* (z. B. in einer Commit-Beschreibung über den Workflow), darf die Zeichenfolge `Build-Mode: debug` **niemals als eigene, alleinstehende Zeile** enthalten – sonst wird sie selbst als Auslöser gewertet. Genau das ist am 15.12.2026 mit dem alten `[publish-release]`-Textmuster passiert: ein erklärender Commit hat sich selbst ausgelöst und ungewollt einen Release veröffentlicht (Build 50, siehe „Aktueller Zustand“). Die Marke muss im Fließtext immer in Anführungszeichen oder umschrieben werden, nie als eigene Zeile, außer ein Debug-Build soll tatsächlich ausgelöst werden.
-- **Stehender Auftrag (15.12.2026, Nutzer):** Eindeutig als Fehler erkannte Probleme (Tippfehler, tote Links, Werte die nachweislich nicht stimmen, totes/wirkungsloses Code) werden generell direkt bereinigt, auch wenn sie außerhalb des gerade besprochenen Repos liegen (z. B. [[shade]]/Synocourier) und auch ohne expliziten Einzelauftrag – solange es sich um ein klar erkennbares, eindeutiges Versehen handelt und nicht um eine Geschmacks- oder Architekturfrage. Bei Unsicherheit, ob etwas wirklich eindeutig falsch ist (statt nur ungewöhnlich oder Geschmackssache), trotzdem erst nachfragen.
 
 ## Entscheidungen
 - Kursdienst: **Frankfurter v1** (`api.frankfurter.dev/v1/latest`, ohne Schlüssel, kostenlos, Open Source; Referenzkurse, kein Live-Handel). Grundentscheidung 14.12.2026, am selben Tag präzisiert: **v1 statt v2** gewählt, weil v1 fast dasselbe Antwortformat wie bisher liefert (`{base, date, rates}`-Objekt) und daher kaum Codeänderungen braucht. v1 ist laut Frankfurter-Doku nicht abgeschaltet, nur „deprecated zugunsten v2, bleibt aber unbegrenzt verfügbar“.
@@ -88,19 +75,10 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ◐ F2 `CurrentVersion`/`CurrentVersionCode` in F-Droid-Metadatendateien wurden vom `publish-fdroid.yml`-Workflow nie auf `main` zurückgeschrieben (betraf Calculator-inator, [[shade]] und Synocourier gleichermaßen, gemeinsamer Workflow). Fix umgesetzt (Commit `d6b444d` in `FDroid-Repository`), Bestätigung erst beim jeweils nächsten echten Release jeder App. Siehe „Aktueller Zustand“.
 
 ## Fortschritt
+Ältere Einträge (14.12.2026: Projektstart, A1–A5, B1–B4 Anfang) stehen nur noch im Git-Log, nicht mehr hier.
+
 | Datum | Punkt | Commit | Build | Gerätetest |
 |---|---|---|---|---|
-| 14.12.2026 | Analyse Android 17, Dateien angelegt, Plan erstellt | – | – | – |
-| 14.12.2026 | B1 Kursdienst Frankfurter gewählt | – | – | – |
-| 14.12.2026 | A1 erster CI-Lauf: rot, JDK-Fehler wie vermutet | `47b2250` | rot | – |
-| 14.12.2026 | A2 Workflow auf JDK 17 umgestellt, zusätzlich `ci-logs`-Branch für Fehlerlogs eingerichtet | `142903c` | grün | – |
-| 14.12.2026 | B2 Währungsrechner auf Frankfurter v1 umgestellt | `367e4fe` | grün (Nutzer bestätigt) | – |
-| 14.12.2026 | B3 Zwei Codefehler behoben (Absturz bei Fehlerantwort, Datumsformat) | `45d2f60` | grün (Nutzer bestätigt, Lauf #11) | – |
-| 14.12.2026 | Gerätetest: App stürzt nicht ab, Umrechnung funktioniert. Zwei neue Fehler gefunden: EUR fehlt (B5), Position-2-Anzeige rutscht (F1) | – | – | teilweise erfolgreich |
-| 14.12.2026 | A3 CI lädt Debug-APK als Artifact hoch; B5 EUR-Fix; B4 Teil 1 Quellenlink korrigiert | `1b290b0e`/`0745ab14`/`826d55b5` | grün (Lauf #19, Nutzer bestätigt) | – |
-| 14.12.2026 | B4 Teil 2: Hinweistext/Offline-Warnung unter dem Ergebnisfeld | `20ca51d3`/`c603525a`/`dbc6d57f`/`08eef2b0` | grün (Lauf #27, Nutzer bestätigt) | – |
-| 14.12.2026 | A4 ci-logs-Mechanismus repariert | `d31fc79` | grün (Build #30, Nutzer bestätigt) | – |
-| 14.12.2026 | A5 Release-Signierschlüssel (DSK) eingebunden: `app/build.gradle` liest Keystore aus CI-Secrets | `db9af694` (build.gradle), `3c2d411` (Workflow) | grün (Build #30, Nutzer bestätigt) | – |
 | 14.12.2026 | A6 Veröffentlichungsweg eingerichtet: `publish-release`-Job (GitHub Release + FDroid-Repository + Index-Dispatch) | `259e5e6` | – | – |
 | 14.12.2026 | Testweise ausgelöst: Build 35 veröffentlicht (bewusster Test der FDroid-Anbindung, laut Nutzer) | – | grün | – |
 | 15.12.2026 | Toten `IssueTracker`-Link in F-Droid-Metadaten entfernt (im Repo `FDroid-Repository`) | `2cb76a7` (in `FDroid-Repository`) | – | – |
