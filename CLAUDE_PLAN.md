@@ -35,7 +35,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☐ 1.4 Nach erfolgreichem Build auf AGP 9.x und die integrierte Kotlin-Unterstützung umstellen. Dafür Kotlin-Plugin-Konfiguration und KSP-Kompatibilität gezielt migrieren; nicht mehrere große Versionssprünge ungeprüft zusammenwerfen.
 
 ### 2. Android 16 als Mindestziel
-- ◐ 2.1 `compileSdk 36` gesetzt (Build 62); CI erneut prüfen und verbleibende Buildfehler beheben.
+- ◐ 2.1 `compileSdk 36` gesetzt; Debug-CI-Lauf für diese Änderung ausgelöst, Ergebnis noch offen.
 - ☐ 2.2 `targetSdk 36` setzen und die dadurch aktivierten Verhaltensänderungen prüfen.
 - ☐ 2.3 Edge-to-Edge und Window-Insets in MainActivity, SettingsActivity und Fragment-Layouts umsetzen.
 - ☐ 2.4 Manifest, Backup-Regeln, Zurück-Geste und Widget-Verhalten prüfen.
