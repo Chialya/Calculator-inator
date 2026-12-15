@@ -25,17 +25,11 @@ android {
         dsk {
             def keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
             if (keystorePath && file(keystorePath).exists()) {
-                // CI: Keystore kommt aus dem Secret DSK_SIGNING (siehe .github/workflows/android.yml),
-                // Passwörter/Alias ebenfalls aus Secrets/Workflow, nie hier im Repo ablegen. Gilt fuer
-                // Debug- und Release-Build gleichermassen (siehe buildTypes unten): Testbuilds aus der
-                // CI tragen dadurch dieselbe Signatur wie veroeffentlichte Releases und lassen sich
-                // gegenseitig per "App aktualisieren" ersetzen (wie bei Shade/Synocourier).
                 storeFile file(keystorePath)
                 storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
                 keyAlias System.getenv("ANDROID_KEY_ALIAS")
                 keyPassword System.getenv("ANDROID_KEY_PASSWORD")
             } else if (rootProject.file("secure.properties").exists()) {
-                // Lokaler Fallback fuer Builds ausserhalb der CI.
                 Properties props = new Properties()
                 props.load(new FileInputStream(rootProject.file("secure.properties")))
 
@@ -43,8 +37,6 @@ android {
                 keyAlias props['key.alias']
                 storePassword props['key.storepassword']
                 keyPassword props['key.keypassword']
-            } else {
-                // Nothing here
             }
         }
     }
@@ -62,10 +54,6 @@ android {
         debug {
             applicationIdSuffix '.debug'
             versionNameSuffix '-DEBUG'
-            // Wie beim release-Build (oben): mit demselben DSK-Schluessel signieren, sofern
-            // verfuegbar, statt mit dem automatisch erzeugten Debug-Schluessel von Gradle, der
-            // sich pro CI-Lauf unterscheidet. Macht Debug-Testbuilds untereinander und gegenueber
-            // der signierten Release-APK updatefaehig (siehe Shade, gemeinsamer Schluessel/Alias).
             def keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
             if ((keystorePath && file(keystorePath).exists()) || rootProject.file("secure.properties").exists()) {
                 signingConfig signingConfigs.dsk
@@ -73,8 +61,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_11
-        targetCompatibility JavaVersion.VERSION_11
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
     buildFeatures {
         viewBinding true
@@ -86,12 +74,12 @@ android {
     }
 
     kotlinOptions {
-        jvmTarget = "11"
+        jvmTarget = "17"
     }
 
     java {
         toolchain {
-            languageVersion = JavaLanguageVersion.of(11)
+            languageVersion = JavaLanguageVersion.of(17)
         }
     }
 

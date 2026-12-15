@@ -1,95 +1,76 @@
+# Calculator-inator – Ziel, Status und Modernisierungsplan
+
 ## Ziel
-App auf den neuesten Stand bringen und für Android 17 (API 37) fit machen. Fork von `prathameshmm02/Calculator-inator` (Basis `cba0d5a`, 09.05.2023, GPL-3.0); der Original-Entwickler hat seit Mai 2023 nichts mehr am Code geändert.
+Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah am bisherigen Calculator-inator.
+- Programmiersprache: Kotlin (bereits vollständig Kotlin; siehe Bestandsaufnahme unten).
+- Zielplattform: mindestens Android 16 (API 36), bevorzugt Android 17 (API 37).
+- `compileSdk` und `targetSdk` werden schrittweise auf 36 und anschließend 37 angehoben.
+- `minSdk 21` bleibt zunächst erhalten. Das Ziel Android 16/17 bedeutet ausdrücklich nicht, ältere Android-Versionen aus der Unterstützung zu entfernen.
+- Keine unnötige Neuentwicklung oder Architektur-Umbauten. Bestehende Funktionen, App-ID, Signatur und F-Droid-Veröffentlichung bleiben erhalten.
 
-## Entscheidungen
-- Kursdienst: **Frankfurter v1** (`api.frankfurter.dev/v1/latest`, ohne Schlüssel, kostenlos, Open Source; Referenzkurse, kein Live-Handel). Grundentscheidung 14.12.2026, am selben Tag präzisiert: **v1 statt v2** gewählt, weil v1 fast dasselbe Antwortformat wie bisher liefert (`{base, date, rates}`-Objekt) und daher kaum Codeänderungen braucht. v1 ist laut Frankfurter-Doku nicht abgeschaltet, nur „deprecated zugunsten v2, bleibt aber unbegrenzt verfügbar“.
-- Offline-Betrieb: Kurse werden lokal in SharedPreferences gespeichert und beim Start/Refresh weiterverwendet, auch wenn ein Abruf fehlschlägt – das gab es schon vor diesem Projekt, nicht neu gebaut.
-- Quellenhinweis (14.12.2026 umgesetzt, siehe B4): kleiner Text unter dem Ergebnisfeld, normal „Rates: Frankfurter · updated \<Datum\>“, bei fehlgeschlagenem Abruf rot „No connection – showing last known rates from \<Datum\>“. Zusätzlich existiert weiterhin der Link in Einstellungen → Über.
-- Wunsch des Nutzers (14.12.2026, noch nicht umgesetzt): Kurse sollen möglichst schon beim Release-Build mitgeliefert werden. Als Schritt **B6** aufgenommen.
-- **App-ID (15.12.2026 geändert, E2):** `com.inator.calculator` → **`de.dasuku.calculator_inator`** (Debug-Variante automatisch `de.dasuku.calculator_inator.debug`). Der Nutzer wollte ursprünglich `de.dasuku.calculator-inator` mit Bindestrich, das ist aber als Android-App-ID ungültig (nur Buchstaben/Ziffern/Unterstrich je Segment erlaubt); auf Nachfrage Unterstrich statt Bindestrich gewählt. Namensraum passend zu [[shade]]/Synocourier (`de.dasuku.*`). Das Quellcode-Package (`namespace` in `app/build.gradle`) bleibt bewusst `com.inator.calculator`, um nicht alle Kotlin-Dateien in neue Ordner verschieben zu müssen – nur die nach außen sichtbare App-ID hat sich geändert.
-- **Release-Weg (15.12.2026 entschieden, E3):** Veröffentlichung über GitHub Release in diesem Repo **und** im gemeinsamen Repo `Chialya/FDroid-Repository` (wie bei [[shade]]/Synocourier), inkl. automatischem Anstoß der F-Droid-Indexierung. Ausgelöst nur bewusst, nie automatisch bei jedem Push (siehe A6/A9).
-- **Versionsbezeichnung (15.12.2026 entschieden, per Build #39 bestätigt):** `versionName`/Release-Titel zeigen „Build ## (Datum Uhrzeit)“ statt einer statischen Nummer, die mit dem Original-Projekt identisch wäre.
-- **CI-Effizienz (15.12.2026 entschieden):** Die signierte Release-Variante wird nicht mehr bei jedem Push mitgebaut, sondern nur noch bei tatsächlicher Veröffentlichungsabsicht. Seit A9 gilt zusätzlich: Debug- und Release-Build schließen sich in jedem Lauf gegenseitig aus (entweder/oder, nie beides).
-- **CI-Trigger (15.12.2026 entschieden, A9):** Normaler Push/Datei-Upload löst standardmäßig **gar keinen** Build mehr aus, unabhängig davon, welche oder wie viele Dateien geändert wurden (abgelöst: die anfängliche `paths-ignore`-Heuristik auf `**/*.md`). Stattdessen zwei exklusive, explizite Schalter: Debug-Build per eigener Commit-Zeile `Build-Mode: debug`; Release ausschließlich per manuellem „Run workflow“-Lauf. Grund für „Release nur manuell“: ein Commit, der den vorherigen Text-Trigger `[publish-release]` im Fließtext erklärte, hat sich damit selbst ausgelöst (siehe „Aktueller Zustand“) – Text-Matching in Commit-Nachrichten für etwas so Folgenreiches wie eine Veröffentlichung gilt seither als zu riskant.
-- **Build 50 als aktueller Release akzeptiert (15.12.2026, Nutzer):** Statt den versehentlichen Release zurückzunehmen, hat der Nutzer ältere Versionen/Tags/Releases entfernt und auch bei F-Droid bereinigt. `calculator-inator-build-50` ist damit bewusst der aktuell gültige Stand in beiden Repos (`Calculator-inator` und `FDroid-Repository`), kein Aufräum-Rückstand mehr.
+## Aktueller Stand (16.12.2026)
+- Fork von `prathameshmm02/Calculator-inator`, GPL-3.0, Basis `cba0d5a` (09.05.2023).
+- Aktueller gültiger und vom Nutzer installierter/getesteter Release: Build 50.
+- App-ID: `de.dasuku.calculator_inator`; Quellcode-Namespace: `com.inator.calculator`.
+- Frankfurter v1 ist der Kursdienst; gespeicherte Kurse ermöglichen Offline-Nutzung.
+- F3 Quellenhinweis behoben und gepusht: Commit `46299fd` (Ursache: `textColorSecondary` ist eine `ColorStateList`, keine direkt nutzbare Farbe). Offline-Verhalten noch separat testen.
+- EUR ist in der Währungsliste vorhanden (Gerätetest bestätigt).
+- Toolchain wurde in diesem Schritt auf AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21 und KSP 2.2.21-2.0.4 aktualisiert; Java/Kotlin-Bytecodeziel ist 17. Der dazugehörige Debug-CI-Lauf muss noch vom Nutzer geprüft werden.
+- `compileSdk 33` / `targetSdk 33` bleiben bis zum erfolgreichen Toolchain-Build unverändert.
+- Bekannte offene Punkte: F1 Spinner-Position im Währungsumrechner; B6 aktuelle Wechselkurse möglichst im Release-Build mitliefern; A9 finalen Debug-Trigger einmal durch echten CI-Lauf bestätigen.
 
-## Aktueller Zustand (16.12.2026)
-- **CI-Trigger grundlegend überarbeitet (A9, Commits `0a6624a` → `cb72599` → `f68030e`):** Siehe Entscheidungen oben. Dabei zunächst versehentlich **Build 50 veröffentlicht**: Der Commit `cb72599` erklärte den damaligen Mechanismus in seiner eigenen Commit-Nachricht und enthielt dabei wortwörtlich `[publish-release]` – das hat den Release-Trigger selbst ausgelöst, obwohl kein Release gewollt war. Mit `f68030e` ist der Mechanismus jetzt so gebaut, dass Release nie mehr über eine Commit-Nachricht auslösbar ist und die Debug-Marke eine eigene, exakte Zeile sein muss statt eines Teiltreffers im Fließtext.
-- **Build 50 als aktueller Release bestätigt (15.12.2026, Nutzer):** Statt zurückgenommen zu werden, ist Build 50 jetzt der offizielle, aktuelle Stand – ältere Versionen wurden entfernt, F-Droid bereinigt. **Installiert, getestet, funktioniert** (Nutzer bestätigt). Kein offener Aufräum-Punkt mehr dazu.
-- **Testrelease erfolgreich durchlaufen – vom Nutzer bestätigt:** Build 45 (GitHub-Release „Calculator-inator – Build 45 (15.12.2026 11:49)“, Tag `calculator-inator-build-45`) ist bei F-Droid sichtbar. Per direktem Blick in den ausgelieferten `index-v2.json` auf `gh-pages` verifiziert: zeigt korrekt `versionName "Build 45 (...)"`, `versionCode 45`, Paket `de.dasuku.calculator_inator`. Damit sind A7 (Release nur bei Veröffentlichungsabsicht) und A8 (F-Droid-Repository auf neue App-ID nachgezogen) gemeinsam im scharfen Test bestätigt. (Der genaue Build-Mechanismus aus A7 wurde durch A9 danach noch einmal überarbeitet, siehe oben – inhaltlich bleibt „Release nur bei Bedarf“ aber bestehen.)
-- **F2 behoben (noch nicht per echtem Release getestet, Commit `d6b444d` in `FDroid-Repository`):** `CurrentVersion`/`CurrentVersionCode` in `fdroid/metadata/de.dasuku.calculator_inator.yml` blieben nach jedem Lauf auf den alten Platzhaltern (`1.3.0`/`7`) stehen, weil der Workflow-Schritt die Datei nur in seiner lokalen Checkout-Kopie änderte und nie zurück nach `main` committete. War rein kosmetisch (der ausgelieferte Index wird direkt aus der APK gebaut). Neuer Schritt „Aktualisierte Metadaten auf main committen“ pusht die Änderung jetzt direkt nach `main`, gilt wegen des gemeinsamen Workflows automatisch auch für [[shade]]/Synocourier. Bestätigt sich erst beim jeweils nächsten echten Release jeder App.
-- **Geprüft und bestätigt (15.12.2026):** Derselbe Platzhalter-Fehler bestand auch bei [[shade]] (`CurrentVersion: 1`/`CurrentVersionCode: 1`, tatsächlich ausgeliefert `versionCode 235`) und bei Synocourier (`CurrentVersion: 1.3.0`/`CurrentVersionCode: 319`, tatsächlich ausgeliefert `versionCode 321`, zusätzlich inkonsistent zur echten `versionName "3"`). Keine gesonderte Änderung nötig, siehe F2 oben – der Fix für Calculator-inator deckt alle drei Apps ab.
-- **Nebenfund behoben (15.12.2026, Commit `f2cecc6` in `FDroid-Repository`, auf Nutzerauftrag „eindeutige Fehler generell bereinigen“):** In `fdroid/metadata/de.dasuku.synocourier.yml` stand `AutoName: SynoCourier` statt `Name: SynoCourier` (Tippfehler). Hatte den Namen im Index nicht verhindert (`fdroidserver` nutzte offenbar einen Fallback), aber eindeutig falsch – korrigiert.
-- **App-ID geändert (siehe Entscheidungen, E2):** `app/build.gradle` (Commit `0493d442`) und `FDroid-Repository/fdroid/metadata/de.dasuku.calculator_inator.yml` (Metadatendatei umbenannt, Commits `0cd5883`/`cfde569`) sind entsprechend angepasst und per Testrelease bestätigt.
-- **A8 F-Droid-Repository auf App-ID-Wechsel nachgezogen (Commits `34f9ffd`, `d2a4f4b`, beide in `FDroid-Repository`), per Testrelease bestätigt:** erwartete Paket-ID/Metadatendatei in `publish-fdroid.yml` korrigiert, verwaiste Test-APK der alten App-ID entfernt.
-- **Gerätetest B5 erfolgreich (16.12.2026, Nutzer):** EUR ist in der Währungsliste vorhanden.
-- **Gerätetest B4 nicht möglich (16.12.2026, Nutzer):** Offline-Test konnte nicht durchgeführt werden; dabei aber neu entdeckt: Beim Währungsumrechner erscheint gar kein Quellenhinweis – vermuteter Bug, siehe F3.
-- Bekannter offener Punkt: F1 (kosmetischer Fehler, Position-2-Anzeige rutscht unter Swap-Button).
-- `ANDROID_KEY_ALIAS` wird hier als eigenes Secret übergeben statt wie bei [[shade]]/Synocourier fest im Workflow zu stehen – kommt laut Nutzer aufs selbe hinaus, keine Änderung nötig.
-- **Zu beachten:** Toolchain/Zielplattform sind weiterhin auf Stand Mai 2023 (SDK 33); Schritt C (Toolchain) und D (Android 17) wurden noch nicht begonnen. Build 35 (14.12.2026) war ein bewusster Testrelease unter der alten App-ID/Versionsbezeichnung, kein regulärer Release; Build 45 (15.12.2026) ebenso ein bewusster Testrelease, diesmal unter der neuen App-ID; Build 50 (15.12.2026) ist – siehe oben – der aktuell gültige Release.
+## Bestandsaufnahme
+- Repository-Baum enthält **40 Kotlin-Dateien und keine Java-Quelldateien**. Eine Java-zu-Kotlin-Massenmigration ist daher nicht erforderlich.
+- Kotlin ist bisher 1.8.21; KSP 1.8.21-1.0.11; AGP 8.0.1; Gradle Wrapper 8.0; Java-/JVM-Ziel 11.
+- Bisherige Bibliotheken sind teilweise deutlich veraltet (u. a. AppCompat 1.6.1, Core 1.10.0, Room 2.5.1, Lifecycle 2.6.1, Coroutines 1.7.0, Material 1.9.0, Retrofit 2.9.0).
+- CI verwendet bereits JDK 17. Debug-Builds werden über die exakte Commit-Zeile ausgelöst; Releases ausschließlich manuell über „Run workflow“.
 
-## Schritte
+## Modernisierungsplan
+
 Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 
-### A. Build wieder grün
-- ☑ A1 Ersten CI-Lauf abgewartet: rot wie vermutet, Fehler „Android Gradle plugin requires Java 17 to run. You are currently using Java 11.“
-- ☑ A2 Workflow repariert: `setup-java` auf JDK 17 gestellt. Build grün (Lauf #6, Commit `142903c`).
-- ☑ A3 `actions/upload-artifact@v4` ergänzt (Debug-APK, Commit `1b290b0e`). CI grün (Lauf #19, Nutzer bestätigt).
-- ☑ A4 `ci-logs`-Mechanismus repariert (Commit `d31fc79`). CI grün (Build #30, Nutzer bestätigt).
-- ☑ A5 Release-Signierschlüssel (DSK, Secrets `DSK_SIGNING`/`ANDROID_KEYSTORE_PASSWORD`/`ANDROID_KEY_ALIAS`/`ANDROID_KEY_PASSWORD`) eingebunden, genauso wie bei [[shade]]/Synocourier (`app/build.gradle`: Commit `db9af694`; Workflow: Commit `3c2d411`). CI grün (Build #30, Nutzer bestätigt).
-- ☑ A6 **Veröffentlichungsweg** eingerichtet (Commit `259e5e6`): Job `publish-release`, GitHub Release + `Chialya/FDroid-Repository` + F-Droid-Index-Dispatch. Versionsbezeichnung dazu am 15.12.2026 korrigiert (Commits `bf29dcb`/`3b57342`), CI grün (Build #39, Nutzer bestätigt).
-- ☑ A7 Release-Variante nur noch bei Veröffentlichungsabsicht bauen (Commit `27412a6`). Per Testrelease Build 45 bestätigt (15.12.2026, Nutzer). **Abgelöst von A9** (gleiche Grundidee, aber neuer, robusterer Mechanismus).
-- ☑ A8 `FDroid-Repository` auf den App-ID-Wechsel nachgezogen (Commits `34f9ffd`/`d2a4f4b`). Per Testrelease Build 45 bestätigt (15.12.2026, Nutzer): App erscheint bei F-Droid unter neuer App-ID.
-- ◐ A9 CI-Trigger auf explizite, exklusive Schalter umgestellt: kein Build bei normalem Push/Upload; Debug nur per eigener Commit-Zeile `Build-Mode: debug`; Release nur per manuellem „Run workflow“-Lauf; Debug/Release schließen sich im selben Lauf aus (Commits `0a6624a`→`cb72599`→`f68030e`). Technisch umgesetzt und per Code-Review plausibel. Build 50 lief über den fehlerhaften Zwischenstand `cb72599`, nicht über den finalen Mechanismus `f68030e` – der finale Mechanismus selbst ist also **weiterhin nicht durch einen echten CI-Lauf bestätigt** (nächster normaler Push sollte gar nichts auslösen; nächster Debug-Test braucht eine Commit-Nachricht mit eigener Zeile `Build-Mode: debug`).
+### 1. Build-Basis
+- ☑ 1.1 Bestandsaufnahme: Quellsprachen, Gradle-Konfiguration, CI und Android-SDK-Ziele geprüft.
+- ☑ 1.2 Erste Toolchain-Stufe: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4 und Java/JVM 17.
+- ☐ 1.3 Debug-Build dieser Stufe prüfen und eventuelle Kompatibilitätsfehler beheben.
+- ☐ 1.4 Auf AGP 9.x und die integrierte Kotlin-Unterstützung umstellen. Dafür Kotlin-Plugin-Konfiguration und KSP-Kompatibilität gezielt migrieren; nicht mehrere große Versionssprünge ungeprüft zusammenwerfen.
 
-### B. Währungsrechner reparieren (eigentlicher Funktionsfehler)
-- ☑ B1 Kursdienst gewählt: Frankfurter v1 (siehe Entscheidungen).
-- ☑ B2 Basis-URL in `Data.kt` auf `https://api.frankfurter.dev/v1/` umgestellt. CI grün (Commit `367e4fe`), vom Nutzer bestätigt.
-- ☑ B3 Fehler behoben: Absturz bei Fehlerantwort, falsches Datumsformat. CI grün (Commit `45d2f60`, Lauf #11), per Gerätetest bestätigt.
-- ◐ B4 Quellenhinweis Teil 1 (`826d55b5`) + Teil 2 (`20ca51d3`/`c603525a`/`dbc6d57f`/`08eef2b0`) im Code umgesetzt. CI grün (Lauf #27, Nutzer bestätigt). Gerätetest (16.12.2026): Quellenhinweis erscheint nicht – siehe F3. Offline-Test bisher nicht möglich.
-- ☑ B5 EUR-Fix im Code umgesetzt (Commit `0745ab14`), CI grün (Lauf #19). Per Gerätetest bestätigt (16.12.2026): EUR ist in der Liste vorhanden.
-- ☐ B6 **Neu (Wunsch des Nutzers):** Kurse sollen schon im Release-Build enthalten sein. Grobidee: CI holt beim Bauen aktuelle Kurse und legt sie als Asset in der APK ab; App lädt diese Datei nur beim allerersten Start. Noch nicht begonnen.
+### 2. Android 16 als Mindestziel
+- ☐ 2.1 `compileSdk 36` setzen, Warnungen und Buildfehler beheben.
+- ☐ 2.2 `targetSdk 36` setzen und die dadurch aktivierten Verhaltensänderungen prüfen.
+- ☐ 2.3 Edge-to-Edge und Window-Insets in MainActivity, SettingsActivity und Fragment-Layouts umsetzen.
+- ☐ 2.4 Manifest, Backup-Regeln, Zurück-Geste und Widget-Verhalten prüfen.
+- ☐ 2.5 Debug-Build und Gerätetest auf Android 16.
 
-### C. Toolchain schrittweise (je Schritt ein Build)
-- ☐ C1 Gradle-Wrapper + Android-Gradle-Plugin auf aktuelle stabile Version. Dabei auch `actions/checkout` und `actions/setup-java` im CI-Workflow auf aktuelle Version heben (derzeit `@v3`).
-- ☐ C2 Kotlin + KSP (müssen zusammenpassen).
-- ☐ C3 AndroidX: core, appcompat, lifecycle, preference, constraintlayout.
-- ☐ C4 Room (Datenbank für den Verlauf); Verlauf nach Update testen.
-- ☐ C5 Material, Coroutines, Retrofit/Gson, mXparser.
+### 3. Android 17 als bevorzugtes Ziel
+- ☐ 3.1 Auf eine stabile AGP-Version wechseln, die API 37 offiziell unterstützt, samt passender Gradle-/JDK-Konfiguration.
+- ☐ 3.2 `compileSdk 37` setzen und neue Lint-/API-Warnungen beheben.
+- ☐ 3.3 `targetSdk 37` setzen und alle damit verbundenen Verhaltensänderungen prüfen.
+- ☐ 3.4 Android-17-spezifische Änderungen, Berechtigungen, Widgets, Insets und System-Back-Verhalten testen.
+- ☐ 3.5 Debug-Build und Gerätetest auf Android 17.
 
-### D. Android 17
-- ☐ D1 `compileSdk` auf 37 (Warnungen/Lint-Fehler beheben), `targetSdk` noch unverändert.
-- ☐ D2 `targetSdk` auf 37.
-- ☐ D3 Edge-to-Edge: Window-Insets in `MainActivity` und `SettingsActivity`; Layouts prüfen.
-- ☐ D4 Manifest und Widget: `allowBackup`/Backup-Regeln, Zurück-Geste prüfen, Widget-Fehler `BACKSPACE` bei leerer Eingabe.
-- ☐ D5 Test auf Android-17-Emulator oder Gerät (Nutzer).
+### 4. Kotlin und Architektur
+- ☐ 4.1 Bestehenden Kotlin-Code auf aktuelle Compiler-Warnungen und veraltete Android-/Kotlin-APIs prüfen.
+- ☐ 4.2 Nur dort modernisieren, wo es Stabilität, Wartbarkeit oder Android-Kompatibilität verbessert; keine pauschale Neuschreibung.
+- ☐ 4.3 Coroutines, Lifecycle, Room/KSP und Netzwerkzugriff auf zueinander passende stabile Versionen aktualisieren.
+- ☐ 4.4 Room-Datenbank und Verlauf nach jedem relevanten Update testen.
+- ☐ 4.5 Alte Gradle-Properties, Jetifier und nicht mehr benötigte Konfigurationen erst entfernen, wenn nachweislich entbehrlich.
 
-### E. Fork-Identität und Veröffentlichung
-- ☐ E1 `README.md`: Links/Badges auf das eigene Repo, Hinweis „Fork von …“, Lizenz bleibt GPL-3.0. Noch offen.
-- ☑ E2 App-ID: `de.dasuku.calculator_inator` (siehe Entscheidungen, 15.12.2026; per Testrelease Build 45 bestätigt).
-- ☑ E3 Release-Weg: `Chialya/FDroid-Repository`, siehe A6/A8 (15.12.2026; per Testrelease Build 45 bestätigt).
+### 5. Bibliotheken und Abschluss
+- ☐ 5.1 AndroidX Core, AppCompat, ConstraintLayout, Preference und Lifecycle aktualisieren.
+- ☐ 5.2 Material, Room, Coroutines, Retrofit/Gson und mXparser einzeln aktualisieren und testen.
+- ☐ 5.3 Lizenz-/F-Droid-Verträglichkeit aller Abhängigkeiten prüfen.
+- ☐ 5.4 Unit-Tests, Lint, Debug- und Release-Build erfolgreich durchlaufen lassen.
+- ☐ 5.5 Abschließender Geräte- und Offline-Test; erst danach neuen Release erstellen.
 
-### F. Feature-/Fehler-Liste (kein akuter Handlungsbedarf, nur gesammelt)
-- ☐ F1 Optischer Fehler im Währungsrechner: Anzeige von `currencySpinner2` (Position 2) rutscht nach Auswahl über den Such-Dialog teils unter den Swap-Button. Details und Fix-Idee in `CLAUDE_WISSEN.md`, Abschnitt „Bekannte Fehler“.
-- ◐ F2 `CurrentVersion`/`CurrentVersionCode` in F-Droid-Metadatendateien wurden vom `publish-fdroid.yml`-Workflow nie auf `main` zurückgeschrieben (betraf Calculator-inator, [[shade]] und Synocourier gleichermaßen, gemeinsamer Workflow). Fix umgesetzt (Commit `d6b444d` in `FDroid-Repository`), Bestätigung erst beim jeweils nächsten echten Release jeder App. Siehe „Aktueller Zustand“.
-- ☐ F3 **Neu (16.12.2026):** Beim Währungsumrechner erscheint kein Quellenhinweis (der in B4 implementierte Text unter dem Ergebnisfeld). Bei Gerätetest festgestellt, Offline-Test dabei nicht möglich. Vermuteter Bug, Ursache noch nicht untersucht.
+### 6. Weitere offene Projektpunkte
+- ☐ F1 Kosmetischer Fehler: `currencySpinner2` kann nach Auswahl über den Suchdialog unter den Swap-Button rutschen. Details in `CLAUDE_WISSEN.md`.
+- ☐ B6 Möglichst aktuelle Wechselkurse bereits beim Release-Build als Asset mitliefern und beim ersten Start lokal übernehmen.
+- ◐ A9 Finalen CI-Trigger aus Commit `f68030e` durch einen echten Debug-Lauf bestätigen.
+- ☐ E1 README-Badges und Links vom Original auf das eigene Repository umstellen.
 
-## Fortschritt
-Ältere Einträge (14.12.2026: Projektstart, A1–A5, B1–B4 Anfang) stehen nur noch im Git-Log, nicht mehr hier.
-
-| Datum | Punkt | Commit | Build | Gerätetest |
-|---|---|---|---|---|
-| 14.12.2026 | A6 Veröffentlichungsweg eingerichtet: `publish-release`-Job (GitHub Release + FDroid-Repository + Index-Dispatch) | `259e5e6` | – | – |
-| 14.12.2026 | Testweise ausgelöst: Build 35 veröffentlicht (bewusster Test der FDroid-Anbindung, laut Nutzer) | – | grün | – |
-| 15.12.2026 | Toten `IssueTracker`-Link in F-Droid-Metadaten entfernt (im Repo `FDroid-Repository`) | `2cb76a7` (in `FDroid-Repository`) | – | – |
-| 15.12.2026 | Versionsbezeichnung auf „Build ## (Datum Uhrzeit)“ umgestellt (App + Release-Titel) | `bf29dcb` (build.gradle), `3b57342` (Workflow) | grün (Build #39, Nutzer bestätigt) | – |
-| 15.12.2026 | App-ID geändert auf `de.dasuku.calculator_inator` (build.gradle + F-Droid-Metadatendatei umbenannt) | `0493d442` (build.gradle), `0cd5883`/`cfde569` (FDroid-Repository) | grün (Build #45, Nutzer bestätigt) | – |
-| 15.12.2026 | A7 Release-Variante nur noch bei Veröffentlichungsabsicht bauen (IS_RELEASE) | `27412a6` | grün (Build #45, Nutzer bestätigt) | – |
-| 15.12.2026 | A8 `FDroid-Repository`-Workflow und ausgeliefertes Repo auf neue App-ID nachgezogen | `34f9ffd`/`d2a4f4b` (beide in `FDroid-Repository`) | grün (Build #45, Nutzer bestätigt) | – |
-| 15.12.2026 | Testrelease ausgelöst und erfolgreich: Build 45 bei F-Droid sichtbar, neue App-ID + Release-nur-bei-Bedarf + F-Droid-Index gemeinsam bestätigt | `a9ec04c` (Trigger) → GitHub-Release `calculator-inator-build-45` | grün (Nutzer bestätigt) | – |
-| 15.12.2026 | F2 behoben: Metadaten-Update wird jetzt nach `main` zurückgeschrieben (in `FDroid-Repository`); geprüft, dass derselbe Fehler auch Shade/Synocourier betraf (gemeinsamer Workflow deckt beide mit ab) | `d6b444d` (in `FDroid-Repository`) | noch nicht getestet | – |
-| 15.12.2026 | Tippfehler `AutoName` → `Name` in Synocourier-Metadaten behoben (auf Nutzerauftrag „eindeutige Fehler generell bereinigen“) | `f2cecc6` (in `FDroid-Repository`) | – | – |
-| 15.12.2026 | A9 Versuch 1: `paths-ignore` auf `**/*.md` (kein Build bei reinen Markdown-Pushes) | `0a6624a` | grün (lief durch, da eigener Commit selbst .yml änderte) | – |
-| 15.12.2026 | A9 Versuch 2: explizite Modi `debug`/`release`/`none` per Commit-Text bzw. Dropdown – **Nebenwirkung:** Commit-Nachricht erklärte `[publish-release]` im Fließtext und löste dadurch selbst einen Release aus | `cb72599` | veröffentlicht als Build 50 – **vom Nutzer nachträglich als gültiger Release akzeptiert** (ältere Versionen entfernt, F-Droid bereinigt), installiert und getestet, funktioniert | ja (Nutzer) |
-| 15.12.2026 | A9 Versuch 3 (aktueller Stand): Release nur noch per manuellem Workflow-Lauf, Debug nur per eigener exakter Commit-Zeile `Build-Mode: debug` | `f68030e` | noch nicht per echtem CI-Lauf bestätigt | – |
-| 16.12.2026 | B5 per Gerätetest bestätigt (EUR vorhanden); B4-Gerätetest nicht möglich, dabei F3 entdeckt (kein Quellenhinweis) | – | – | ja (B5) / nein (B4, F3 neu) |
+## Vorgehen
+- Jeder technische Schritt bleibt klein und erhält einen eigenen Commit.
+- Nach jedem Schritt einen Debug-Build auslösen und CI-Ergebnis prüfen; Releases nur manuell und nur nach ausdrücklicher Veröffentlichungsentscheidung.
+- Bibliotheksversionen vor jedem Schritt aktuell recherchieren und Kompatibilität prüfen.
+- Build-Erfolg oder Gerätetests erst als bestätigt markieren, wenn der Nutzer das Ergebnis geprüft hat.
