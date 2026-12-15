@@ -190,10 +190,11 @@ jobs:
       run: |
         set +e
 
+        ERROR_FILE="$RUNNER_TEMP/ci-last-error.log"
         if [ -f build.log ]; then
-          tail -n 200 build.log > ci-last-error.log
+          tail -n 200 build.log > "$ERROR_FILE"
         else
-          echo "Kein build.log vorhanden - der Fehlschlag ist vor dem Schritt \"Build with Gradle\" aufgetreten (z. B. beim Checkout oder bei Setup-Java). Die genaue Fehlermeldung steht nur im Job-Log in der GitHub-Oberfläche." > ci-last-error.log
+          echo "Kein build.log vorhanden - der Fehlschlag ist vor dem Schritt \"Build with Gradle\" aufgetreten (z. B. beim Checkout oder bei Setup-Java). Die genaue Fehlermeldung steht nur im Job-Log in der GitHub-Oberfläche." > "$ERROR_FILE"
         fi
         {
           echo ""
@@ -201,7 +202,7 @@ jobs:
           echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           echo "Commit: $GITHUB_SHA"
           echo "Zeit: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-        } >> ci-last-error.log
+        } >> "$ERROR_FILE"
 
         git config user.name "github-actions[bot]"
         git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -214,6 +215,7 @@ jobs:
           git rm -rf . >/dev/null 2>&1
         fi
 
+        cp "$ERROR_FILE" ci-last-error.log
         git add ci-last-error.log
         git commit -m "CI-Fehlerbericht für $GITHUB_SHA"
         git push origin ci-logs
