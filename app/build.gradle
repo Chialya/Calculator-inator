@@ -5,7 +5,11 @@ android {
     compileSdk 33
 
     defaultConfig {
-        applicationId "com.inator.calculator"
+        // App-ID bewusst getrennt vom Original (com.inator.calculator) und vom Quellcode-
+        // Package (siehe "namespace" unten, unveraendert, damit keine Kotlin-Dateien
+        // verschoben werden muessen). Eigener Namensraum wie bei shade2/synocourier,
+        // Unterstrich statt Bindestrich, da Android-App-IDs keine Bindestriche erlauben.
+        applicationId "de.dasuku.calculator_inator"
         minSdk 21
         targetSdk 33
         // CI setzt ANDROID_VERSION_CODE/ANDROID_VERSION_NAME (siehe .github/workflows/android.yml),
