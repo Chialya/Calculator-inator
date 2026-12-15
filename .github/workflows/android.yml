@@ -18,15 +18,24 @@ permissions:
 
 jobs:
   # Einzige Stelle, an der entschieden wird, OB und WAS in diesem Lauf gebaut wird.
-  # Normaler Push/Datei-Upload ohne besondere Kennzeichnung => mode=none, der
-  # nachfolgende build-Job läuft dann gar nicht erst an (kein Checkout, kein Gradle,
-  # keine APK - egal welche oder wie viele Dateien geändert wurden).
   #
-  # Schalter (jeweils EINER, nie beide gleichzeitig):
-  #   - Commit-Nachricht enthält "[build-debug]"     => mode=debug
-  #   - Commit-Nachricht enthält "[publish-release]" => mode=release
-  #   - Manueller Lauf über "Run workflow"            => mode = Auswahl im Dropdown
-  # Ohne einen dieser Auslöser: mode=none, nichts wird gebaut.
+  # Push (git push / Datei-Upload im Web):
+  #   - Nur ein Debug-Build ist darüber auslösbar, und auch das nur, wenn die
+  #     Commit-Nachricht eine EIGENE, EXAKTE Zeile "Build-Mode: debug" enthält
+  #     (Groß-/Kleinschreibung egal, Leerzeichen drumherum egal). Die Zeile muss
+  #     für sich allein stehen - kommt der Text nur irgendwo in einem Satz vor
+  #     (z. B. in einer Erklärung dieses Mechanismus), zählt das NICHT als Treffer.
+  #     Damit kann z. B. ein Commit, der diesen Workflow selbst beschreibt, sich
+  #     nicht versehentlich selbst auslösen.
+  #   - Release ist über einen Push NIE auslösbar, auch nicht mit irgendeiner
+  #     Commit-Marke. Das verhindert kategorisch ein versehentliches Release.
+  #   - Ohne diese exakte Zeile: mode=none, der build-Job läuft gar nicht erst an
+  #     (kein Checkout, kein Gradle, keine APK) - egal was/wie viele Dateien
+  #     geändert wurden.
+  #
+  # Manueller Lauf ("Run workflow"):
+  #   - mode = Auswahl im Dropdown (debug oder release). Das ist der EINZIGE Weg,
+  #     einen Release-Build + Veröffentlichung anzustoßen.
   determine-mode:
     runs-on: ubuntu-latest
     outputs:
@@ -44,9 +53,10 @@ jobs:
           ${{ github.event.head_commit.message }}
           EOF
           )
-            if printf '%s' "$MSG" | grep -qF '[publish-release]'; then
-              MODE="release"
-            elif printf '%s' "$MSG" | grep -qF '[build-debug]'; then
+            # ^...$ verankert pro Zeile (grep arbeitet zeilenweise) - es zaehlt
+            # nur eine Zeile, die GENAU (abgesehen von Leerraum) "Build-Mode: debug"
+            # lautet, niemals ein Teiltreffer irgendwo im Fliesstext.
+            if printf '%s\n' "$MSG" | grep -Eqi '^[[:space:]]*Build-Mode:[[:space:]]*debug[[:space:]]*$'; then
               MODE="debug"
             else
               MODE="none"
@@ -97,7 +107,8 @@ jobs:
     # .jks-Datei) in einen temporären Pfad und prüft mit keytool, dass Alias und Passwort
     # passen, bevor der eigentliche Build startet. Der Pfad landet als nicht-geheimer Wert
     # in ANDROID_KEYSTORE_PATH (GITHUB_ENV); die Passwörter selbst werden nirgends geloggt.
-    # Läuft nur bei mode=release - bei mode=debug würde der Schlüssel ungenutzt entschlüsselt.
+    # Läuft nur bei mode=release - und das ist (siehe oben) ausschliesslich über einen
+    # manuellen Lauf erreichbar, nie über einen Push.
     - name: DSK-Signierschlüssel vorbereiten
       if: env.IS_RELEASE == 'true'
       shell: bash
@@ -207,10 +218,11 @@ jobs:
         git commit -m "CI-Fehlerbericht für $GITHUB_SHA"
         git push origin ci-logs
 
-  # Läuft nur bei mode=release. Veröffentlicht die signierte Release-APK aus dem
-  # build-Job als GitHub-Release in diesem Repository UND im Repository
-  # FDroid-Repository und stößt dort per repository_dispatch die Aktualisierung
-  # des F-Droid-Index an.
+  # Läuft nur bei mode=release - und das ist ausschliesslich über einen manuellen
+  # "Run workflow"-Lauf mit Dropdown-Auswahl "release" erreichbar, niemals über
+  # einen Push. Veröffentlicht die signierte Release-APK aus dem build-Job als
+  # GitHub-Release in diesem Repository UND im Repository FDroid-Repository und
+  # stößt dort per repository_dispatch die Aktualisierung des F-Droid-Index an.
   publish-release:
     name: Release veröffentlichen und F-Droid-Index anstoßen
     needs: [ determine-mode, build ]
