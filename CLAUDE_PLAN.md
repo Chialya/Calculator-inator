@@ -8,7 +8,7 @@ App auf den neuesten Stand bringen und für Android 17 (API 37) fit machen. Fork
 ## Feste Rahmenbedingungen
 - Repo `Chialya/Calculator-inator`, Branch `main`. Veröffentlichung zusätzlich über `Chialya/FDroid-Repository` (Branch `main` = Workflows/Metadaten, Branch `gh-pages` = ausgelieferter Index/Repo-Inhalt).
 - Kleine Schritte: pro Schritt ein Commit und ein CI-Lauf. Jeder Schritt nur nach Freigabe des Nutzers; danach diese Datei aktualisieren.
-- Chat kann nichts bauen oder testen: Erfolg erst melden, wenn der Nutzer den grünen CI-Lauf oder den Gerätetest bestätigt hat. CI-Fehler selbst lassen sich über den Branch `ci-logs` auslesen (siehe `CLAUDE.md`/`CLAUDE_WISSEN.md`) – funktioniert aber nur, wenn der Fehler im Gradle-Build selbst auftritt; schlägt ein früherer Schritt fehl, muss der Nutzer die Fehlermeldung per Screenshot liefern.
+- Chat kann nichts bauen oder testen: Erfolg erst melden, wenn der Nutzer den grünen CI-Lauf oder den Gerätetest bestätigt hat. CI-Fehler selbst lassen sich über den Branch `ci-logs` auslesen (siehe `CLAUDE.md`/`CLAUDE_WISSEN.md`) – funktioniert aber nur, wenn der Fehler im Gradle-Build selbst auftritt; schlägt ein früherer Schritt fehl, muss der Nutzer die Fehlermeldung per Screenshot liefern. Für einen reinen Push-Commit (kein PR) gibt es zudem kein Werkzeug, das den Actions-Laufstatus direkt abfragt – Releases/`ci-logs` sind der einzige indirekte Weg, sonst muss der Nutzer den Actions-Tab selbst prüfen.
 - Versionsnummern von Bibliotheken vor dem jeweiligen Schritt per Suche prüfen, nicht aus dem Gedächtnis setzen.
 - Kommunikation: Deutsch, knapp, Alltagssprache, einfach erklären. Dem Nutzer immer präzise sagen, wenn er selbst etwas tun soll. MD-Dateien kurz halten, Veraltetes ersetzen statt anhängen.
 - **Wichtig (15.12.2026):** Zwischen Chat-Sitzungen können auch andere Claude-Instanzen (z. B. Claude Code) oder der Nutzer selbst direkt am Repo arbeiten, ohne diese Datei zu aktualisieren. Bei Zweifeln am aktuellen Stand: Commit-Historie und die tatsächlichen Dateien im Repo prüfen, nicht blind auf diese Datei verlassen.
@@ -27,16 +27,15 @@ App auf den neuesten Stand bringen und für Android 17 (API 37) fit machen. Fork
 - **CI-Effizienz (15.12.2026 entschieden):** Die signierte Release-Variante wird nicht mehr bei jedem Push mitgebaut, sondern nur noch bei tatsächlicher Veröffentlichungsabsicht (siehe A7). Grund: unnötiger Build- und Signieraufwand bei jedem normalen Push, obwohl die Release-APK vorher ohnehin nie veröffentlicht wurde.
 
 ## Aktueller Zustand (15.12.2026)
-- **Test-Release ausdrücklich angefordert (Nutzerwunsch):** Dieser Commit (`[publish-release]` in der Nachricht) soll den gesamten Mechanismus einmal real durchspielen: Release-Variante bauen (A7), GitHub-Release in diesem Repo **und** in `Chialya/FDroid-Repository` veröffentlichen, F-Droid-Index aktualisieren (A6/A8) – jetzt erstmals unter der neuen App-ID `de.dasuku.calculator_inator` und mit der neuen Versionsbezeichnung. **Ergebnis steht noch aus, Nutzer prüft CI-Lauf und F-Droid-Index.**
-- **CI-Build #39 vom Nutzer bestätigt grün** – damit ist die dynamische Versionsbezeichnung (Build-Nummer + Datum/Uhrzeit) im CI bestätigt.
-- **App-ID geändert (siehe Entscheidungen, E2):** `app/build.gradle` (Commit `0493d442`) und `FDroid-Repository/fdroid/metadata/de.dasuku.calculator_inator.yml` (Metadatendatei umbenannt, Commits `0cd5883`/`cfde569`) sind entsprechend angepasst.
-- **A7 CI-Effizienz umgesetzt (Commit `27412a6`):** Ein neuer früher Schritt „Release-Bedingung bestimmen“ setzt einmalig `IS_RELEASE`/Job-Output `is_release`. Bei einem normalen Push/PR baut „Build with Gradle“ nur noch `assembleDebug testDebugUnitTest lintDebug` (keine Release-Variante, kein Signierschlüssel wird entschlüsselt); nur bei `IS_RELEASE=true` läuft weiterhin der volle `./gradlew build` (beide Varianten) und die Release-APK wird als Artifact hochgeladen. Der `publish-release`-Job prüft jetzt `needs.build.outputs.is_release` statt die Auslösebedingung ein zweites Mal auszuschreiben.
-- **A8 F-Droid-Repository auf App-ID-Wechsel nachgezogen (Commits `34f9ffd`, `d2a4f4b`, beide in `FDroid-Repository`):** `publish-fdroid.yml` hatte die alte Paket-ID `com.inator.calculator` und den alten Metadatendateinamen fest eincodiert; der nächste echte Release wäre dort an der Paket-ID-Prüfung gescheitert. Auf `de.dasuku.calculator_inator`/`de.dasuku.calculator_inator.yml` korrigiert. Zusätzlich die verwaiste Test-APK `com.inator.calculator_7.apk` aus dem ausgelieferten Repo-Ordner (Branch `gh-pages`) entfernt.
-- **Dieser Testrelease (siehe oben) ist der erste scharfe Test für A7/A8 zusammen.** Mögliche Fehlerquellen, auf die beim Prüfen zu achten ist: (1) Paket-ID-Prüfung in `FDroid-Repository` (muss `de.dasuku.calculator_inator` akzeptieren), (2) `fdroid update` findet/verarbeitet `de.dasuku.calculator_inator.yml` korrekt, (3) Zertifikatsprüfung (`apksigner verify`) weiterhin erfolgreich, da derselbe DSK-Schlüssel wie zuvor verwendet wird.
+- **Testrelease erfolgreich durchlaufen – vom Nutzer bestätigt:** Build 45 (GitHub-Release „Calculator-inator – Build 45 (15.12.2026 11:49)“, Tag `calculator-inator-build-45`) ist bei F-Droid sichtbar. Damit sind A7 (Release nur bei Veröffentlichungsabsicht) und A8 (F-Droid-Repository auf neue App-ID `de.dasuku.calculator_inator` nachgezogen) gemeinsam im scharfen Test bestätigt: neue App-ID, neue Versionsbezeichnung und F-Droid-Indexierung funktionieren zusammen.
+- **Kleiner, nicht dringender Fund dabei:** In `FDroid-Repository/fdroid/metadata/de.dasuku.calculator_inator.yml` stehen weiterhin die alten Platzhalterwerte `CurrentVersion: 1.3.0`/`CurrentVersionCode: 7`. Der Workflow-Schritt in `publish-fdroid.yml`, der diese Felder per Python-Skript aktualisieren soll, schreibt nur in seine lokale Checkout-Kopie (`source/fdroid/metadata/...`) und committet sie nie zurück auf `main` – die Änderung geht also bei jedem Lauf verloren. Rein kosmetisch: Der tatsächliche F-Droid-Index wird von `fdroid update` direkt aus den APK-Dateien im Repo-Ordner gebaut, unabhängig von diesen YAML-Feldern, weshalb F-Droid trotzdem korrekt Build 45 zeigt. Gilt vermutlich auch für [[shade]]/Synocourier (dort wurden beim ersten Blick ebenfalls unplausibel niedrige `CurrentVersionCode`-Werte gesehen), aber nicht gezielt geprüft. Noch nicht behoben, kein akuter Handlungsbedarf.
+- **App-ID geändert (siehe Entscheidungen, E2):** `app/build.gradle` (Commit `0493d442`) und `FDroid-Repository/fdroid/metadata/de.dasuku.calculator_inator.yml` (Metadatendatei umbenannt, Commits `0cd5883`/`cfde569`) sind entsprechend angepasst und jetzt per Testrelease bestätigt.
+- **A7 CI-Effizienz umgesetzt (Commit `27412a6`), jetzt per Testrelease bestätigt:** Ein früher Schritt „Release-Bedingung bestimmen“ setzt einmalig `IS_RELEASE`/Job-Output `is_release`. Bei einem normalen Push/PR baut „Build with Gradle“ nur noch `assembleDebug testDebugUnitTest lintDebug`; nur bei `IS_RELEASE=true` läuft der volle `./gradlew build` (beide Varianten) und die Release-APK wird hochgeladen/veröffentlicht.
+- **A8 F-Droid-Repository auf App-ID-Wechsel nachgezogen (Commits `34f9ffd`, `d2a4f4b`, beide in `FDroid-Repository`), jetzt per Testrelease bestätigt:** erwartete Paket-ID/Metadatendatei in `publish-fdroid.yml` korrigiert, verwaiste Test-APK der alten App-ID entfernt.
 - Gerätetest zu B4 (Hinweistext, Offline-Warnung) und B5 (EUR in der Liste) steht weiterhin aus.
 - Bekannter offener Punkt: F1 (kosmetischer Fehler, Position-2-Anzeige rutscht unter Swap-Button).
 - `ANDROID_KEY_ALIAS` wird hier als eigenes Secret übergeben statt wie bei [[shade]]/Synocourier fest im Workflow zu stehen – kommt laut Nutzer aufs selbe hinaus, keine Änderung nötig.
-- **Zu beachten:** Toolchain/Zielplattform sind weiterhin auf Stand Mai 2023 (SDK 33); Schritt C (Toolchain) und D (Android 17) wurden noch nicht begonnen. Build 35 (14.12.2026) war ein bewusster Testrelease unter der alten App-ID/Versionsbezeichnung, kein regulärer Release.
+- **Zu beachten:** Toolchain/Zielplattform sind weiterhin auf Stand Mai 2023 (SDK 33); Schritt C (Toolchain) und D (Android 17) wurden noch nicht begonnen. Build 35 (14.12.2026) war ein bewusster Testrelease unter der alten App-ID/Versionsbezeichnung, kein regulärer Release; Build 45 (15.12.2026) ebenso ein bewusster Testrelease, diesmal unter der neuen App-ID.
 
 ## Schritte
 Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
@@ -48,8 +47,8 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ A4 `ci-logs`-Mechanismus repariert (Commit `d31fc79`). CI grün (Build #30, Nutzer bestätigt).
 - ☑ A5 Release-Signierschlüssel (DSK, Secrets `DSK_SIGNING`/`ANDROID_KEYSTORE_PASSWORD`/`ANDROID_KEY_ALIAS`/`ANDROID_KEY_PASSWORD`) eingebunden, genauso wie bei [[shade]]/Synocourier (`app/build.gradle`: Commit `db9af694`; Workflow: Commit `3c2d411`). CI grün (Build #30, Nutzer bestätigt).
 - ☑ A6 **Veröffentlichungsweg** eingerichtet (Commit `259e5e6`): Job `publish-release`, GitHub Release + `Chialya/FDroid-Repository` + F-Droid-Index-Dispatch. Versionsbezeichnung dazu am 15.12.2026 korrigiert (Commits `bf29dcb`/`3b57342`), CI grün (Build #39, Nutzer bestätigt).
-- ◐ A7 Release-Variante nur noch bei Veröffentlichungsabsicht bauen (Commit `27412a6`, siehe „Aktueller Zustand“ und „Entscheidungen“). Testrelease zur Prüfung ausgelöst, Ergebnis steht noch aus.
-- ◐ A8 `FDroid-Repository` auf den App-ID-Wechsel nachgezogen (Commits `34f9ffd`/`d2a4f4b`, siehe „Aktueller Zustand“). Testrelease zur Prüfung ausgelöst, Ergebnis steht noch aus.
+- ☑ A7 Release-Variante nur noch bei Veröffentlichungsabsicht bauen (Commit `27412a6`). Per Testrelease Build 45 bestätigt (15.12.2026, Nutzer).
+- ☑ A8 `FDroid-Repository` auf den App-ID-Wechsel nachgezogen (Commits `34f9ffd`/`d2a4f4b`). Per Testrelease Build 45 bestätigt (15.12.2026, Nutzer): App erscheint bei F-Droid unter neuer App-ID.
 
 ### B. Währungsrechner reparieren (eigentlicher Funktionsfehler)
 - ☑ B1 Kursdienst gewählt: Frankfurter v1 (siehe Entscheidungen).
@@ -75,11 +74,12 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 
 ### E. Fork-Identität und Veröffentlichung
 - ☐ E1 `README.md`: Links/Badges auf das eigene Repo, Hinweis „Fork von …“, Lizenz bleibt GPL-3.0. Noch offen.
-- ☑ E2 App-ID: `de.dasuku.calculator_inator` (siehe Entscheidungen, 15.12.2026).
-- ☑ E3 Release-Weg: `Chialya/FDroid-Repository`, siehe A6/A8 (15.12.2026).
+- ☑ E2 App-ID: `de.dasuku.calculator_inator` (siehe Entscheidungen, 15.12.2026; per Testrelease Build 45 bestätigt).
+- ☑ E3 Release-Weg: `Chialya/FDroid-Repository`, siehe A6/A8 (15.12.2026; per Testrelease Build 45 bestätigt).
 
 ### F. Feature-/Fehler-Liste (kein akuter Handlungsbedarf, nur gesammelt)
 - ☐ F1 Optischer Fehler im Währungsrechner: Anzeige von `currencySpinner2` (Position 2) rutscht nach Auswahl über den Such-Dialog teils unter den Swap-Button. Details und Fix-Idee in `CLAUDE_WISSEN.md`, Abschnitt „Bekannte Fehler“.
+- ☐ F2 **Neu:** `CurrentVersion`/`CurrentVersionCode` in `FDroid-Repository/fdroid/metadata/de.dasuku.calculator_inator.yml` werden vom `publish-fdroid.yml`-Workflow nie auf `main` zurückgeschrieben (nur lokale Checkout-Kopie geändert). Rein kosmetisch, kein Einfluss auf den tatsächlichen F-Droid-Index. Siehe „Aktueller Zustand“.
 
 ## Fortschritt
 | Datum | Punkt | Commit | Build | Gerätetest |
@@ -99,7 +99,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 14.12.2026 | Testweise ausgelöst: Build 35 veröffentlicht (bewusster Test der FDroid-Anbindung, laut Nutzer) | – | grün | – |
 | 15.12.2026 | Toten `IssueTracker`-Link in F-Droid-Metadaten entfernt (im Repo `FDroid-Repository`) | `2cb76a7` (in `FDroid-Repository`) | – | – |
 | 15.12.2026 | Versionsbezeichnung auf „Build ## (Datum Uhrzeit)“ umgestellt (App + Release-Titel) | `bf29dcb` (build.gradle), `3b57342` (Workflow) | grün (Build #39, Nutzer bestätigt) | – |
-| 15.12.2026 | App-ID geändert auf `de.dasuku.calculator_inator` (build.gradle + F-Droid-Metadatendatei umbenannt) | `0493d442` (build.gradle), `0cd5883`/`cfde569` (FDroid-Repository) | noch nicht bestätigt | – |
-| 15.12.2026 | A7 Release-Variante nur noch bei Veröffentlichungsabsicht bauen (IS_RELEASE) | `27412a6` | noch nicht bestätigt | – |
-| 15.12.2026 | A8 `FDroid-Repository`-Workflow und ausgeliefertes Repo auf neue App-ID nachgezogen (fest eincodierte alte Paket-ID korrigiert, verwaiste Test-APK entfernt) | `34f9ffd`/`d2a4f4b` (beide in `FDroid-Repository`) | noch nicht getestet | – |
-| 15.12.2026 | Testrelease auf ausdrücklichen Wunsch des Nutzers ausgelöst, um A7/A8 gemeinsam scharf zu prüfen (neue App-ID + Release-nur-bei-Bedarf + F-Droid-Index) | dieser Commit (`[publish-release]`) | ausstehend | – |
+| 15.12.2026 | App-ID geändert auf `de.dasuku.calculator_inator` (build.gradle + F-Droid-Metadatendatei umbenannt) | `0493d442` (build.gradle), `0cd5883`/`cfde569` (FDroid-Repository) | grün (Build #45, Nutzer bestätigt) | – |
+| 15.12.2026 | A7 Release-Variante nur noch bei Veröffentlichungsabsicht bauen (IS_RELEASE) | `27412a6` | grün (Build #45, Nutzer bestätigt) | – |
+| 15.12.2026 | A8 `FDroid-Repository`-Workflow und ausgeliefertes Repo auf neue App-ID nachgezogen | `34f9ffd`/`d2a4f4b` (beide in `FDroid-Repository`) | grün (Build #45, Nutzer bestätigt) | – |
+| 15.12.2026 | Testrelease ausgelöst und erfolgreich: Build 45 bei F-Droid sichtbar, neue App-ID + Release-nur-bei-Bedarf + F-Droid-Index gemeinsam bestätigt | `a9ec04c` (Trigger) → GitHub-Release `calculator-inator-build-45` | grün (Nutzer bestätigt) | – |
