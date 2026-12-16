@@ -25,7 +25,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 ## Bestandsaufnahme
 - Repository-Baum enthält **40 Kotlin-Dateien und keine Java-Quelldateien**. Eine Java-zu-Kotlin-Massenmigration ist daher nicht erforderlich.
 - Ausgangsbasis vor der Modernisierung: AGP 8.0.1, Gradle 8.0, Kotlin 1.8.21, KSP 1.8.21-1.0.11 und Java-/JVM-Ziel 11.
-- Bibliotheksupdates: Core 1.17.0 (#97), AppCompat 1.7.1 (#99), Preference KTX 1.2.1 (#100), Material 1.13.0 (Fehler aus #102 behoben, #105 und #106 erfolgreich) sowie Retrofit 3.0.0 (#107 erfolgreich). `minSdk 21` bleibt unverändert. ConstraintLayout 2.2.2 ist mit `minSdk 21` und Debug-Build #109 erfolgreich validiert. Lifecycle 2.6.1 und Coroutines 1.7.0 sind noch zu prüfen. mXparser wurde wegen seiner nichtkommerziellen Dual-Lizenz vollständig entfernt und durch EvalEx 3.8.0 (Apache-2.0) ersetzt. Rechner, Umrechner und Widget wurden migriert; Debug-Build #112 ist erfolgreich. Der Gerätetest der Rechenfunktionen wurde nach Build #113 vom Nutzer als unauffällig bestätigt.
+- Bibliotheksupdates: Core 1.17.0 (#97), AppCompat 1.7.1 (#99), Preference KTX 1.2.1 (#100), Material 1.13.0 (Fehler aus #102 behoben, #105 und #106 erfolgreich) sowie Retrofit 3.0.0 (#107 erfolgreich). `minSdk 21` bleibt unverändert. ConstraintLayout 2.2.2 ist mit `minSdk 21` und Debug-Build #109 erfolgreich validiert. Lifecycle 2.6.1 bleibt wegen minSdk 21 vorerst bestehen; Coroutines wurde auf 1.10.2 aktualisiert. mXparser wurde wegen seiner nichtkommerziellen Dual-Lizenz vollständig entfernt und durch EvalEx 3.8.0 (Apache-2.0) ersetzt. Rechner, Umrechner und Widget wurden migriert; Debug-Build #112 ist erfolgreich. Der Gerätetest der Rechenfunktionen wurde nach Build #113 vom Nutzer als unauffällig bestätigt.
 - CI verwendet JDK 17. Debug-Builds werden über die exakte Commit-Zeile ausgelöst; Releases ausschließlich manuell über „Run workflow“.
 
 ## Modernisierungsplan
@@ -56,7 +56,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 ### 4. Kotlin und Architektur
 - ◐ 4.1 Kotlin-Codeprüfung läuft. Widget-Rücktaste mit Debug-Build #114 erfolgreich abgesichert; Parser-Unit-Tests mit Debug-Build #122 erfolgreich; Singleton-Initialisierung des Kurs-Repositorys thread-sicher gemacht (`b86ede15`), integrierter Debug-Build #126 steht noch aus.
 - ☐ 4.2 Nur dort modernisieren, wo es Stabilität, Wartbarkeit oder Android-Kompatibilität verbessert; keine pauschale Neuschreibung.
-- ☐ 4.3 Coroutines 1.11.0 benötigt Kotlin 2.2.20+. Aktuelles integriertes KGP unter AGP 9.5.3 ist 2.2.10; Update erst nach einer stabilen kompatiblen Toolchain. Lifecycle bleibt vorerst 2.6.1, da minSdk 21 bei neueren AndroidX-Artefakten nicht gesichert ist.
+- ◐ 4.3 Coroutines auf 1.10.2 aktualisiert (`c5b484e2`); diese Linie basiert auf Kotlin 2.1.0 und ist mit dem integrierten KGP 2.2.10 kompatibel. Debug-CI-Auswertung läuft. Coroutines 1.11.0 bleibt bis zu einer passenden stabilen Kotlin/AGP-Kombination zurückgestellt. Lifecycle bleibt vorerst 2.6.1, da minSdk 21 bei neueren AndroidX-Artefakten nicht gesichert ist.
 - ☐ 4.4 Room-Datenbank und Verlauf nach jedem relevanten Update testen.
 - ☐ 4.5 Alte Gradle-Properties, Jetifier und nicht mehr benötigte Konfigurationen erst entfernen, wenn nachweislich entbehrlich.
 
