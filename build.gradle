@@ -7,7 +7,7 @@ buildscript {
         coroutinesVersion = '1.10.2'
         lifecycleVersion = '2.6.1'
         materialVersion = '1.13.0'
-        roomVersion = '2.7.2'
+        roomVersion = '2.8.5'
     }
     repositories {
         google()

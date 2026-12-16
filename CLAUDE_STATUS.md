@@ -2,7 +2,7 @@
 
 Stand: 16.12.2026
 Branch: main
-HEAD: e2c93967a5c7cda1cd77cb69dae188133d805c2c
+HEAD: 160e2cd595606b38856e59805213a94cb67a5302
 
 ## Abgeschlossen
 - Android-17-Kompatibilität und Edge-to-edge.
@@ -21,8 +21,9 @@ HEAD: e2c93967a5c7cda1cd77cb69dae188133d805c2c
 - Build #193 (Commit e2c9396) erfolgreich und auf Android 17 getestet.
 - Der zwischenzeitliche Desugaring-Ansatz für alte Android-Versionen wurde verworfen; keine zusätzliche Desugaring-Abhängigkeit.
 - Room-/Verlaufsprüfung inklusive Build #191 auf dem Gerät abgeschlossen; DAO-Unit-Tests folgen in Schritt 5.
-- Bibliotheksprüfung: AppCompat/Core als erster isolierter Update-Schritt auf 1.8.0/1.19.1 angehoben; weitere Updates folgen getrennt nach CI- und Gerätetests.
-- Noch offen: Room/Lifecycle/Coroutines prüfen und aktualisieren, Lizenzprüfung, vollständige Tests und Release-Abschlussprüfung.
+- Bibliotheksprüfung: AppCompat 1.8.0 und Core 1.19.1: Build #195 erfolgreich (CI).
+- Room wird im aktuellen Schritt von 2.7.2 auf 2.8.5 aktualisiert; CI/Gerätetest stehen aus.
+- Noch offen: Lifecycle/Coroutines prüfen und aktualisieren, Lizenzprüfung, vollständige Tests und Release-Abschlussprüfung.
 
 ## Regeln
 - minSdk 36 (Android 16) beibehalten.
