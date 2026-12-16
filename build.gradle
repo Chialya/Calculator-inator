@@ -6,7 +6,7 @@ buildscript {
         constraintLayoutVersion = '2.1.4'
         coroutinesVersion = '1.7.0'
         lifecycleVersion = '2.6.1'
-        materialVersion = '1.9.0'
+        materialVersion = '1.13.0'
         roomVersion = '2.7.2'
     }
     repositories {
