@@ -8,7 +8,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - Keine unnötige Neuentwicklung oder Architektur-Umbauten.
 - App-ID, Signatur und F-Droid-Veröffentlichung bleiben erhalten.
 
-## Stand (16.12.2026, aktualisiert nach fehlgeschlagenem Release-Test #220)
+## Stand (16.12.2026, aktualisiert nach CI-Optimierung und Build #230)
 - Build #188: vom Nutzer auf dem Gerät getestet und als fehlerfrei bestätigt.
 - Build #189: CI erfolgreich; vom Nutzer nicht manuell getestet.
 - Build #190: CI erfolgreich und vom Nutzer getestet; EvalEx-Auswertung durch Regressionstests abgedeckt.
@@ -31,7 +31,8 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - Build #217: erster manueller Release-Test scheiterte am nicht vorhandenen Release-Testtask; Fehlerlog-Branchwechsel zusätzlich durch geändertes Main-Asset blockiert.
 - Builds #218 und #219: Debug-CI nach Workflow-Korrektur erfolgreich. Release verwendet `testDebugUnitTest`, Release-Kurse liegen im Release-Source-Set, Fehlerlog setzt Checkout vor Branchwechsel zurück.
 - Build #220: Release-Build scheiterte bei `minifyReleaseWithR8` an fehlender optionaler Klasse `lombok.Generated` aus EvalEx. Unit-Tests und Release-Lint liefen durch; keine APK erstellt/veröffentlicht.
-- Gezielte Korrektur: `-dontwarn lombok.Generated` in den App-ProGuard-Regeln. EvalEx deklariert Lombok upstream als `provided` (nicht als Laufzeitabhängigkeit); die Generated-Annotation ist für den App-Betrieb nicht erforderlich.
+- Build #230: Debug-CI nach ProGuard-Korrektur und Android-SDK-Cache erfolgreich; SDK-Cache im Cache-Miss-Fall angelegt. Release-R8-Pfad noch nicht validiert.
+- Gezielte Korrektur: `-dontwarn lombok.Generated` in den App-ProGuard-Regeln. EvalEx deklariert Lombok upstream als `provided` (nicht als Laufzeitabhängigkeit); die Generated-Annotation ist für den App-Betrieb nicht erforderlich. Debug-CI Build #230 erfolgreich; Release-R8-Prüfung steht aus.
 - Android-17-Gerätetest für Insets, Rechner, Umrechner, Einstellungen und Tastatur erfolgreich.
 - Währungseingabe, Verlauf-Löschung und manuelle Kursaktualisierung erfolgreich getestet.
 - Kursabrufe erfolgen ausschließlich manuell; Offlinekurse bleiben lokal verfügbar.
