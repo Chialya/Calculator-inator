@@ -1,6 +1,6 @@
 # Calculator-inator – Arbeitsstatus
 
-Stand: 16.12.2026 (nach Release-Fehler #217)
+Stand: 16.12.2026 (nach Release-Fehler #220)
 Branch: main
 
 ## Abgeschlossen
@@ -28,8 +28,10 @@ Branch: main
 - Build #213: temporären Abhängigkeits-Diagnoseschritt aus dem CI-Workflow entfernt; Debug-CI erfolgreich und vom Nutzer bestätigt.
 - Build #214: Dokumentationsaktualisierung; Debug-CI erfolgreich und vom Nutzer bestätigt.
 - Build #215: Dokumentationsaktualisierung; Debug-CI erfolgreich und vom Nutzer bestätigt.
-- Build #217: manueller Release-Test fehlgeschlagen, bevor eine APK erstellt oder veröffentlicht wurde. Ursache: nicht vorhandener Gradle-Testtask; zusätzlich blockierte eine vom Kursabruf geänderte getrackte Asset-Datei den Fehlerlog-Branchwechsel.
-- Korrektur für den nächsten Lauf: Release baut mit `assembleRelease`, testet mit `testDebugUnitTest` und führt `lintRelease` aus. Wechselkurse landen im Release-Source-Set statt im eingecheckten Main-Asset; der Fehlerlog-Schritt setzt den Checkout vor dem Branchwechsel zurück.
+- Build #217: manueller Release-Test fehlgeschlagen: nicht vorhandener Gradle-Testtask; Fehlerlog-Branchwechsel zusätzlich durch geändertes Main-Asset blockiert.
+- Build #218 und #219: Debug-CI nach Korrektur des Release-Workflows erfolgreich.
+- Build #220: manueller Release-Test erreichte `:app:minifyReleaseWithR8`, scheiterte aber an der fehlenden optionalen Klasse `lombok.Generated` aus EvalEx. Unit-Tests und Release-Lint liefen durch; keine APK erstellt, nichts veröffentlicht.
+- Nächste Korrektur: optionale Lombok-Generated-Metadaten für R8 mit einer eng begrenzten `-dontwarn lombok.Generated`-Regel behandeln. EvalEx deklariert Lombok upstream als `provided`, also nicht als Laufzeitabhängigkeit.
 
 ## Aktuell
 - Plattformbasis: minSdk 36 (Android 16), targetSdk 37 (Android 17).
@@ -41,11 +43,11 @@ Branch: main
 - JUnit 4.13.2 (EPL-1.0) ist ausschließlich testImplementation und nicht Teil der Laufzeit.
 - Länderflaggen und App-Vektorgrafiken stammen aus dem GPL-3.0-lizenzierten Upstream-Projekt; kein separates Flaggenpaket eingebunden.
 - Transitive Laufzeitabhängigkeiten aus Build #212 geprüft: AndroidX/Material, Kotlin/Coroutines, Room/SQLite, Retrofit/OkHttp/Okio, Gson, EvalEx sowie Annotation-Hilfsbibliotheken; alle ermittelten Artefakte unter Apache-2.0. Keine GMS-/Play-Services-, Firebase-, Werbe- oder Analytics-Abhängigkeiten im Laufzeitbaum.
-- Release-Pfad: Build #217 war der erste manuelle End-to-End-Test, scheiterte aber vor Erstellung der APK. Es wurde nichts veröffentlicht. Die Workflow-Korrektur ist committed; Debug-CI muss sie noch bestätigen. Danach ist ein erneuter manueller Release-Lauf erforderlich.
+- Release-Pfad: Build #218/#219 bestätigen die Workflow-Korrektur. Build #220 scheiterte bei R8 an der optionalen EvalEx-Metadatenklasse `lombok.Generated`; es wurde keine APK erstellt und nichts veröffentlicht. Die gezielte ProGuard-Korrektur ist vorbereitet und benötigt einen neuen Debug-CI-Lauf.
 
 ## Nächster Schritt
-- Debug-CI für die Korrektur des Release-Workflows abwarten und Ergebnis prüfen.
-- Danach den manuellen Release-Lauf erneut starten und beide GitHub-Releases sowie die F-Droid-Indexierung kontrollieren.
+- Debug-CI für die R8-ProGuard-Korrektur prüfen.
+- Danach erneut manuellen Release-Lauf ausführen und erst bei erfolgreicher APK-Erstellung beide GitHub-Releases sowie F-Droid-Indexierung kontrollieren.
 
 ## Regeln
 - minSdk 36 (Android 16) beibehalten.

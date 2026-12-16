@@ -19,3 +19,7 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# EvalEx declares Lombok as a provided (compile-time-only) dependency.
+# Its @lombok.Generated metadata is optional at runtime and must not block R8.
+-dontwarn lombok.Generated

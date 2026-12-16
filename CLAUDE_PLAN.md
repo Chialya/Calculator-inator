@@ -8,7 +8,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - Keine unnötige Neuentwicklung oder Architektur-Umbauten.
 - App-ID, Signatur und F-Droid-Veröffentlichung bleiben erhalten.
 
-## Stand (16.12.2026, aktualisiert nach fehlgeschlagenem Release-Test #217)
+## Stand (16.12.2026, aktualisiert nach fehlgeschlagenem Release-Test #220)
 - Build #188: vom Nutzer auf dem Gerät getestet und als fehlerfrei bestätigt.
 - Build #189: CI erfolgreich; vom Nutzer nicht manuell getestet.
 - Build #190: CI erfolgreich und vom Nutzer getestet; EvalEx-Auswertung durch Regressionstests abgedeckt.
@@ -28,8 +28,10 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - Build #213: temporären Diagnose-Schritt nach erfolgreicher Lizenzprüfung wieder aus dem CI-Workflow entfernt; Debug-CI erfolgreich und vom Nutzer bestätigt.
 - Build #214: Dokumentation zu Build #213; Debug-CI erfolgreich und vom Nutzer bestätigt.
 - Build #215: Dokumentation zu Build #214; Debug-CI erfolgreich und vom Nutzer bestätigt.
-- Build #217: erster manueller Release-Test fehlgeschlagen, bevor APK-Erstellung/Veröffentlichung starteten. Fehler: nicht vorhandener Gradle-Release-Testtask. Zusätzlich verhinderte eine vom Release-Kursabruf geänderte getrackte Datei den Fehlerlog-Branchwechsel.
-- Workflow-Korrektur committed: Release-Testlauf verwendet `testDebugUnitTest`; Wechselkursdatei wird ausschließlich im Release-Source-Set erzeugt; Fehlerlog-Schritt bereinigt den Checkout vor dem Branchwechsel. Debug-CI-Bestätigung steht noch aus.
+- Build #217: erster manueller Release-Test scheiterte am nicht vorhandenen Release-Testtask; Fehlerlog-Branchwechsel zusätzlich durch geändertes Main-Asset blockiert.
+- Builds #218 und #219: Debug-CI nach Workflow-Korrektur erfolgreich. Release verwendet `testDebugUnitTest`, Release-Kurse liegen im Release-Source-Set, Fehlerlog setzt Checkout vor Branchwechsel zurück.
+- Build #220: Release-Build scheiterte bei `minifyReleaseWithR8` an fehlender optionaler Klasse `lombok.Generated` aus EvalEx. Unit-Tests und Release-Lint liefen durch; keine APK erstellt/veröffentlicht.
+- Gezielte Korrektur: `-dontwarn lombok.Generated` in den App-ProGuard-Regeln. EvalEx deklariert Lombok upstream als `provided` (nicht als Laufzeitabhängigkeit); die Generated-Annotation ist für den App-Betrieb nicht erforderlich.
 - Android-17-Gerätetest für Insets, Rechner, Umrechner, Einstellungen und Tastatur erfolgreich.
 - Währungseingabe, Verlauf-Löschung und manuelle Kursaktualisierung erfolgreich getestet.
 - Kursabrufe erfolgen ausschließlich manuell; Offlinekurse bleiben lokal verfügbar.
@@ -42,7 +44,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 3. Bibliothekskompatibilität für Android 16/17 prüfen; keine Rücksicht auf ältere Android-Versionen. AppCompat 1.8.0, Core 1.19.1, Room 2.8.5 und Lifecycle 2.11.1 sind aktualisiert und per CI bestätigt. Coroutines 1.10.2 bleibt wegen Kotlin 2.2.10; Preference 1.2.1 und ConstraintLayout 2.2.2 sind stabil aktuell. Material Components 1.13.0 bleibt vorerst unverändert.
 4. Lizenz- und F-Droid-Verträglichkeit aller Laufzeitabhängigkeiten prüfen. Direkte Laufzeitbibliotheken sind nach bisheriger Prüfung FOSS (überwiegend Apache-2.0). Manrope wird lokal unter SIL OFL 1.1 eingebunden; Lizenztext liegt im Repository und wird zusätzlich in die APK-Assets aufgenommen. Die Länderflaggen stammen aus dem ursprünglichen GPL-3.0-Projektstand (Commit `cf605bb`, 2021); die übrigen App-Vektorgrafiken wurden ebenfalls im GPL-lizenzierten Upstream-Projekt gepflegt. Build #212 hat den vollständigen transitiven `releaseRuntimeClasspath`-Baum erfasst. Enthalten sind AndroidX/Material, Kotlin/Coroutines, Room/SQLite, Retrofit/OkHttp/Okio, Gson, EvalEx sowie Annotation-Hilfsbibliotheken; sämtliche ermittelten Artefakte sind Apache-2.0-lizenziert. Keine GMS-/Play-Services-, Firebase-, Werbe- oder Analytics-Abhängigkeiten im Laufzeitbaum.
 5. Unit-Tests, Lint und Offlinebetrieb vervollständigen. Room-DAO-Tests laufen mit Robolectric 4.18.1 auf API 37/JDK 21. Drei Offline-Cache-Tests prüfen die Asset-Initialisierung bei leerem Cache, den Vorrang eines vorhandenen lokalen Caches und die Reparatur eines unvollständigen Caches. Build #210 erfolgreich.
-6. Release-Pfad und mitgelieferte Wechselkurse abschließend prüfen. Build #217 deckte einen fehlenden Release-Testtask und einen Fehler im Fehlerlog-Branchwechsel auf. Korrektur committed; Debug-CI und anschließender erneuter manueller Release-/End-to-End-Test stehen aus. Der Release-Kursdatensatz wird nur im Release-Source-Set erzeugt; Debug bleibt offline.
+6. Release-Pfad und mitgelieferte Wechselkurse abschließend prüfen. Workflow-Korrektur durch Debug-Builds #218/#219 bestätigt. Release-Test #220 erreichte R8, scheiterte aber an optionaler EvalEx/Lombok-Metadatenklasse; ProGuard-Unterdrückung eng auf `lombok.Generated` begrenzt. Danach Debug-CI und erneuter manueller Release-/End-to-End-Test. Der Release-Kursdatensatz wird nur im Release-Source-Set erzeugt; Debug bleibt offline.
 7. AGP/Gradle/Kotlin nur bei stabilen, kompatiblen Versionen aktualisieren.
 
 ## F-Droid-Hinweis
