@@ -78,9 +78,9 @@ jobs:
       IS_RELEASE: ${{ needs.determine-mode.outputs.mode == 'release' }}
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - name: set up JDK 17
-      uses: actions/setup-java@v3
+      uses: actions/setup-java@v6
       with:
         java-version: '17'
         distribution: 'temurin'
@@ -161,7 +161,7 @@ jobs:
 
     - name: Debug-APK als Artifact hochladen
       if: success() && env.IS_RELEASE == 'false'
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: debug-apk
         path: app/build/outputs/apk/debug/*.apk
@@ -169,7 +169,7 @@ jobs:
 
     - name: Signierte Release-APK als Artifact hochladen
       if: success() && env.IS_RELEASE == 'true'
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: release-apk
         path: app/build/outputs/apk/release/*.apk
@@ -248,7 +248,7 @@ jobs:
       contents: write
     steps:
       - name: Signierte Release-APK herunterladen
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: release-apk
           path: apk
