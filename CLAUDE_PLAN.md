@@ -69,7 +69,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 
 ### 6. Weitere offene Projektpunkte
 - ◐ F1 Zweites Währungsfeld mit `layout_constraintVertical_bias="0"` oben am verfügbaren Bereich verankert (Commit `3c035372`); Debug-Build #117 erfolgreich, Gerätetest steht aus.
-- ◐ B6 Release-Workflow lädt aktuelle Frankfurter-Kurse nach `app/src/release/assets/initial_exchange_rates.json`; `Data` übernimmt das Asset nur bei leerem lokalem Cache. JSON-Parser-Test und Debug-CI laufen mit Commit `137ccfbe`; Release-Pfad wird nicht ohne ausdrückliche Release-Freigabe ausgeführt.
+- ◐ B6 `app/src/main/assets/initial_exchange_rates.json` enthält einen gültigen Frankfurter-Fallback für Offline-Erststarts; `Data` übernimmt ihn nur bei leerem lokalem Cache. Beim manuellen Release wird dieselbe Datei vor dem Build mit aktuellen API-Daten überschrieben. Debug-Build #136 und Folge-Build #137 prüfen Code/Asset; Release-Pfad bleibt ohne ausdrückliche Freigabe ungetestet.
 - ☑ A9 Debug-Trigger durch den erfolgreichen Debug-CI-Lauf 49673886211 bestätigt.
 - ☑ E1 README-Badges und GitHub-Links auf `Chialya/Calculator-inator` sowie den eigenen F-Droid-Repository-Endpunkt umgestellt.
 
