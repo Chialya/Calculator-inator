@@ -56,4 +56,5 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen und Prüfergebnisse, ohne CI/
 
 
 ## RecyclerView / Verlauf
-- `HistoryAdapter.ContentViewHolder` verwendet `bindingAdapterPosition` statt des veralteten `adapterPosition` und ignoriert Klicks bei `RecyclerView.NO_POSITION` (Modernisierungsschritt 4.1, Build #160 ausstehend).
+- `HistoryAdapter.ContentViewHolder` verwendet `bindingAdapterPosition` statt des veralteten `adapterPosition` und ignoriert Klicks bei `RecyclerView.NO_POSITION` (Build #160 erfolgreich).
+- `HistoryDao.getHistory()` sortiert die Einträge explizit mit `ORDER BY eid ASC`. Die automatisch steigende Primärschlüssel-ID bildet die Einfügereihenfolge ab und verhindert, dass die Datumsgruppierung von einer nicht garantierten SQLite-Reihenfolge abhängt (Build #161 ausstehend).

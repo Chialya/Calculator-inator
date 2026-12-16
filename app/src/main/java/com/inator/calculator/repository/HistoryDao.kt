@@ -8,7 +8,7 @@ import com.inator.calculator.model.History
 
 @Dao
 interface HistoryDao {
-    @Query("SELECT * FROM history")
+    @Query("SELECT * FROM history ORDER BY eid ASC")
     fun getHistory(): LiveData<List<History>>
 
     @Insert
