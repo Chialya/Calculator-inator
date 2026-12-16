@@ -67,8 +67,8 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen und Prüfergebnisse, ohne CI/
 
 
 ## Verlauf – Swipe- und Löschverhalten
-- Nach dem ersten horizontalen Swipe wird der Eintrag als „Removed“ markiert. Die Zeile bietet nun explizit `DELETE` und `UNDO`; `DELETE` entfernt den Datensatz per Room-DAO, `UNDO` stellt nur die Anzeige wieder her. Ein zweiter Swipe bleibt als alternative Löschbestätigung erhalten.
-- `HistoryAdapter.updateList()` bewahrt den temporären `swiped`-Zustand anhand der History-ID, wenn Room wegen neu berechneter/veränderter Einträge erneut LiveData ausliefert. So wird eine noch nicht bestätigte Markierung nicht ungewollt zurückgesetzt.
+- Ein horizontaler Swipe nach links markiert den Eintrag als „Removed“ und startet eine automatische Löschfrist von fünf Sekunden. `UNDO` bricht die vorgemerkte Löschung ab. Läuft die Frist ab, wird der Datensatz über Room gelöscht. Wird das Historienfeld vorher eingeklappt, werden alle vorgemerkten Einträge sofort gelöscht.
+- `HistoryAdapter.updateList()` bewahrt den temporären Markierungszustand anhand der History-ID über neue Room-Emissionen hinweg. Der Timer wird dadurch nicht unbeabsichtigt zurückgesetzt. Das vollständige Verhalten wurde mit Debug-Build #174 vom Nutzer auf dem Gerät erfolgreich getestet.
 
 ## Verlauf – Swipe-Verhalten
 - `SwipeItemTouchHelper` erlaubt ausschließlich den implementierten horizontalen Swipe (`START`). Drag-and-drop war zuvor über `UP`/`DOWN` freigeschaltet, `onMove()` änderte aber die Adapterliste nicht. Nicht implementiertes Verschieben ist daher deaktiviert; `onMove()` meldet keine erfolgreiche Bewegung mehr.
