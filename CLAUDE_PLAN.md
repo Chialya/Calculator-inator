@@ -25,7 +25,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 ## Bestandsaufnahme
 - Repository-Baum enthält **40 Kotlin-Dateien und keine Java-Quelldateien**. Eine Java-zu-Kotlin-Massenmigration ist daher nicht erforderlich.
 - Ausgangsbasis vor der Modernisierung: AGP 8.0.1, Gradle 8.0, Kotlin 1.8.21, KSP 1.8.21-1.0.11 und Java-/JVM-Ziel 11.
-- Bibliotheksupdates: Core 1.17.0 (#97), AppCompat 1.7.1 (#99), Preference KTX 1.2.1 (#100), Material 1.13.0 (Fehler aus #102 behoben, #105 und #106 erfolgreich) sowie Retrofit 3.0.0 (#107 erfolgreich). `minSdk 21` bleibt unverändert. ConstraintLayout 2.2.2 ist mit `minSdk 21` und Debug-Build #109 erfolgreich validiert. Lifecycle 2.6.1 und Coroutines 1.7.0 sind noch zu prüfen. mXparser 5.2.1 trägt bereits die seit 2024 geltende Dual-Lizenz (nichtkommerzielle Einschränkungen); das ist ein bestehendes Hindernis für eine uneingeschränkt freie F-Droid-Veröffentlichung. Version 6.1.2 behebt zusätzlich einen Parser-DoS/Sicherheitsfehler, wird aber nicht übernommen, bevor mXparser durch eine geeignete freie Alternative ersetzt oder die Lizenzfrage geklärt ist.
+- Bibliotheksupdates: Core 1.17.0 (#97), AppCompat 1.7.1 (#99), Preference KTX 1.2.1 (#100), Material 1.13.0 (Fehler aus #102 behoben, #105 und #106 erfolgreich) sowie Retrofit 3.0.0 (#107 erfolgreich). `minSdk 21` bleibt unverändert. ConstraintLayout 2.2.2 ist mit `minSdk 21` und Debug-Build #109 erfolgreich validiert. Lifecycle 2.6.1 und Coroutines 1.7.0 sind noch zu prüfen. mXparser wurde wegen seiner nichtkommerziellen Dual-Lizenz vollständig entfernt und durch EvalEx 3.8.0 (Apache-2.0) ersetzt. Rechner, Umrechner und Widget wurden migriert; Debug-Build #112 ist erfolgreich. Der Gerätetest der Rechenfunktionen steht noch aus.
 - CI verwendet JDK 17. Debug-Builds werden über die exakte Commit-Zeile ausgelöst; Releases ausschließlich manuell über „Run workflow“.
 
 ## Modernisierungsplan
@@ -61,10 +61,10 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 
 ### 5. Bibliotheken und Abschluss
 - ☑ 5.1 AndroidX Core 1.17.0 (Commit `945848e3`, Debug #97 erfolgreich), AppCompat 1.7.1 (Commit `f0cf862c`, Debug #99 erfolgreich) und Preference KTX 1.2.1 (Commit `98cfafa6`, Debug #100 erfolgreich). Neuere AndroidX-Versionen werden nur übernommen, wenn `minSdk 21` nachweislich unterstützt bleibt.
-- ◐ 5.2 Material 1.13.0 und Retrofit/Gson 3.0.0 sind umgesetzt und erfolgreich gebaut (#105/#106/#107). ConstraintLayout 2.2.2 ist ebenfalls erfolgreich validiert (#109; `minSdk 21` bleibt möglich). Room 2.7.2 bleibt wegen `minSdk 21` zunächst bestehen. Lifecycle und Coroutines weiter auf minSdk-/Toolchain-Kompatibilität prüfen. mXparser 5.2.1 ist bereits dual lizenziert; Ersatz durch eine freie Alternative prüfen. Version 6.1.2 enthält einen zusätzlichen Security-Fix.
-- ◐ 5.3 Lizenz-/F-Droid-Verträglichkeit prüfen: mXparser 5.2.1 verwendet bereits die Dual-Lizenz mit nichtkommerziellen Einschränkungen. Vor einer F-Droid-Veröffentlichung ersetzen oder die Lizenzfrage verbindlich klären. EvalEx (Apache-2.0, Java 11+, integrierte trigonometrische Funktionen, Fakultät und implizite Multiplikation) ist ein aussichtsreicher Ersatzkandidat; Funktionsparität und Grad-/Radiant-Umschaltung müssen vor einer Migration geprüft werden.
+- ◐ 5.2 Material 1.13.0 (#105/#106), Retrofit/Gson 3.0.0 (#107), ConstraintLayout 2.2.2 (#109) und EvalEx 3.8.0 (#112) sind erfolgreich gebaut. mXparser wurde entfernt. Room 2.7.2 bleibt wegen `minSdk 21` zunächst bestehen. Lifecycle und Coroutines weiter auf minSdk-/Toolchain-Kompatibilität prüfen.
+- ◐ 5.3 Lizenz-/F-Droid-Verträglichkeit prüfen: mXparser wurde durch EvalEx 3.8.0 (Apache-2.0) ersetzt. Die übrigen direkten und transitiven Abhängigkeiten sowie deren Lizenzhinweise bleiben zu prüfen.
 - ☐ 5.4 Unit-Tests, Lint, Debug- und Release-Build erfolgreich durchlaufen lassen.
-- ☐ 5.5 Abschließender Geräte- und Offline-Test; erst danach neuen Release erstellen.
+- ◐ 5.5 Gerätetest nach Parser-Migration: Grundrechnen, Grad/Radiant, sin/cos/tan und inverse Funktionen, ln/log, Wurzel, Potenz, Fakultät, Modulo, Verlauf, Umrechner und Widget prüfen. Offline-Test danach; erst anschließend neuen Release erstellen.
 
 ### 6. Weitere offene Projektpunkte
 - ☐ F1 Kosmetischer Fehler: `currencySpinner2` kann nach Auswahl über den Suchdialog unter den Swap-Button rutschen. Details in `CLAUDE_WISSEN.md`.
