@@ -89,7 +89,8 @@ jobs:
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
-    # Der Runner ist fluechtig. SDK-Komponenten zwischen Laeufen wiederverwenden.
+    # Der Runner ist fluechtig. Nur die tatsaechlich benoetigte API-37-Plattform
+    # und Build-Tools 36.0.0 cachen, nicht den kompletten vorinstallierten SDK-Bestand.
     # Der Cache-Schluessel bindet API 37 Preview und Build-Tools 36 fest.
     - name: Android-SDK-Cache
       id: android-sdk-cache
