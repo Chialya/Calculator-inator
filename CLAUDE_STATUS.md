@@ -2,7 +2,7 @@
 
 Stand: 16.12.2026
 Branch: main
-HEAD: 6fd421eb7852a7ecf3e9a7ae29c3199d7610d1ff
+HEAD: main
 
 ## Abgeschlossen
 - Android-17-Kompatibilität und Edge-to-edge.
@@ -13,13 +13,14 @@ HEAD: 6fd421eb7852a7ecf3e9a7ae29c3199d7610d1ff
 - Build #188 vom Nutzer auf dem Gerät als fehlerfrei bestätigt.
 - Build #189 CI erfolgreich; nicht manuell getestet.
 - Build #190 CI erfolgreich und vom Nutzer getestet.
+- Build #191 CI erfolgreich und vom Nutzer getestet; Verlauf-Lifecycle-Fix bestätigt.
 
 ## Aktuell
-- Schritt 4: Kotlin-Codeprüfung und Regressionstests.
-- Ausdrucksübersetzung und tatsächliche EvalEx-Auswertung durch Tests abgedeckt.
-- Room-/Verlaufsprüfung: Datenbankinitialisierung ist threadsicher; DAO-Lesezugriff ist stabil sortiert; Schreibzugriffe laufen über IO-Coroutines.
-- Gefundene Lifecycle-Lücke: verzögerte Swipe-Löschungen konnten beim Zerstören der History-View im alten Adapter weiterlaufen. Fix in Build #191: offene Löschungen werden beim Zerstören der View committed und Handler-Callbacks damit beendet.
-- Noch offen: Room-/Verlauf-Gerätetest, Abhängigkeits-/Lizenzprüfung, vollständige Tests und Release-Abschlussprüfung.
+- Schritt 3: Bibliothekskompatibilität und minSdk-21-Verträglichkeit.
+- Schritte 1 und 2 abgeschlossen; Room-Codeprüfung und Verlauf-Lifecycle-Fix auf dem Gerät bestätigt. DAO-Unit-Tests sind Teil von Schritt 5.
+- EvalEx 3.8.0 verwendet in seiner Standardkonfiguration Java-11-APIs wie `java.time`, `List.of()` und `Map.entry()`. Ohne Core-Library-Desugaring wären diese APIs auf minSdk 21 nicht zuverlässig verfügbar.
+- Build-Konfiguration ergänzt deshalb `desugar_jdk_libs:2.1.5`; CI muss die Änderung noch bestätigen. Danach Lizenz-/F-Droid-Verträglichkeit dieser zusätzlichen Build-Abhängigkeit prüfen.
+- Noch offen: API-21-Laufzeitnachweis, übrige Abhängigkeitsprüfung, Lizenzprüfung, vollständige Tests und Release-Abschlussprüfung.
 
 ## Regeln
 - minSdk 21 beibehalten.
