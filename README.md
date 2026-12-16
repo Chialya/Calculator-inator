@@ -14,9 +14,7 @@ Live Currency Converter.
 
 ## Download
 
-[<img src="https://f-droid.org/badge/get-it-on.png"
-      alt="Get it on F-Droid"
-      height="80">](https://f-droid.org/packages/de.dasuku.calculator_inator/)
+Installierbar über das [Chialya-F-Droid-Repository](https://chialya.github.io/FDroid-Repository/fdroid/repo).
 
 or get it from the [GitHub Releases](https://github.com/Chialya/Calculator-inator/releases).
 
