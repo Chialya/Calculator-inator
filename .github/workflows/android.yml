@@ -151,13 +151,13 @@ jobs:
         mkdir -p app/src/release/assets
         curl --fail --silent --show-error --location --retry 3 \
           "https://api.frankfurter.dev/v1/latest" \
-          -o app/src/main/assets/initial_exchange_rates.json
+          -o app/src/release/assets/initial_exchange_rates.json
         python3 - <<'PY'
         import json
         from datetime import date
         from pathlib import Path
 
-        path = Path("app/src/main/assets/initial_exchange_rates.json")
+        path = Path("app/src/release/assets/initial_exchange_rates.json")
         data = json.loads(path.read_text(encoding="utf-8"))
         assert isinstance(data.get("base"), str) and len(data["base"]) == 3
         date.fromisoformat(data["date"])
@@ -184,7 +184,7 @@ jobs:
       run: |
         set -euo pipefail
         if [ "$IS_RELEASE" = "true" ]; then
-          ./gradlew assembleRelease testReleaseUnitTest lintRelease 2>&1 | tee build.log
+          ./gradlew assembleRelease testDebugUnitTest lintRelease 2>&1 | tee build.log
         else
           ./gradlew assembleDebug testDebugUnitTest lintDebug 2>&1 | tee build.log
         fi
@@ -247,6 +247,11 @@ jobs:
           echo "Commit: $GITHUB_SHA"
           echo "Zeit: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
         } >> "$ERROR_FILE"
+
+        # Vor dem Branchwechsel alle durch den Release-Build erzeugten Änderungen
+        # entfernen. Der Fehlerausschnitt liegt bereits sicher unter RUNNER_TEMP.
+        git reset --hard "$GITHUB_SHA"
+        git clean -fd
 
         git config user.name "github-actions[bot]"
         git config user.email "github-actions[bot]@users.noreply.github.com"
