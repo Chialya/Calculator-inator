@@ -4,7 +4,7 @@ Ergänzung zu `CLAUDE.md` (Index). Details zu Workflow, Signatur und Release-Weg
 
 ## Signatur (`app/build.gradle`)
 DSK-Schlüssel über Secrets, Alias `synocourier` – derselbe gemeinsame Schlüssel wie bei Shade und Synocourier. CI entschlüsselt `DSK_SIGNING` (Base64-`.jks`) in einen temporären Pfad, prüft ihn per `keytool` und übergibt ihn über die Umgebungsvariablen `ANDROID_KEYSTORE_PATH`/`ANDROID_KEYSTORE_PASSWORD`/`ANDROID_KEY_ALIAS`/`ANDROID_KEY_PASSWORD` an Gradle. `signingConfigs.release` signiert damit, sofern `ANDROID_KEYSTORE_PATH` gesetzt ist und die Datei existiert; sonst (lokaler Build) Fallback auf `secure.properties` im Wurzelordner, falls vorhanden. Secrets nie auslesen oder ausgeben. Repository-Secrets: `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, `DSK_SIGNING`, `FDROID_REPO_TOKEN`. Hinweis: hier liegt `ANDROID_KEY_ALIAS` selbst als Secret vor, bei Shade/Synocourier steht der Alias fest im Workflow – technisch unterschiedlich umgesetzt, läuft aber auf denselben Alias/Schlüssel hinaus.
-**Debug-Builds werden ebenfalls mit dem dsk-Schlüssel signiert** (nicht mehr mit dem Android-Debug-Key).
+**Debug- und Release-Builds werden mit demselben dauerhaften DSK-Schlüssel signiert.** Der CI-Schritt „DSK-Signierschlüssel vorbereiten“ läuft deshalb in beiden Modi. Wichtig: Ohne diesen Schritt würde jeder GitHub-Runner einen eigenen temporären Android-Debug-Key verwenden; APKs verschiedener Läufe könnten dann nicht übereinander installiert werden.
 
 ## CI (`.github/workflows/android.yml`)
 - Push auf `main` oder manueller „Run workflow“-Lauf (`workflow_dispatch`), `ubuntu-latest`, `actions/checkout@v3`, `setup-java@v3` (veraltet, Umstellung gehört in Schritt C).
