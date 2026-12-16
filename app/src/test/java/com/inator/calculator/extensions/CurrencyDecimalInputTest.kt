@@ -9,30 +9,36 @@ import org.junit.Test
 class CurrencyDecimalInputTest {
 
     @Test
-    fun acceptsCommaAndPointAsDecimalSeparatorsAndGermanGrouping() {
+    fun acceptsOnlyOneManuallyEnteredDecimalSeparator() {
         assertTrue("12,34".isValidNumber())
         assertTrue("12.34".isValidNumber())
         assertTrue("12,".isValidNumber())
         assertTrue("12.".isValidNumber())
-        assertTrue("1.000,00".isValidNumber())
-        assertTrue("1.234.567,89".isValidNumber())
+        assertTrue(",5".isValidNumber())
+        assertTrue(".5".isValidNumber())
+        assertFalse("1.000,00".isValidNumber())
         assertFalse("10.00,00".isValidNumber())
         assertFalse("0,0.0".isValidNumber())
         assertFalse("12,3,4".isValidNumber())
     }
 
     @Test
-    fun normalizesDecimalSeparatorsAndGermanGroupingForCalculation() {
+    fun normalizesEitherDecimalSeparatorForCalculation() {
         assertEquals(12.34, "12,34".toDecimalValue()!!, 0.000001)
         assertEquals(12.34, "12.34".toDecimalValue()!!, 0.000001)
-        assertEquals(1000.0, "1.000,00".toDecimalValue()!!, 0.000001)
-        assertEquals(1234567.89, "1.234.567,89".toDecimalValue()!!, 0.000001)
     }
 
     @Test
     fun addsZeroBeforeLeadingCommaOrPoint() {
         assertEquals("0,5", ",5".handleStartingDecimal())
         assertEquals("0.5", ".5".handleStartingDecimal())
+    }
+
+    @Test
+    fun automaticallyGroupsInputUsingDeviceLocale() {
+        assertEquals("1.234,56", "1234,56".formatCurrencyInput(Locale.GERMANY))
+        assertEquals("1.234,56", "1234.56".formatCurrencyInput(Locale.GERMANY))
+        assertEquals("1,234.56", "1234.56".formatCurrencyInput(Locale.US))
     }
 
     @Test

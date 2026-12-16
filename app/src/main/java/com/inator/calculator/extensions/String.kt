@@ -1,31 +1,36 @@
 package com.inator.calculator.extensions
 
+import java.math.BigDecimal
+import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
 import java.util.Locale
 import java.util.regex.Pattern
 
-// Deutsches Zahlenformat: optional gruppierte Tausender (1.000,00) oder
-// ungegliederte Zahl mit Punkt ODER Komma als Dezimaltrennzeichen.
+// Während der Bearbeitung ist genau ein Dezimaltrenner erlaubt.
+// Tausendertrennzeichen werden automatisch beim Verlassen des Feldes gesetzt.
 private val DECIMAL_NUMBER_PATTERN = Pattern.compile(
-    "^-?(?:\\d{1,3}(?:\\.\\d{3})+(?:,\\d*)?|\\d+(?:[,.]\\d*)?|[,.]\\d+)$"
+    "^-?(?:\\d+(?:[,.]\\d*)?|[,.]\\d+)$"
 )
 
-fun String.isValidNumber(): Boolean {
-    return DECIMAL_NUMBER_PATTERN.matcher(this).matches()
-}
+fun String.isValidNumber(): Boolean =
+    DECIMAL_NUMBER_PATTERN.matcher(this).matches()
 
 fun String.handleStartingDecimal(): String =
     if (startsWith(".") || startsWith(",")) "0$this" else this
 
-// Bei deutschem Tausenderformat Gruppierungspunkte entfernen; intern ist der Dezimalpunkt maßgeblich.
-fun String.toDecimalValue(): Double? {
-    val normalized = if (contains(',')) {
-        replace(".", "").replace(',', '.')
-    } else {
-        this
-    }
-    return normalized.toDoubleOrNull()
+// Die Eingabe wird ohne Gruppierungszeichen verarbeitet; Punkt und Komma
+// sind gleichwertige Dezimaltrenner.
+fun String.toDecimalValue(): Double? =
+    replace(',', '.').toDoubleOrNull()
+
+// Gruppiert die Zahl erst nach der Eingabe entsprechend der Gerätesprache.
+fun String.formatCurrencyInput(locale: Locale = Locale.getDefault()): String {
+    val normalized = replace(',', '.')
+    val value = normalized.toBigDecimalOrNull() ?: return this
+    val symbols = DecimalFormatSymbols.getInstance(locale)
+    return DecimalFormat("#,##0.################", symbols).format(value)
 }
 
-// Ergebnisse folgen der Gerätesprache (in Deutschland also mit Dezimalkomma).
+// Ergebnisse folgen der Gerätesprache und werden auf zwei Stellen gerundet.
 fun Double.formatCurrencyAmount(locale: Locale = Locale.getDefault()): String =
     String.format(locale, "%.2f", this)

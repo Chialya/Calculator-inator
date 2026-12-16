@@ -17,6 +17,7 @@ import androidx.fragment.app.viewModels
 import com.inator.calculator.R
 import com.inator.calculator.adapters.SpinnerAdapter
 import com.inator.calculator.databinding.FragmentCurrencyBinding
+import com.inator.calculator.extensions.formatCurrencyInput
 import com.inator.calculator.extensions.handleStartingDecimal
 import com.inator.calculator.extensions.isLandscape
 import com.inator.calculator.extensions.isValidNumber
@@ -237,6 +238,37 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
         }
         binding.input1.addTextChangedListener(textWatcher1)
         binding.input2.addTextChangedListener(textWatcher2)
+
+        // Tausendertrennzeichen werden nur außerhalb der Bearbeitung angezeigt.
+        // Beim Fokussieren entfernen wir sie, damit Punkt oder Komma ausschließlich
+        // als ein manuell eingegebener Dezimaltrenner behandelt werden.
+        fun configureInputFormatting(
+            editText: com.google.android.material.textfield.TextInputEditText,
+            watcher: TextWatcher,
+            updateValue: (String) -> Unit
+        ) {
+            editText.setOnFocusChangeListener { _, hasFocus ->
+                val current = editText.text?.toString().orEmpty()
+                val groupingSeparator =
+                    java.text.DecimalFormatSymbols.getInstance().groupingSeparator.toString()
+                val updated = if (hasFocus) {
+                    current.replace(groupingSeparator, "")
+                } else {
+                    current.formatCurrencyInput()
+                }
+                if (updated != current) {
+                    editText.removeTextChangedListener(watcher)
+                    editText.setText(updated)
+                    editText.setSelection(updated.length)
+                    editText.addTextChangedListener(watcher)
+                    if (hasFocus && updated.isValidNumber()) {
+                        updateValue(updated.handleStartingDecimal())
+                    }
+                }
+            }
+        }
+        configureInputFormatting(binding.input1, textWatcher1, currencyInputViewModel::setInput1)
+        configureInputFormatting(binding.input2, textWatcher2, currencyInputViewModel::setInput2)
 
         currencyInputViewModel.getOutputDirect().observe(
             viewLifecycleOwner
