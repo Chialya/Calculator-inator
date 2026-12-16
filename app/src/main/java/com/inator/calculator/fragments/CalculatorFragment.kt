@@ -80,7 +80,7 @@ class CalculatorFragment : Fragment() {
                 }
                 return false
             }
-        })
+        }, viewLifecycleOwner)
     }
 
     private val menuProvider = object : MenuProvider {
@@ -132,7 +132,7 @@ class CalculatorFragment : Fragment() {
                     }
                     disableViewPagerSwipe()
 
-                    addMenuProvider(menuProvider)
+                    addMenuProvider(menuProvider, viewLifecycleOwner)
                 }
             }
 
@@ -357,30 +357,31 @@ class CalculatorFragment : Fragment() {
         }
 
         /* Visual Stuff  */
+        slidingPaneLayout.addPanelSlideListener(object : SlidingPaneLayout.PanelSlideListener {
+            private val move = AnimationUtils.loadAnimation(requireContext(), R.anim.move)
+            private val rotateFirst =
+                AnimationUtils.loadAnimation(requireContext(), R.anim.rotate_first)
+
+            override fun onPanelSlide(panel: View, slideOffset: Float) {
+                slideButton.startAnimation(move)
+            }
+
+            override fun onPanelOpened(panel: View) {
+                slideButton.clearAnimation()
+            }
+
+            override fun onPanelClosed(panel: View) {
+                slideButton.clearAnimation()
+                slideButton.startAnimation(rotateFirst)
+            }
+        })
+
         slideButton.setOnClickListener {
             if (slidingPaneLayout.isOpen) {
                 slidingPaneLayout.closePane()
             } else {
                 slidingPaneLayout.openPane()
             }
-
-
-            slidingPaneLayout.addPanelSlideListener(object : SlidingPaneLayout.PanelSlideListener {
-                val move = AnimationUtils.loadAnimation(context, R.anim.move)
-                val rotateFirst = AnimationUtils.loadAnimation(context, R.anim.rotate_first)
-                override fun onPanelSlide(panel: View, slideOffset: Float) {
-                    slideButton.startAnimation(move)
-                }
-
-                override fun onPanelOpened(panel: View) {
-                    slideButton.clearAnimation()
-                }
-
-                override fun onPanelClosed(panel: View) {
-                    slideButton.clearAnimation()
-                    slideButton.startAnimation(rotateFirst)
-                }
-            })
         }
 
     }
