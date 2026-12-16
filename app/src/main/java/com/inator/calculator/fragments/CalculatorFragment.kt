@@ -22,6 +22,7 @@ import androidx.fragment.app.viewModels
 import androidx.preference.PreferenceManager
 import androidx.slidingpanelayout.widget.SlidingPaneLayout
 import com.google.android.material.color.MaterialColors
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.R as MaterialR
 import com.inator.calculator.R
 import com.inator.calculator.activities.MainActivity
@@ -435,7 +436,7 @@ class CalculatorFragment : Fragment() {
             it.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
             it.setTextColor(operatorColor)
         }
-        binding.clearButton.iconTint = ColorStateList.valueOf(operatorColor)
+        (binding.clearButton as? MaterialButton)?.iconTint = ColorStateList.valueOf(operatorColor)
 
         val advancedButtons = listOf(binding.angleButton, binding.closeBracketButton,
             binding.cosButton, binding.eulerNumButton, binding.factorialButton,
@@ -446,7 +447,7 @@ class CalculatorFragment : Fragment() {
             it.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
             it.setTextColor(advancedText)
         }
-        binding.slideButton.iconTint = ColorStateList.valueOf(advancedText)
+        (binding.slideButton as? MaterialButton)?.iconTint = ColorStateList.valueOf(advancedText)
         updateInverseButtonStyle(legacy, advancedText, onPrimary, primary)
     }
 
