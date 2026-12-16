@@ -81,3 +81,5 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - Build-Erfolg oder Gerätetests erst als bestätigt markieren, wenn der Nutzer das Ergebnis geprüft hat.
 
 - #181 verursachte einen Laufzeitabsturz direkt nach App-Start. Verdächtige neue XML-Theme-Referenz `android:textColor="?attr/rateInfoErrorColor"` aus dem Fußzeilen-Container entfernt; die Farbe wird weiterhin unmittelbar nach dem Binden der View durch `updateRateInfo()` gesetzt. Build-/Gerätetest erforderlich.
+
+- #183 korrigiert die Erststart-Fußzeile: `_date` aus dem Offline-Asset ist kein erfolgreicher Abrufzeitpunkt; nur `_updated_at` zählt. Ohne manuellen Abruf erscheint „Noch nie aktualisiert“ rot. Textfarben werden direkt über Material-3-Theme-Farben aufgelöst. Debug-Build/Gerätetest ausstehend.

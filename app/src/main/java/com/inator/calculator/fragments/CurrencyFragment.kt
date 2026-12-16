@@ -9,7 +9,6 @@ import android.text.method.DigitsKeyListener
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.AdapterView
-import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -44,15 +43,10 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
 
         val sharedPrefs = requireContext().getSharedPreferences("Exchange-Rates", Context.MODE_PRIVATE)
         val savedUpdateTime = sharedPrefs.getLong("_updated_at", 0L)
+        // _updated_at wird ausschließlich bei einem erfolgreichen manuellen API-Abruf gesetzt.
+        // _date stammt auch aus dem mitgelieferten Offline-Asset und ist kein Abrufzeitpunkt.
         hasExactUpdateTime = savedUpdateTime > 0L
         lastUpdatedAt = savedUpdateTime.takeIf { it > 0L }
-            ?: sharedPrefs.getString("_date", null)?.let { date ->
-                runCatching {
-                    SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).apply {
-                        isLenient = false
-                    }.parse(date)?.time
-                }.getOrNull()
-            }
         updateRateInfo()
 
         // Netzwerkabrufe erfolgen ausschließlich nach ausdrücklichem Tippen.
@@ -124,24 +118,6 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
         spinner.setSelection(savedPosition.takeIf { it >= 0 } ?: fallbackPosition)
     }
 
-    // Loest ein Theme-Farbattribut sicher auf. "textColorSecondary" & Co. sind meist ein
-    // ColorStateList-Selector (TYPE_REFERENCE), kein flacher Farbwert - dann liefert
-    // TypedValue.data eine Ressourcen-ID statt eines ARGB-Werts (frueherer Bug: Text unsichtbar,
-    // da die Ressourcen-ID direkt als Farbe gesetzt wurde). Bei TYPE_REFERENCE/TYPE_STRING daher
-    // ueber ContextCompat.getColorStateList() den tatsaechlichen Default-Farbwert holen.
-    private fun resolveThemeColor(attr: Int): Int {
-        val typedValue = android.util.TypedValue()
-        requireContext().theme.resolveAttribute(attr, typedValue, true)
-        return if (typedValue.type == android.util.TypedValue.TYPE_REFERENCE ||
-            typedValue.type == android.util.TypedValue.TYPE_STRING
-        ) {
-            ContextCompat.getColorStateList(requireContext(), typedValue.resourceId)
-                ?.defaultColor ?: typedValue.data
-        } else {
-            typedValue.data
-        }
-    }
-
     // Anbieter und letzter erfolgreicher Abruf stehen dauerhaft in der Fußzeile.
     // Älter als 24 Stunden wird ausschließlich optisch rot markiert; es gibt keinen Auto-Abruf.
     private fun updateRateInfo() {
@@ -157,8 +133,14 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
         val isStale = lastUpdatedAt?.let {
             System.currentTimeMillis() - it >= MILLIS_PER_DAY
         } ?: true
-        val colorAttr = if (isStale) R.attr.rateInfoErrorColor else android.R.attr.textColorSecondary
-        binding.rateInfo.setTextColor(resolveThemeColor(colorAttr))
+        val colorAttr = if (isStale) {
+            com.google.android.material.R.attr.colorError
+        } else {
+            com.google.android.material.R.attr.colorOnSurfaceVariant
+        }
+        binding.rateInfo.setTextColor(
+            com.google.android.material.color.MaterialColors.getColor(binding.rateInfo, colorAttr)
+        )
     }
 
 

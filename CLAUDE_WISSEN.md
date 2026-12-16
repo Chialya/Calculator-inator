@@ -53,8 +53,8 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen und Prüfergebnisse, ohne CI/
 
 ## Wechselkurs-Aktualisierung (manuell)
 - Es gibt keinerlei automatische Netzwerkabrufe. Aktualisierung ausschließlich über den klickbaren Fußzeilentext „Aktualisieren“.
-- `Data.saveExchangeRates()` speichert bei erfolgreichem API-Abruf zusätzlich `_updated_at` (Unix-Millisekunden); Fehler verändern den Zeitstempel nicht. Der Asset-Fallback setzt keinen Abrufzeitpunkt.
-- Die Fußzeile zeigt Anbieter und Datum/Uhrzeit des letzten erfolgreichen Abrufs. Anbieter und Beschriftung sind statische XML-TextViews; der Datums-TextView enthält bereits im Layout den Erststart-Hinweis „Noch nicht aktualisiert“. Kotlin setzt die Farbe unmittelbar nach dem Binden der View. Keine Theme-Attributreferenz für die Textfarbe im XML, um einen Laufzeitfehler bei der Layout-Inflation zu vermeiden. Ab 24 Stunden wird der Zeitstempel rot markiert, ohne Abruf auszulösen.
+- `Data.saveExchangeRates()` speichert bei erfolgreichem API-Abruf zusätzlich `_updated_at` (Unix-Millisekunden); Fehler verändern den Zeitstempel nicht. Der Asset-Fallback setzt keinen Abrufzeitpunkt. `_date` allein ist kein Nachweis einer Aktualisierung, da es auch aus dem mitgelieferten Offline-Asset stammt. Für die Fußzeile zählt ausschließlich `_updated_at`.
+- Die Fußzeile zeigt Anbieter und Datum/Uhrzeit des letzten erfolgreichen manuellen Abrufs. Anbieter und Beschriftung sind statische XML-TextViews; ohne `_updated_at` zeigt der Datums-TextView „Noch nie aktualisiert“ in Rot. `_date` aus dem Offline-Asset darf nicht als Abrufzeitpunkt interpretiert werden. Farben werden zur Laufzeit direkt über Material-3 `colorError` bzw. `colorOnSurfaceVariant` gesetzt; keine Theme-Attributreferenz im XML. Ab 24 Stunden wird der Zeitstempel rot markiert, ohne Abruf auszulösen.
 - Während des Abrufs werden „Läuft …“ und ein Fortschrittsbalken angezeigt; Erfolg/Fehler wird per Snackbar bestätigt. Der Erststart-Hinweis ist im XML vorinitialisiert und hängt nicht von einem Aufruf von `updateRateInfo()` ab.
 
 ## ConverterRepository
