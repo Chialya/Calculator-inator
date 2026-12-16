@@ -49,7 +49,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ 3.1 Stabile AGP-Version mit API-37-Unterstützung ausgewählt: AGP 9.5.3.
 - ☑ 3.2 `compileSdk 37` gesetzt; SDK-Installation, Gradle/KSP-Auflösung und Debug-Build #92 (49682299367) erfolgreich.
 - ◐ 3.3 `targetSdk 37` gesetzt (Commit `d5ae2018`); Debug-Build #93 (Run-ID `49682978353`) erfolgreich und vom Nutzer installiert. Statische Vorprüfung: keine Bluetooth-/RFCOMM-Nutzung, keine Reflection auf `MessageQueue` oder `static final`, kein dynamisches Laden nativer Bibliotheken, keine lokalen Netzwerkzugriffe; Widget verwendet nur Text/Buttons und keine Bitmaps.
-- ◐ 3.4 Android-17-Gerätetest nach Installation ausstehend; gezielt Rechner, Umrechner, Währungsumrechner, Einstellungen, Tastatur, Zurück-Geste und Widget prüfen.
+- ◐ 3.4 Android-17-Gerätetest nach Installation ausstehend; gezielt Rechner, Umrechner, Währungsumrechner, Einstellungen, Tastatur, Zurück-Geste und Widget prüfen. Statische Prüfung der targetSdk-Änderungen: kein Bluetooth/RFCOMM, keine MessageQueue-/static-final-Reflection, keine nativen DCL-Bibliotheken, keine LAN-Verbindungen; Widget enthält keine Bitmap-Daten in RemoteViews. Die geänderte Activity-Neustartlogik bei Tastatur-/Navigations-Konfigurationswechseln wird praktisch geprüft.
 - ☑ 3.5 Debug-Build für `compileSdk 37` und `targetSdk 37` erfolgreich; Installation auf Android 17 bestätigt.
 
 ### 4. Kotlin und Architektur
@@ -60,7 +60,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☐ 4.5 Alte Gradle-Properties, Jetifier und nicht mehr benötigte Konfigurationen erst entfernen, wenn nachweislich entbehrlich.
 
 ### 5. Bibliotheken und Abschluss
-- ☐ 5.1 AndroidX Core, AppCompat, ConstraintLayout, Preference und Lifecycle aktualisieren.
+- ◐ 5.1 AndroidX Core aktualisiert von 1.10.0 auf 1.17.0 (Commit `945848e3`); bewusst vor der ab September 2026 veröffentlichten 1.19.x-Linie geblieben, da AndroidX seit Juli 2026 für neue Artefakte standardmäßig minSdk 24 vorsieht. Debug-Build ausstehend. AppCompat, ConstraintLayout, Preference und Lifecycle folgen einzeln nach minSdk-Prüfung.
 - ☐ 5.2 Material, Room, Coroutines, Retrofit/Gson und mXparser einzeln aktualisieren und testen.
 - ☐ 5.3 Lizenz-/F-Droid-Verträglichkeit aller Abhängigkeiten prüfen.
 - ☐ 5.4 Unit-Tests, Lint, Debug- und Release-Build erfolgreich durchlaufen lassen.
