@@ -7,12 +7,14 @@ import androidx.core.content.edit
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.google.gson.GsonBuilder
+import com.google.gson.JsonParseException
 import com.inator.calculator.model.Currency
 import com.inator.calculator.model.JsonPlaceholderApi
 import com.inator.calculator.model.Rate
 import com.inator.calculator.util.CurrencyDeserializer
 import retrofit2.*
 import retrofit2.converter.gson.GsonConverterFactory
+import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -29,8 +31,9 @@ class Data(context: Context) {
         }
     }
 
+    private val appContext = context.applicationContext
     private val preferenceRates: SharedPreferences =
-        context.getSharedPreferences("Exchange-Rates", MODE_PRIVATE)
+        appContext.getSharedPreferences("Exchange-Rates", MODE_PRIVATE)
 
     private var isFetching: MutableLiveData<Boolean> = MutableLiveData(false)
 
@@ -46,9 +49,39 @@ class Data(context: Context) {
                 putFloat(it.code, it.value)
             }
             // Die Basiswaehrung selbst liefert Frankfurter nicht in "rates" (ihr Kurs zu sich
-            // selbst waere immer 1.0), deshalb fehlte sie bisher in der Auswahlliste (z. B. EUR,
-            // da kein "base"-Parameter gesetzt ist und Frankfurter dann EUR als Basis nimmt).
+            // selbst waere immer 1.0), deshalb fehlte sie bisher in der Auswahlliste.
             currency.base?.let { base -> putFloat(base, 1f) }
+        }
+    }
+
+    // Release-Builds enthalten einen beim Build geladenen Frankfurter-Datensatz. Er wird nur
+    // verwendet, wenn noch keine lokalen Kurse vorhanden sind; danach bleibt der lokale Cache
+    // maßgeblich und wird wie bisher online aktualisiert.
+    private fun loadBundledExchangeRatesIfNeeded() {
+        if (preferenceRates.getString("_base", null) != null &&
+            preferenceRates.getString("_date", null) != null
+        ) {
+            return
+        }
+
+        try {
+            val gson = GsonBuilder()
+                .registerTypeAdapter(Currency::class.java, CurrencyDeserializer())
+                .create()
+            val currency = appContext.assets.open("initial_exchange_rates.json").bufferedReader().use {
+                gson.fromJson(it, Currency::class.java)
+            }
+            if (currency != null &&
+                !currency.base.isNullOrBlank() &&
+                currency.date != null &&
+                !currency.rates.isNullOrEmpty()
+            ) {
+                saveExchangeRates(currency)
+            }
+        } catch (_: IOException) {
+            // Debug-Builds und lokale Builds ohne Release-Asset verwenden weiterhin den Online-Abruf.
+        } catch (_: JsonParseException) {
+            // Ungültige Asset-Daten nicht in den lokalen Cache übernehmen.
         }
     }
 
@@ -72,7 +105,6 @@ class Data(context: Context) {
 
         call.enqueue(object : Callback<Currency?> {
             override fun onResponse(call: Call<Currency?>, response: Response<Currency?>) {
-                // Vorher: response.body()!! ohne Pruefung -> Absturz bei Fehlerantwort oder leerem Body.
                 val currency = response.body()
                 if (response.isSuccessful && currency != null) {
                     saveExchangeRates(currency)
@@ -92,28 +124,25 @@ class Data(context: Context) {
     }
 
     fun getExchangeRatesFromPreferences(): Currency? {
-        return if (preferenceRates.getString(
-                "_base",
-                null
-            ) == null || preferenceRates.getString("_date", null) == null
-        )
+        loadBundledExchangeRatesIfNeeded()
+        return if (
+            preferenceRates.getString("_base", null) == null ||
+            preferenceRates.getString("_date", null) == null
+        ) {
             null
-        else
+        } else {
             Currency(
                 true,
                 preferenceRates.getString("_base", null)!!,
-                // Vorher: "yyyy-MM-DD" (DD = Tag im Jahr) statt "yyyy-MM-dd" (Tag im Monat) -> falsches Datum.
                 SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).parse(
-                    preferenceRates.getString(
-                        "_date",
-                        null
-                    )!!
+                    preferenceRates.getString("_date", null)!!
                 ),
                 preferenceRates.all.entries
                     .filter { !it.key.startsWith("_") }
                     .sortedBy { it.key }
-                    .map { Rate(it.key!!, (it.value as Float)) }
+                    .map { Rate(it.key, it.value as Float) }
                     .toList()
             )
+        }
     }
 }

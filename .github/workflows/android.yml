@@ -141,6 +141,36 @@ jobs:
           -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
         echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/dsk-signing.jks" >> "$GITHUB_ENV"
 
+    # Der Datensatz wird nur für die Release-Variante eingebettet. Debug-Builds bleiben
+    # unabhängig vom externen Kursdienst.
+    - name: Aktuelle Wechselkurse für Release-APK laden
+      if: env.IS_RELEASE == 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        mkdir -p app/src/release/assets
+        curl --fail --silent --show-error --location --retry 3 \
+          "https://api.frankfurter.dev/v1/latest" \
+          -o app/src/release/assets/initial_exchange_rates.json
+        python3 - <<'PY'
+        import json
+        from datetime import date
+        from pathlib import Path
+
+        path = Path("app/src/release/assets/initial_exchange_rates.json")
+        data = json.loads(path.read_text(encoding="utf-8"))
+        assert isinstance(data.get("base"), str) and len(data["base"]) == 3
+        date.fromisoformat(data["date"])
+        rates = data.get("rates")
+        assert isinstance(rates, dict) and rates
+        assert all(
+            isinstance(code, str) and len(code) == 3
+            and isinstance(value, (int, float)) and value > 0
+            for code, value in rates.items()
+        )
+        print(f"Frankfurter-Kurse geprüft: {data['base']}, {data['date']}, {len(rates)} Währungen")
+        PY
+
     # mode=release: baut NUR die signierte Release-Variante (inkl. vollem "build",
     # das auch die Release-Tests/Lint mit abdeckt) - es entsteht dabei bewusst
     # keine Debug-APK. mode=debug: baut NUR die Debug-Variante. Beide Modi sind
