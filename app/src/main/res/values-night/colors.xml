@@ -3,4 +3,6 @@
     <color name="color_background">#FF000000</color>
     <color name="color_background_variant">#353535</color>
     <color name="text_color">#FFFFFF</color>
+    <color name="rate_info_error">#FFB4A9</color>
+    <color name="rate_info_normal">#C4C6D0</color>
 </resources>

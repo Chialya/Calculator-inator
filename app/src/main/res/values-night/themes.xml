@@ -14,7 +14,6 @@
         <item name="colorTertiaryContainer">@color/color_dark_tertiaryContainer</item>
         <item name="colorOnTertiaryContainer">@color/color_dark_onTertiaryContainer</item>
         <item name="colorError">@color/color_dark_error</item>
-        <item name="rateInfoErrorColor">?colorError</item>
         <item name="colorErrorContainer">@color/color_dark_errorContainer</item>
         <item name="colorOnError">@color/color_dark_onError</item>
         <item name="colorOnErrorContainer">@color/color_dark_onErrorContainer</item>

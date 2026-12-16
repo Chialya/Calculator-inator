@@ -9,6 +9,7 @@ import android.text.method.DigitsKeyListener
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.AdapterView
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -133,13 +134,13 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
         val isStale = lastUpdatedAt?.let {
             System.currentTimeMillis() - it >= MILLIS_PER_DAY
         } ?: true
-        val colorAttr = if (isStale) {
-            R.attr.rateInfoErrorColor
+        val colorRes = if (isStale) {
+            R.color.rate_info_error
         } else {
-            com.google.android.material.R.attr.colorOnSurfaceVariant
+            R.color.rate_info_normal
         }
         binding.rateInfo.setTextColor(
-            com.google.android.material.color.MaterialColors.getColor(binding.rateInfo, colorAttr)
+            ContextCompat.getColor(requireContext(), colorRes)
         )
     }
 
