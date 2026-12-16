@@ -134,7 +134,7 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
             System.currentTimeMillis() - it >= MILLIS_PER_DAY
         } ?: true
         val colorAttr = if (isStale) {
-            com.google.android.material.R.attr.colorError
+            R.attr.rateInfoErrorColor
         } else {
             com.google.android.material.R.attr.colorOnSurfaceVariant
         }
