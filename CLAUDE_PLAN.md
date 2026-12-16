@@ -26,6 +26,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - Build #209: Dokumentation zu Build #208; Debug-CI erfolgreich.
 - Build #210: drei Offline-Kurscache-Regressionstests ergänzt; Debug-CI erfolgreich und vom Nutzer bestätigt.
 - Build #213: temporären Diagnose-Schritt nach erfolgreicher Lizenzprüfung wieder aus dem CI-Workflow entfernt; Debug-CI erfolgreich und vom Nutzer bestätigt.
+- Build #214: Dokumentation zu Build #213; Debug-CI erfolgreich und vom Nutzer bestätigt.
 - Android-17-Gerätetest für Insets, Rechner, Umrechner, Einstellungen und Tastatur erfolgreich.
 - Währungseingabe, Verlauf-Löschung und manuelle Kursaktualisierung erfolgreich getestet.
 - Kursabrufe erfolgen ausschließlich manuell; Offlinekurse bleiben lokal verfügbar.
@@ -38,7 +39,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 3. Bibliothekskompatibilität für Android 16/17 prüfen; keine Rücksicht auf ältere Android-Versionen. AppCompat 1.8.0, Core 1.19.1, Room 2.8.5 und Lifecycle 2.11.1 sind aktualisiert und per CI bestätigt. Coroutines 1.10.2 bleibt wegen Kotlin 2.2.10; Preference 1.2.1 und ConstraintLayout 2.2.2 sind stabil aktuell. Material Components 1.13.0 bleibt vorerst unverändert.
 4. Lizenz- und F-Droid-Verträglichkeit aller Laufzeitabhängigkeiten prüfen. Direkte Laufzeitbibliotheken sind nach bisheriger Prüfung FOSS (überwiegend Apache-2.0). Manrope wird lokal unter SIL OFL 1.1 eingebunden; Lizenztext liegt im Repository und wird zusätzlich in die APK-Assets aufgenommen. Die Länderflaggen stammen aus dem ursprünglichen GPL-3.0-Projektstand (Commit `cf605bb`, 2021); die übrigen App-Vektorgrafiken wurden ebenfalls im GPL-lizenzierten Upstream-Projekt gepflegt. Build #212 hat den vollständigen transitiven `releaseRuntimeClasspath`-Baum erfasst. Enthalten sind AndroidX/Material, Kotlin/Coroutines, Room/SQLite, Retrofit/OkHttp/Okio, Gson, EvalEx sowie Annotation-Hilfsbibliotheken; sämtliche ermittelten Artefakte sind Apache-2.0-lizenziert. Keine GMS-/Play-Services-, Firebase-, Werbe- oder Analytics-Abhängigkeiten im Laufzeitbaum.
 5. Unit-Tests, Lint und Offlinebetrieb vervollständigen. Room-DAO-Tests laufen mit Robolectric 4.18.1 auf API 37/JDK 21. Drei Offline-Cache-Tests prüfen die Asset-Initialisierung bei leerem Cache, den Vorrang eines vorhandenen lokalen Caches und die Reparatur eines unvollständigen Caches. Build #210 erfolgreich.
-6. Release-Pfad und mitgelieferte Wechselkurse abschließend prüfen.
+6. Release-Pfad und mitgelieferte Wechselkurse abschließend prüfen. Statische Prüfung abgeschlossen: Frankfurter-Kurse werden nur beim manuellen Release geladen und validiert, in die Release-APK eingebunden und die signierte APK anschließend an das eigene F-Droid-Repository übergeben. Debug-Builds überspringen den Online-Kursabruf. Ein echter Release-/End-to-End-Test steht bewusst aus und erfolgt nur nach ausdrücklicher Freigabe.
 7. AGP/Gradle/Kotlin nur bei stabilen, kompatiblen Versionen aktualisieren.
 
 ## F-Droid-Hinweis

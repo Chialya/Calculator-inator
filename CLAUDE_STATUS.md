@@ -26,6 +26,7 @@ Branch: main
 - Build #210: drei Offline-Kurscache-Regressionstests ergänzt; Debug-CI erfolgreich und vom Nutzer bestätigt.
 - Build #212: vollständiger `releaseRuntimeClasspath`-Baum erfasst; Debug-CI erfolgreich und vom Nutzer bestätigt. Keine proprietären oder nicht quelloffenen Laufzeitabhängigkeiten gefunden.
 - Build #213: temporären Abhängigkeits-Diagnoseschritt aus dem CI-Workflow entfernt; Debug-CI erfolgreich und vom Nutzer bestätigt.
+- Build #214: Dokumentationsaktualisierung; Debug-CI erfolgreich und vom Nutzer bestätigt.
 
 ## Aktuell
 - Plattformbasis: minSdk 36 (Android 16), targetSdk 37 (Android 17).
@@ -37,9 +38,11 @@ Branch: main
 - JUnit 4.13.2 (EPL-1.0) ist ausschließlich testImplementation und nicht Teil der Laufzeit.
 - Länderflaggen und App-Vektorgrafiken stammen aus dem GPL-3.0-lizenzierten Upstream-Projekt; kein separates Flaggenpaket eingebunden.
 - Transitive Laufzeitabhängigkeiten aus Build #212 geprüft: AndroidX/Material, Kotlin/Coroutines, Room/SQLite, Retrofit/OkHttp/Okio, Gson, EvalEx sowie Annotation-Hilfsbibliotheken; alle ermittelten Artefakte unter Apache-2.0. Keine GMS-/Play-Services-, Firebase-, Werbe- oder Analytics-Abhängigkeiten im Laufzeitbaum.
+- Release-Pfad und Offline-Wechselkursdatei statisch geprüft: Release-only-Abruf/Validierung, Einbindung in die APK und Übergabe der signierten APK an das eigene F-Droid-Repository sind nachvollziehbar. Kein Release wurde gestartet.
 
 ## Nächster Schritt
-- Transitive Laufzeitabhängigkeiten und deren Lizenzen sind geprüft (Build #212). Als Nächstes Release-Pfad und mitgelieferte Wechselkurse abschließen.
+- Technische Prüfung des Release-Pfads ist abgeschlossen. Der End-to-End-Test bleibt bis zu einer ausdrücklichen Release-Freigabe offen.
+- Als nächster risikoarmer Prüfpunkt: offizielle F-Droid-Aufnahmefähigkeit (Metadaten/Build-Rezept und Fork-Anforderungen) konkret gegen den aktuellen Repository-Stand bewerten.
 
 ## Regeln
 - minSdk 36 (Android 16) beibehalten.
