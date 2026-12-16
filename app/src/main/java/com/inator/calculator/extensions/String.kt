@@ -3,6 +3,7 @@ package com.inator.calculator.extensions
 import java.math.BigDecimal
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
+import java.math.RoundingMode
 import java.util.Locale
 import java.util.regex.Pattern
 
@@ -28,9 +29,9 @@ fun String.formatCurrencyInput(locale: Locale = Locale.getDefault()): String {
     val normalized = replace(',', '.')
     val value = normalized.toBigDecimalOrNull() ?: return this
     val symbols = DecimalFormatSymbols.getInstance(locale)
-    return DecimalFormat("#,##0.################", symbols).format(value)
+    return DecimalFormat("#,##0.00################", symbols).format(value)
 }
 
 // Ergebnisse folgen der Gerätesprache und werden auf zwei Stellen gerundet.
 fun Double.formatCurrencyAmount(locale: Locale = Locale.getDefault()): String =
-    String.format(locale, "%.2f", this)
+    DecimalFormat("#,##0.00", DecimalFormatSymbols.getInstance(locale)).apply { roundingMode = RoundingMode.HALF_UP }.format(this)

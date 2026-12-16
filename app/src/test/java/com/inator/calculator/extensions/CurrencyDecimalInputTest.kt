@@ -37,6 +37,8 @@ class CurrencyDecimalInputTest {
     @Test
     fun automaticallyGroupsInputUsingDeviceLocale() {
         assertEquals("1.234,56", "1234,56".formatCurrencyInput(Locale.GERMANY))
+        assertEquals("1.000,00", "1000".formatCurrencyInput(Locale.GERMANY))
+        assertEquals("1.234,00", "1234".formatCurrencyInput(Locale.GERMANY))
         assertEquals("1.234,56", "1234.56".formatCurrencyInput(Locale.GERMANY))
         assertEquals("1,234.56", "1234.56".formatCurrencyInput(Locale.US))
     }
@@ -44,6 +46,10 @@ class CurrencyDecimalInputTest {
     @Test
     fun formatsResultUsingDeviceLocale() {
         assertEquals("12,34", 12.34.formatCurrencyAmount(Locale.GERMANY))
+        assertEquals("1.234,00", 1234.0.formatCurrencyAmount(Locale.GERMANY))
+        assertEquals("1,20", 1.2.formatCurrencyAmount(Locale.GERMANY))
         assertEquals("12.34", 12.34.formatCurrencyAmount(Locale.US))
+        assertEquals("1,234.00", 1234.0.formatCurrencyAmount(Locale.US))
+        assertEquals("1.20", 1.2.formatCurrencyAmount(Locale.US))
     }
 }

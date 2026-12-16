@@ -3,9 +3,11 @@ package com.inator.calculator.fragments
 import android.content.Context
 import android.os.Bundle
 import android.text.Editable
+import android.text.InputFilter
 import android.text.TextWatcher
 import android.text.method.DigitsKeyListener
 import android.view.View
+import android.view.inputmethod.InputMethodManager
 import android.view.animation.AnimationUtils
 import android.widget.AdapterView
 import androidx.core.content.ContextCompat
@@ -23,6 +25,7 @@ import com.inator.calculator.extensions.isLandscape
 import com.inator.calculator.extensions.isValidNumber
 import com.inator.calculator.viewmodel.CurrencyInputViewModel
 import com.inator.calculator.viewmodel.ExchangeRatesViewModel
+import java.text.DecimalFormatSymbols
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -155,6 +158,30 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
         val amountKeyListener = DigitsKeyListener.getInstance("0123456789.,-")
         binding.input1.keyListener = amountKeyListener
         binding.input2.keyListener = amountKeyListener
+
+        // Punkt und Komma werden als lokales Dezimalzeichen interpretiert.
+        // Ein zweites Dezimalzeichen wird direkt bei der Eingabe verworfen.
+        fun configureDecimalInput(editText: com.google.android.material.textfield.TextInputEditText) {
+            val decimalSeparator = DecimalFormatSymbols.getInstance(Locale.getDefault()).decimalSeparator
+            val decimalFilter = InputFilter { source, start, end, dest, dstart, dend ->
+                val original = source.subSequence(start, end).toString()
+                val replacement = original.replace(".", decimalSeparator.toString())
+                    .replace(",", decimalSeparator.toString())
+                val candidate = dest.substring(0, dstart) + replacement + dest.substring(dend)
+                if (candidate.count { it == decimalSeparator } > 1) "" else if (replacement != original) replacement else null
+            }
+            editText.filters = editText.filters + decimalFilter
+        }
+        configureDecimalInput(binding.input1)
+        configureDecimalInput(binding.input2)
+
+        // Freier Hintergrund löst den Fokus und schließt die Tastatur.
+        binding.root.setOnClickListener {
+            binding.input1.clearFocus()
+            binding.input2.clearFocus()
+            (requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager)
+                ?.hideSoftInputFromWindow(binding.root.windowToken, 0)
+        }
 
         binding.change.setOnClickListener {
             binding.run {
