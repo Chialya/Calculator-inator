@@ -43,13 +43,16 @@ class SwipeItemTouchHelper(adapter: SwipeHelperAdapter) :
         recyclerView: RecyclerView,
         viewHolder: RecyclerView.ViewHolder
     ): Int {
-        if (viewHolder is HistoryAdapter.ContentViewHolder) return 0
+        if (viewHolder !is HistoryAdapter.ContentViewHolder) return 0
         return super.getSwipeDirs(recyclerView, viewHolder)
     }
 
     override fun onSwiped(viewHolder: RecyclerView.ViewHolder, i: Int) {
-        // Notify the adapter of the dismissal
-        mAdapter.onItemDismiss(viewHolder.adapterPosition)
+        // Ignore holders that are no longer attached to a valid adapter position.
+        val position = viewHolder.bindingAdapterPosition
+        if (position != RecyclerView.NO_POSITION) {
+            mAdapter.onItemDismiss(position)
+        }
     }
 
     override fun onChildDraw(
