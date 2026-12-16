@@ -89,6 +89,13 @@ jobs:
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
+    # Android 17 / API 37 SDK wird fuer compileSdk 37 benoetigt.
+    - name: Android-17-SDK installieren
+      shell: bash
+      run: |
+        set -euo pipefail
+        yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37"
+
     # Versionsbezeichnung aus Build-Nummer + Datum/Uhrzeit statt einer statischen Nummer,
     # die mit der des Original-Projekts identisch waere (versionCode 7 / versionName 1.3.0).
     # versionCode bleibt dadurch ausserdem bei jedem Lauf eindeutig steigend.
