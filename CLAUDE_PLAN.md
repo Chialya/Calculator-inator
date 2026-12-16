@@ -58,7 +58,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☐ 4.2 Nur dort modernisieren, wo es Stabilität, Wartbarkeit oder Android-Kompatibilität verbessert; keine pauschale Neuschreibung.
 - ☑ 4.3 Coroutines auf 1.10.2 aktualisiert (`c5b484e2`); diese Linie basiert auf Kotlin 2.1.0 und ist mit dem integrierten KGP 2.2.10 kompatibel. Debug-Build #133 und Coroutines-Build #134 erfolgreich. Coroutines 1.11.0 bleibt bis zu einer passenden stabilen Kotlin/AGP-Kombination zurückgestellt. Lifecycle bleibt vorerst 2.6.1, da minSdk 21 bei neueren AndroidX-Artefakten nicht gesichert ist.
 - ☐ 4.4 Room-Datenbank und Verlauf nach jedem relevanten Update testen.
-- ◐ 4.5 Jetifier entfernt (`79b6dd7`), da direkte und bekannte transitive Abhängigkeiten ausschließlich AndroidX/AndroidX-kompatibel sind; Debug-Build #145 prüft das. `nonTransitiveRClass`, `nonFinalResIds` und R8-Full-Mode bleiben separat zu prüfen.
+- ◐ 4.5 Jetifier entfernt (`79b6dd7`); Debug-Build #145 erfolgreich, damit ist die Abhängigkeit von Jetifier entfallen. Die alten expliziten Flags `nonTransitiveRClass=false` und `nonFinalResIds=false` werden als nächster Schritt auf AGP-Defaults zurückgeführt. R8-Full-Mode bleibt separat zu prüfen.
 
 ### 5. Bibliotheken und Abschluss
 - ☑ 5.1 AndroidX Core 1.17.0 (Commit `945848e3`, Debug #97 erfolgreich), AppCompat 1.7.1 (Commit `f0cf862c`, Debug #99 erfolgreich) und Preference KTX 1.2.1 (Commit `98cfafa6`, Debug #100 erfolgreich). Neuere AndroidX-Versionen werden nur übernommen, wenn `minSdk 21` nachweislich unterstützt bleibt.
