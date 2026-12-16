@@ -21,7 +21,8 @@ HEAD: e2c93967a5c7cda1cd77cb69dae188133d805c2c
 - Build #193 (Commit e2c9396) erfolgreich und auf Android 17 getestet.
 - Der zwischenzeitliche Desugaring-Ansatz für alte Android-Versionen wurde verworfen; keine zusätzliche Desugaring-Abhängigkeit.
 - Room-/Verlaufsprüfung inklusive Build #191 auf dem Gerät abgeschlossen; DAO-Unit-Tests folgen in Schritt 5.
-- Noch offen: Bibliotheksprüfung unter Android 16/17, Lizenzprüfung, vollständige Tests und Release-Abschlussprüfung.
+- Bibliotheksprüfung: AppCompat/Core als erster isolierter Update-Schritt auf 1.8.0/1.19.1 angehoben; weitere Updates folgen getrennt nach CI- und Gerätetests.
+- Noch offen: Room/Lifecycle/Coroutines prüfen und aktualisieren, Lizenzprüfung, vollständige Tests und Release-Abschlussprüfung.
 
 ## Regeln
 - minSdk 36 (Android 16) beibehalten.
