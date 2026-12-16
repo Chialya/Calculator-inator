@@ -504,6 +504,7 @@ class CalculatorFragment : Fragment() {
         val input = binding.inputField.input
         val header = binding.inputField.header
         val output = binding.inputField.output
+        val dragHandle = binding.root.findViewById<View>(R.id.calculatorDragHandle)
         val button0 = binding.simpleCalc.button0
         val button1 = binding.simpleCalc.button1
         val button2 = binding.simpleCalc.button2
