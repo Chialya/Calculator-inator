@@ -9,7 +9,7 @@ android {
         // verschoben werden muessen). Eigener Namensraum wie bei shade2/synocourier,
         // Unterstrich statt Bindestrich, da Android-App-IDs keine Bindestriche erlauben.
         applicationId "de.dasuku.calculator_inator"
-        minSdk 21
+        minSdk 36
         targetSdk 37
         // CI setzt ANDROID_VERSION_CODE/ANDROID_VERSION_NAME (siehe .github/workflows/android.yml),
         // damit die Versionsbezeichnung Build-Nummer + Datum/Uhrzeit zeigt statt einer statischen
@@ -62,9 +62,6 @@ android {
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
-        // EvalEx 3.8.0 nutzt Java-11-APIs (u. a. java.time und Collection-Factory-Methoden).
-        // Desugaring stellt diese APIs auch auf Android 5.0–6.0 (minSdk 21) bereit.
-        coreLibraryDesugaringEnabled true
     }
     buildFeatures {
         buildConfig true
@@ -89,8 +86,6 @@ android {
 }
 
 dependencies {
-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
-
     implementation "androidx.appcompat:appcompat:$appCompatVersion"
     implementation "androidx.core:core-ktx:$coreVersion"
 
@@ -110,7 +105,7 @@ dependencies {
     implementation "androidx.constraintlayout:constraintlayout:$constraintLayoutVersion"
     implementation "com.google.android.material:material:$materialVersion"
 
-    // Retrofit 3.x benötigt Android API 21+ und aktualisiert OkHttp auf die unterstützte 4.12-Linie.
+    // Retrofit 3.x aktualisiert OkHttp auf die unterstützte 4.12-Linie; Mindestversion der App ist Android 16 (API 36).
     implementation 'com.squareup.retrofit2:retrofit:3.0.0'
     implementation 'com.squareup.retrofit2:converter-gson:3.0.0'
 

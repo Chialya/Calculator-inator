@@ -4,7 +4,7 @@
 Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah am bisherigen Calculator-inator.
 - Kotlin als Hauptsprache.
 - Android 16/17: compileSdk 37, targetSdk 37.
-- minSdk 21 bleibt erhalten.
+- Mindestversion Android 16 (minSdk 36); Android 15 und älter werden nicht unterstützt.
 - Keine unnötige Neuentwicklung oder Architektur-Umbauten.
 - App-ID, Signatur und F-Droid-Veröffentlichung bleiben erhalten.
 
@@ -22,7 +22,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 ## Modernisierungsfahrplan
 1. Kotlin-Codeprüfung und Regressionstests für Übersetzung und Auswertung der Rechenlogik.
 2. Room-Datenbank und Verlauf abschließend prüfen. (Codeprüfung und Gerätetest abgeschlossen; DAO-Tests folgen in Schritt 5.)
-3. Bibliothekskompatibilität und minSdk-21-Verträglichkeit prüfen; EvalEx benötigt Java-API-Desugaring für ältere Android-Versionen.
+3. Bibliothekskompatibilität für Android 16/17 prüfen; keine Rücksicht auf ältere Android-Versionen.
 4. Lizenz- und F-Droid-Verträglichkeit aller Laufzeitabhängigkeiten prüfen.
 5. Unit-Tests, Lint und Offlinebetrieb vervollständigen.
 6. Release-Pfad und mitgelieferte Wechselkurse abschließend prüfen.
@@ -30,5 +30,6 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 
 ## Vorgehen
 - Kleine, nachvollziehbare Schritte; pro Schritt ein Commit und ein Debug-CI-Lauf.
+- Keine Rückwärtskompatibilität unter Android 16 einführen.
 - Funktionierende UI und vom Nutzer bestätigte Eingabeabläufe nicht ohne konkreten Grund verändern.
 - Release ausschließlich nach ausdrücklicher Freigabe.

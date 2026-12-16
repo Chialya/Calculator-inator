@@ -16,13 +16,13 @@ HEAD: main
 - Build #191 CI erfolgreich und vom Nutzer getestet; Verlauf-Lifecycle-Fix bestätigt.
 
 ## Aktuell
-- Schritt 3: Bibliothekskompatibilität und minSdk-21-Verträglichkeit.
-- Schritte 1 und 2 abgeschlossen; Room-Codeprüfung und Verlauf-Lifecycle-Fix auf dem Gerät bestätigt. DAO-Unit-Tests sind Teil von Schritt 5.
-- EvalEx 3.8.0 verwendet in seiner Standardkonfiguration Java-11-APIs wie `java.time`, `List.of()` und `Map.entry()`. Ohne Core-Library-Desugaring wären diese APIs auf minSdk 21 nicht zuverlässig verfügbar.
-- Build-Konfiguration ergänzt deshalb `desugar_jdk_libs:2.1.5`; CI muss die Änderung noch bestätigen. Danach Lizenz-/F-Droid-Verträglichkeit dieser zusätzlichen Build-Abhängigkeit prüfen.
-- Noch offen: API-21-Laufzeitnachweis, übrige Abhängigkeitsprüfung, Lizenzprüfung, vollständige Tests und Release-Abschlussprüfung.
+- Schritt 3: Bibliothekskompatibilität für Android 16/17.
+- Verbindliche Plattformbasis: minSdk 36 (Android 16), targetSdk 37 (Android 17). Android 15 und älter werden nicht unterstützt.
+- Der zwischenzeitliche Desugaring-Ansatz für alte Android-Versionen wurde verworfen; keine zusätzliche Desugaring-Abhängigkeit.
+- Room-/Verlaufsprüfung inklusive Build #191 auf dem Gerät abgeschlossen; DAO-Unit-Tests folgen in Schritt 5.
+- Noch offen: Bibliotheksprüfung unter Android 16/17, Lizenzprüfung, vollständige Tests und Release-Abschlussprüfung.
 
 ## Regeln
-- minSdk 21 beibehalten.
+- minSdk 36 (Android 16) beibehalten.
 - Kleine Änderungen, nach jedem Code-Commit Debug-CI.
 - Kein Release ohne ausdrückliche Freigabe.

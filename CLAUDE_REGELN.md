@@ -3,6 +3,7 @@
 Ergänzung zu `CLAUDE.md` (Index). Feste Rahmenbedingungen und getroffene Entscheidungen, die sich nicht laufend ändern. Status/Fortschritt siehe `CLAUDE_STATUS.md`, Technik siehe `CLAUDE_WISSEN.md`, CI/Release siehe `CLAUDE_CI.md`.
 
 ## Feste Rahmenbedingungen
+- **Android-Basis (Nutzerentscheidung 16.12.2026):** Mindestversion Android 16 (API 36), Zielversion Android 17 (API 37). Android 15/API 35 und älter werden nicht unterstützt. Keine Kompatibilitätsschichten, Desugaring-Maßnahmen oder Abhängigkeiten für ältere Android-Versionen hinzufügen. Veraltete Altlasten konsequent entfernen.
 - Repo `Chialya/Calculator-inator`, Branch `main`. Veröffentlichung zusätzlich über `Chialya/FDroid-Repository` (Branch `main` = Workflows/Metadaten, Branch `gh-pages` = ausgelieferter Index/Repo-Inhalt).
 - Kleine Schritte: pro Schritt ein Commit und ein CI-Lauf. Jeder Schritt nur nach Freigabe des Nutzers; danach `CLAUDE_STATUS.md` aktualisieren.
 - Chat kann nichts bauen oder testen: Erfolg erst melden, wenn der Nutzer den grünen CI-Lauf oder den Gerätetest bestätigt hat. CI-Fehler selbst lassen sich über den Branch `ci-logs` auslesen (siehe `CLAUDE_CI.md`) – funktioniert aber nur, wenn der Fehler im Gradle-Build selbst auftritt; schlägt ein früherer Schritt fehl, muss der Nutzer die Fehlermeldung per Screenshot liefern. Für einen reinen Push-Commit (kein PR) gibt es zudem kein Werkzeug, das den Actions-Laufstatus direkt abfragt – Releases/`ci-logs` sind der einzige indirekte Weg, sonst muss der Nutzer den Actions-Tab selbst prüfen.
