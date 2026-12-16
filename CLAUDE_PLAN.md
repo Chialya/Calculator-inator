@@ -54,9 +54,9 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ 3.5 Debug-Build für `compileSdk 37` und `targetSdk 37` erfolgreich; Installation auf Android 17 bestätigt.
 
 ### 4. Kotlin und Architektur
-- ◐ 4.1 Kotlin-Codeprüfung läuft. Widget-Rücktaste mit Debug-Build #114 erfolgreich abgesichert; Parser-Unit-Tests mit Debug-Build #122 erfolgreich; Singleton-Initialisierung des Kurs-Repositorys thread-sicher gemacht (`b86ede15`) und mit Debug-Build #126 erfolgreich gebaut.
+- ◐ 4.1 Kotlin-Codeprüfung läuft. Widget-Rücktaste mit Debug-Build #114 erfolgreich abgesichert; Parser-Unit-Tests mit Debug-Build #122 erfolgreich; Singleton-Initialisierung von Kurs- und Preference-Repository thread-sicher gemacht (`b86ede15`, `b6364dd`); Kurs-Repository mit Debug-Build #126 erfolgreich, Preference-Repository-Build #140 läuft.
 - ☐ 4.2 Nur dort modernisieren, wo es Stabilität, Wartbarkeit oder Android-Kompatibilität verbessert; keine pauschale Neuschreibung.
-- ◐ 4.3 Coroutines auf 1.10.2 aktualisiert (`c5b484e2`); diese Linie basiert auf Kotlin 2.1.0 und ist mit dem integrierten KGP 2.2.10 kompatibel. Debug-Build #133 mit der stabilen Toolchain erfolgreich; Build #134 prüft die aktualisierte Coroutines-Version. Coroutines 1.11.0 bleibt bis zu einer passenden stabilen Kotlin/AGP-Kombination zurückgestellt. Lifecycle bleibt vorerst 2.6.1, da minSdk 21 bei neueren AndroidX-Artefakten nicht gesichert ist.
+- ☑ 4.3 Coroutines auf 1.10.2 aktualisiert (`c5b484e2`); diese Linie basiert auf Kotlin 2.1.0 und ist mit dem integrierten KGP 2.2.10 kompatibel. Debug-Build #133 und Coroutines-Build #134 erfolgreich. Coroutines 1.11.0 bleibt bis zu einer passenden stabilen Kotlin/AGP-Kombination zurückgestellt. Lifecycle bleibt vorerst 2.6.1, da minSdk 21 bei neueren AndroidX-Artefakten nicht gesichert ist.
 - ☐ 4.4 Room-Datenbank und Verlauf nach jedem relevanten Update testen.
 - ☐ 4.5 Alte Gradle-Properties, Jetifier und nicht mehr benötigte Konfigurationen erst entfernen, wenn nachweislich entbehrlich.
 
@@ -68,7 +68,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ◐ 5.5 Parser-Migration auf dem Gerät nach Build #113 als unauffällig bestätigt; automatische Parser-Unit-Tests in Commit `8dde20f` durch Debug-Build #122 erfolgreich. Offline-Test steht noch aus.
 
 ### 6. Weitere offene Projektpunkte
-- ◐ F1 Zweites Währungsfeld mit `layout_constraintVertical_bias="0"` oben am verfügbaren Bereich verankert (Commit `3c035372`); Debug-Build #117 erfolgreich, Gerätetest steht aus.
+- ◐ F1 Zweites Währungsfeld mit `layout_constraintVertical_bias="0"` oben am verfügbaren Bereich verankert (Commit `3c035372`); Debug-Build #117 erfolgreich, Gerätetest steht aus. Neue Installationen erhalten jetzt EUR/USD als gültige Standardwährungen statt nicht unterstützter AED/AFN (`b6364dd`).
 - ◐ B6 `app/src/main/assets/initial_exchange_rates.json` enthält einen gültigen Frankfurter-Fallback für Offline-Erststarts; `Data` übernimmt ihn nur bei leerem lokalem Cache. Beim manuellen Release wird dieselbe Datei vor dem Build mit aktuellen API-Daten überschrieben. Debug-Build #136 und Folge-Build #137 prüfen Code/Asset; Release-Pfad bleibt ohne ausdrückliche Freigabe ungetestet.
 - ☑ A9 Debug-Trigger durch den erfolgreichen Debug-CI-Lauf 49673886211 bestätigt.
 - ☑ E1 README-Badges und GitHub-Links auf `Chialya/Calculator-inator` sowie den eigenen F-Droid-Repository-Endpunkt umgestellt.
