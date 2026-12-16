@@ -16,6 +16,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - Build #193: CI erfolgreich und vom Nutzer auf Android 17 getestet; minSdk 36 (Android 16) bestätigt.
 - Build #195: AppCompat 1.8.0 und AndroidX Core 1.19.1 erfolgreich durch CI gebaut.
 - Build #196: Room 2.8.5 erfolgreich durch CI gebaut.
+- Build #197: Lifecycle 2.11.1 erfolgreich durch CI gebaut.
 - Android-17-Gerätetest für Insets, Rechner, Umrechner, Einstellungen und Tastatur erfolgreich.
 - Währungseingabe, Verlauf-Löschung und manuelle Kursaktualisierung erfolgreich getestet.
 - Kursabrufe erfolgen ausschließlich manuell; Offlinekurse bleiben lokal verfügbar.
@@ -25,7 +26,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 ## Modernisierungsfahrplan
 1. Kotlin-Codeprüfung und Regressionstests für Übersetzung und Auswertung der Rechenlogik.
 2. Room-Datenbank und Verlauf abschließend prüfen. (Codeprüfung und Gerätetest abgeschlossen; DAO-Tests folgen in Schritt 5.)
-3. Bibliothekskompatibilität für Android 16/17 prüfen; keine Rücksicht auf ältere Android-Versionen. AppCompat 1.8.0, Core 1.19.1 und Room 2.8.5 sind aktualisiert und per CI bestätigt. Lifecycle 2.11.1 ist der nächste isolierte Update-Schritt.
+3. Bibliothekskompatibilität für Android 16/17 prüfen; keine Rücksicht auf ältere Android-Versionen. AppCompat 1.8.0, Core 1.19.1, Room 2.8.5 und Lifecycle 2.11.1 sind aktualisiert und per CI bestätigt. Coroutines 1.10.2 bleibt wegen Kotlin 2.2.10; Preference 1.2.1 und ConstraintLayout 2.2.2 sind jeweils stabil aktuell. Material Components 1.13.0 bleibt vorerst unverändert, um die bestätigte Oberfläche nicht unnötig zu verändern.
 4. Lizenz- und F-Droid-Verträglichkeit aller Laufzeitabhängigkeiten prüfen.
 5. Unit-Tests, Lint und Offlinebetrieb vervollständigen.
 6. Release-Pfad und mitgelieferte Wechselkurse abschließend prüfen.
