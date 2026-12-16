@@ -221,6 +221,7 @@ class CalculatorFragment : Fragment() {
         )
 
         // Apply the persisted calculator palette without changing the app-wide theme.
+        // MaterialButton is cast only for its optional icon-tint API.
         applyCalculatorDesign()
 
         // Don't show keyboard on focus/click
