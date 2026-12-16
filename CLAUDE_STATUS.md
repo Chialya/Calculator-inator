@@ -36,8 +36,8 @@ Branch: main
 ## Aktuell
 - Android-SDK-Cache in der Debug-/Release-CI ergänzt: nur die benötigte API-37-Preview-Plattform und Build-Tools 36.0.0 sowie Platform-Tools/Lizenzen werden gezielt verwaltet; SDK-Installation nur bei Cache-Miss. Cache-Pfade sind auf die benötigten SDK-Pakete begrenzt.
 - Gradle-Cache war bereits aktiv und bleibt bestehen.
-- F-Droid-Workflow cached Android Build-Tools 36.0.0; Platform-Tools werden vom Setup-Action bereitgestellt. Build 34 scheiterte nach erfolgreicher fdroidserver-Installation, weil `aapt` nicht im PATH lag; der Pfad wird jetzt explizit ergänzt. Build 36/37 zeigten zusätzlich, dass `setup-android` ohne explizite Paketliste das veraltete SDK-Paket `tools` anfordert. Korrektur: nur `platform-tools` explizit anfordern; Build 38 prüft diese Fassung.
-- F-Droid-APK-Analysecache (`fdroid/tmp`) war bereits vorhanden und bleibt bestehen. fdroidserver selbst wird auf frischen GitHub-Runnern weiterhin installiert; persistente Runner/Container würden dafür unverhältnismäßig mehr Wartung bedeuten.
+- F-Droid-Workflow cached Android Build-Tools 36.0.0; Platform-Tools werden vom Setup-Action bereitgestellt. Build 34 scheiterte nach erfolgreicher fdroidserver-Installation, weil `aapt` nicht im PATH lag; der Pfad wird jetzt explizit ergänzt. Build 36/37 zeigten zusätzlich, dass `setup-android` ohne explizite Paketliste das veraltete SDK-Paket `tools` anfordert. Korrektur: nur `platform-tools` explizit anfordern. Build 38 erfolgreich: SDK-Setup, Build-Tools-Cache, fdroidserver-Installation, APK-Prüfung, Indexerstellung und Veröffentlichung auf `gh-pages` abgeschlossen.
+- F-Droid-APK-Analysecache (`fdroid/tmp`) war bereits vorhanden und bleibt bestehen. Build-Tools-Cache wurde in Build 38 erfolgreich angelegt. fdroidserver selbst wird auf frischen GitHub-Runnern weiterhin installiert; persistente Runner/Container würden dafür unverhältnismäßig mehr Wartung bedeuten.
 - Plattformbasis: minSdk 36 (Android 16), targetSdk 37 (Android 17).
 - JDK 21 für Gradle/CI und Robolectric; Java-Quell-/Bytecodeziel bleibt 17.
 - CrashLogHandler schreibt nur noch über MediaStore.Downloads.
@@ -50,9 +50,9 @@ Branch: main
 - Release-Pfad: Build #218/#219 bestätigen die Workflow-Korrektur. Build #220 scheiterte bei R8 an der optionalen EvalEx-Metadatenklasse `lombok.Generated`; es wurde keine APK erstellt und nichts veröffentlicht. Die gezielte ProGuard-Korrektur ist vorbereitet und benötigt einen neuen Debug-CI-Lauf.
 
 ## Nächster Schritt
-- CI-Lauf für den korrigierten F-Droid-Workflow prüfen (Build-Tools-Cache und aapt-PATH).
+- Beim nächsten F-Droid-Lauf prüfen, dass der Build-Tools-Cache wiederhergestellt wird (Cache-Hit).
 - Android-SDK-Cache beim nächsten gezielten Calculator-Build auf Cache-Hit kontrollieren.
-- Danach den offenen Release-Pfad separat weiterprüfen.
+- Den offenen Release-Pfad separat weiterprüfen.
 
 ## Regeln
 - minSdk 36 (Android 16) beibehalten.
