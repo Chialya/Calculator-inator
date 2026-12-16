@@ -47,3 +47,4 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen und Prüfergebnisse, ohne CI/
 
 ## PreferenceRepository
 - Singleton-Initialisierung ist ebenfalls mit `@Volatile`, Double-Checked Locking und `applicationContext` abgesichert (Commit `b6364dd`). Neue Installationen erhalten EUR und USD als Standardwährungen, da Frankfurter v1 diese beiden Kurse liefert; die alten Defaults AED/AFN waren im aktuellen Frankfurter-Datensatz nicht enthalten.
+- `CurrencyFragment.selectSavedCurrency()` prüft, ob gespeicherte Währungscodes noch im aktuellen Frankfurter-Datensatz vorhanden sind. Fehlende/alte Codes wie AED/AFN werden für die Spinner-Anzeige auf EUR bzw. USD zurückgeführt (Commit `f859270`).
