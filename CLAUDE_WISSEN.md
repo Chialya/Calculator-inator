@@ -7,6 +7,10 @@
 - Währungsdaten liegen lokal in SharedPreferences; Frankfurter v1 wird nur manuell aufgerufen.
 - Ausschließlich _updated_at dokumentiert einen erfolgreichen manuellen Kursabruf; das Offline-Asset-Datum zählt nicht.
 
+## Schriftart
+- Manrope wird lokal als variable TTF eingebunden; Lizenz SIL Open Font License 1.1, Lizenzdatei unter `licenses/Manrope-OFL.txt`.
+- Kein Google-Play-Services-Fontanbieter und keine Font-Provider-Zertifikate.
+
 ## Crash-Protokoll
 - App.onCreate() installiert CrashLogHandler als Thread.UncaughtExceptionHandler.
 - Bei unbehandeltem Absturz wird ein einzelner Bericht geschrieben; danach wird Androids vorheriger Handler aufgerufen.
