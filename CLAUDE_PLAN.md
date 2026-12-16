@@ -25,7 +25,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 ## Bestandsaufnahme
 - Repository-Baum enthält **40 Kotlin-Dateien und keine Java-Quelldateien**. Eine Java-zu-Kotlin-Massenmigration ist daher nicht erforderlich.
 - Ausgangsbasis vor der Modernisierung: AGP 8.0.1, Gradle 8.0, Kotlin 1.8.21, KSP 1.8.21-1.0.11 und Java-/JVM-Ziel 11.
-- Bibliotheksupdates: Core 1.17.0, AppCompat 1.7.1 und Preference KTX 1.2.1 sind umgesetzt und erfolgreich gebaut (Core #97, AppCompat #99, Preference #100). Weiterhin offen sind u. a. ConstraintLayout 2.1.4, Lifecycle 2.6.1, Coroutines 1.7.0, Material 1.9.0 und Retrofit 2.9.0.
+- Bibliotheksupdates: Core 1.17.0, AppCompat 1.7.1 und Preference KTX 1.2.1 sind umgesetzt und erfolgreich gebaut (Core #97, AppCompat #99, Preference #100). Weiterhin offen sind u. a. ConstraintLayout 2.1.4, Lifecycle 2.6.1, Coroutines 1.7.0, Material 1.13.0 (Update Build #102 wegen entfernten `MaterialR.attr.colorError` zunächst fehlgeschlagen; Referenz durch app-eigenes Theme-Attribut ersetzt, erneuter Build ausstehend) und Retrofit 2.9.0.
 - CI verwendet JDK 17. Debug-Builds werden über die exakte Commit-Zeile ausgelöst; Releases ausschließlich manuell über „Run workflow“.
 
 ## Modernisierungsplan
