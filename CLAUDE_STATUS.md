@@ -29,8 +29,9 @@ HEAD: ea470702c658912ebf534eb899f3f99b5f3c662d
 - SIL-OFL-1.1-Lizenz liegt im Repository und wird zusätzlich aus `app/src/main/assets/licenses/` in der APK ausgeliefert.
 - Direkte Laufzeitabhängigkeiten wurden auf FOSS-Lizenzen geprüft; keine proprietäre Bibliothek in den Gradle-Laufzeitabhängigkeiten gefunden.
 - JUnit 4.13.2 (EPL-1.0) ist ausschließlich testImplementation und nicht Teil der Laufzeit.
-- Transitive Bibliotheken und alle Bild-/Flag-Ressourcen benötigen noch eine abschließende Lizenzprüfung.
-- Room-DAO-Unit-Tests fehlen noch.
+- Länderflaggen und App-Vektorgrafiken stammen aus dem GPL-3.0-lizenzierten Upstream-Projekt; kein separates Flaggenpaket eingebunden.
+- Transitive Laufzeitabhängigkeiten benötigen noch eine abschließende Lizenzprüfung.
+- Room-DAO-Tests werden mit Robolectric 4.18.1 und AndroidX Arch Core Testing ergänzt; CI-Ausführung steht aus.
 
 ## Regeln
 - minSdk 36 (Android 16) beibehalten.

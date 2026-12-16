@@ -79,6 +79,10 @@ android {
         }
     }
 
+    testOptions {
+        unitTests.includeAndroidResources = true
+    }
+
     lint {
         warning 'MissingTranslation'
     }
@@ -117,4 +121,6 @@ dependencies {
 
     // Unit tests for expression conversion and evaluation
     testImplementation 'junit:junit:4.13.2'
+    testImplementation 'androidx.arch.core:core-testing:2.2.0'
+    testImplementation 'org.robolectric:robolectric:4.18.1'
 }
