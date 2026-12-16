@@ -35,3 +35,11 @@ DSK-Schlüssel über Secrets, Alias `synocourier` – derselbe gemeinsame Schlü
 - `publish-release`-Job veröffentlicht die signierte Release-APK als GitHub-Release in `Chialya/Calculator-inator` **und**, über das Secret `FDROID_REPO_TOKEN`, im gemeinsamen Repo `Chialya/FDroid-Repository` (wie bei Shade/Synocourier), und stößt dort per `repository_dispatch` (`event_type=calculator-inator-apk-ready`) die Aktualisierung des F-Droid-Index an.
 - F-Droid-Metadaten liegen in `FDroid-Repository/fdroid/metadata/de.dasuku.calculator_inator.yml`.
 - `CurrentVersion`/`CurrentVersionCode` wurden früher nie auf `main` zurückgeschrieben (Fix: Commit `d6b444d` in `FDroid-Repository`, betraf auch Shade/Synocourier, gemeinsamer Workflow deckt alle drei ab); Bestätigung steht beim jeweils nächsten echten Release jeder App noch aus.
+
+
+## Wiederverwendung des Android-SDK
+- GitHub-Runner bleiben fluechtig; installierte Pakete werden nach einem Job nicht behalten.
+- Der Workflow cached deshalb die installierten SDK-Verzeichnisse (Plattformen, Build-Tools, Platform-Tools und Lizenzen) mit `actions/cache@v4`.
+- Cache-Schluessel ist an Ubuntu, Android-37-Preview und Build-Tools 36 gebunden. Nur bei Cache-Miss werden SDK-Pakete und Lizenzen erneut geladen.
+- Der vorhandene Gradle-Cache aus `setup-java@v6` bleibt unveraendert aktiv.
+- Nach Aenderungen an SDK-Versionen/Komponenten den Cache-Schluessel erhoehen.
