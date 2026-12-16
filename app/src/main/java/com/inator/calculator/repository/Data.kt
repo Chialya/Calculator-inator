@@ -19,15 +19,13 @@ import java.util.*
 class Data(context: Context) {
 
     companion object {
+        @Volatile
         private var instance: Data? = null
 
         fun getInstance(context: Context): Data {
-            if (instance == null) {
-                synchronized(Data::class) {
-                    instance = Data(context)
-                }
+            return instance ?: synchronized(Data::class) {
+                instance ?: Data(context.applicationContext).also { instance = it }
             }
-            return instance!!
         }
     }
 
