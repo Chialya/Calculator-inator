@@ -53,7 +53,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ 3.5 Debug-Build für `compileSdk 37` und `targetSdk 37` erfolgreich; Installation auf Android 17 bestätigt.
 
 ### 4. Kotlin und Architektur
-- ◐ 4.1 Kotlin-Codeprüfung begonnen; erster gefundener Fehler (Widget-Rücktaste bei leerer Eingabe) mit Commit `c214ccfa` abgesichert. Weitere Prüfung folgt.
+- ◐ 4.1 Kotlin-Codeprüfung läuft. Widget-Rücktaste abgesichert (`c214ccfa`); Parser-Unit-Tests ergänzt (`8dde20f`), CI-Auswertung folgt.
 - ☐ 4.2 Nur dort modernisieren, wo es Stabilität, Wartbarkeit oder Android-Kompatibilität verbessert; keine pauschale Neuschreibung.
 - ☐ 4.3 Coroutines, Lifecycle, Room/KSP und Netzwerkzugriff auf zueinander passende stabile Versionen aktualisieren. Coroutines-Update benötigt zunächst eine kompatible Kotlin/AGP-Entscheidung.
 - ☐ 4.4 Room-Datenbank und Verlauf nach jedem relevanten Update testen.
@@ -64,13 +64,13 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ◐ 5.2 Material 1.13.0 (#105/#106), Retrofit/Gson 3.0.0 (#107), ConstraintLayout 2.2.2 (#109) und EvalEx 3.8.0 (#112) sind erfolgreich gebaut. mXparser wurde entfernt. Room 2.7.2 bleibt wegen `minSdk 21` zunächst bestehen. Lifecycle und Coroutines weiter auf minSdk-/Toolchain-Kompatibilität prüfen.
 - ◐ 5.3 Lizenz-/F-Droid-Verträglichkeit prüfen: mXparser wurde durch EvalEx 3.8.0 (Apache-2.0) ersetzt. Die übrigen direkten und transitiven Abhängigkeiten sowie deren Lizenzhinweise bleiben zu prüfen.
 - ☐ 5.4 Unit-Tests, Lint, Debug- und Release-Build erfolgreich durchlaufen lassen.
-- ☑ 5.5 Parser-Migration auf dem Gerät nach Build #113 als unauffällig bestätigt. Offline-Test steht noch aus; erst danach einen neuen Release erstellen.
+- ◐ 5.5 Parser-Migration auf dem Gerät nach Build #113 als unauffällig bestätigt; automatische Parser-Unit-Tests in Commit `8dde20f` ergänzt. CI-Auswertung und Offline-Test stehen noch aus.
 
 ### 6. Weitere offene Projektpunkte
 - ◐ F1 Zweites Währungsfeld mit `layout_constraintVertical_bias="0"` oben am verfügbaren Bereich verankert (Commit `3c035372`). Debug-Build und Gerätetest stehen aus.
 - ☐ B6 Möglichst aktuelle Wechselkurse bereits beim Release-Build als Asset mitliefern und beim ersten Start lokal übernehmen.
 - ☑ A9 Debug-Trigger durch den erfolgreichen Debug-CI-Lauf 49673886211 bestätigt.
-- ☐ E1 README-Badges und Links vom Original auf das eigene Repository umstellen.
+- ☑ E1 README-Badges und GitHub-Links auf `Chialya/Calculator-inator` sowie den eigenen F-Droid-Repository-Endpunkt umgestellt.
 
 ## Vorgehen
 - Jeder technische Schritt bleibt klein und erhält einen eigenen Commit.
