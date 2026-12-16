@@ -11,7 +11,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - Wechselkursabrufe sind ausschließlich manuell; Offlinekurse bleiben lokal verfügbar.
 - Android-17-Gerätetest für Insets, Rechner, Umrechner, Einstellungen und Tastatur war erfolgreich.
 - Währungseingabe und Verlauf-Löschverhalten sind vom Nutzer erfolgreich getestet.
-- Die Fußzeilenänderungen im Währungsrechner verursachen in Build #181 und erneut in #184 einen Startabsturz; #183 konnte nicht kompilieren. Die Laufzeitursache ist noch nicht belegt.
+- Der Absturz in Build #186 ist geklärt: `rateInfoErrorColor` fehlte im Night-Theme. Die Korrektur ergänzt das Attribut dort analog zum Day-Theme.
 - App-ID: de.dasuku.calculator_inator; Namespace: com.inator.calculator.
 
 ## Laufende Arbeiten
