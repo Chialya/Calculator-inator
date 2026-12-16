@@ -109,6 +109,8 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
         }
 
         setUpViews()
+        // Fußzeile nach dem vollständigen View-Aufbau erneut setzen, auch bei Erstinstallation ohne Cache.
+        updateRateInfo()
     }
 
     private fun selectSavedCurrency(

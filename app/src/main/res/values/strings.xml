@@ -48,10 +48,10 @@
     <string name="undo">UNDO</string>
     <string name="removed">Removed</string>
     <string name="rate_footer">Frankfurter (frankfurter.dev)\nLetzte Aktualisierung:\n%1$s</string>
-    <string name="rate_update_unknown">Noch keine Aktualisierung gespeichert</string>
+    <string name="rate_update_unknown">Noch nicht aktualisiert</string>
     <string name="rate_update_time_unknown">Uhrzeit nicht gespeichert</string>
     <string name="rate_update_action">Aktualisieren</string>
-    <string name="rate_updating">Aktualisierung läuft …</string>
+    <string name="rate_updating">Läuft …</string>
     <string name="rate_update_success">Wechselkurse erfolgreich aktualisiert.</string>
     <string name="rate_update_failed">Aktualisierung fehlgeschlagen. Gespeicherte Kurse bleiben erhalten.</string>
     <string-array name="units">
