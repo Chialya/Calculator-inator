@@ -17,6 +17,7 @@ Ergänzung zu `CLAUDE.md` (Index). Feste Rahmenbedingungen und getroffene Entsch
 - **Stehender Auftrag (15.12.2026, Nutzer):** Eindeutig als Fehler erkannte Probleme (Tippfehler, tote Links, Werte die nachweislich nicht stimmen, totes/wirkungsloses Code) werden generell direkt bereinigt, auch wenn sie außerhalb des gerade besprochenen Repos liegen (z. B. Shade/Synocourier) und auch ohne expliziten Einzelauftrag – solange es sich um ein klar erkennbares, eindeutiges Versehen handelt und nicht um eine Geschmacks- oder Architekturfrage. Bei Unsicherheit, ob etwas wirklich eindeutig falsch ist, trotzdem erst nachfragen.
 
 ## Entscheidungen
+- **Build-/Test-JDK:** JDK 21 für Gradle/CI und Robolectric-Tests (Robolectric 4.18.1 benötigt JDK 21 für Android API 36/37). Java-Quell- und Bytecodeziel bleibt Java 17; Android-Plattform bleibt minSdk 36 / targetSdk 37.
 - Kursdienst: **Frankfurter v1** (`api.frankfurter.dev/v1/latest`, ohne Schlüssel, kostenlos, Open Source). v1 statt v2 gewählt, weil v1 fast dasselbe Antwortformat wie bisher liefert und daher kaum Codeänderungen braucht; laut Doku „deprecated zugunsten v2“, bleibt aber unbegrenzt verfügbar.
 - Offline-Betrieb: Kurse werden lokal in SharedPreferences gespeichert und beim Start/Refresh weiterverwendet, auch wenn ein Abruf fehlschlägt.
 - Quellenhinweis: kleiner Text unter dem Ergebnisfeld, normal „Rates: Frankfurter · updated <Datum>“, bei fehlgeschlagenem Abruf rot „No connection – showing last known rates from <Datum>“.

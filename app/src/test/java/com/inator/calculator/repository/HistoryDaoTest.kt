@@ -17,9 +17,8 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-// Robolectric 4.18.1 unterstützt API 35; dies ist nur die JVM-Testlaufzeit,
-// nicht die Android-Mindestversion der App (minSdk bleibt 36).
-@Config(sdk = [35])
+// Robolectric 4.18.1 unterstützt Android 17 (API 37) mit Java 21.
+@Config(sdk = [37])
 class HistoryDaoTest {
 
     @get:Rule

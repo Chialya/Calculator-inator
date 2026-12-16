@@ -30,7 +30,7 @@ Branch: main
 - JUnit 4.13.2 (EPL-1.0) ist ausschließlich testImplementation und nicht Teil der Laufzeit.
 - Länderflaggen und App-Vektorgrafiken stammen aus dem GPL-3.0-lizenzierten Upstream-Projekt; kein separates Flaggenpaket eingebunden.
 - Transitive Laufzeitabhängigkeiten benötigen noch eine abschließende Lizenzprüfung.
-- Room-DAO-Tests mit Robolectric 4.18.1 und AndroidX Arch Core Testing ergänzt. Builds #204 (SDK 37) und #205 (SDK 36) scheiterten beim Robolectric-Start; beide SDKs werden von dieser Robolectric-Version nicht initialisiert. Testlauf daher auf SDK 35 als reine JVM-Testlaufzeit umgestellt. App-Plattform bleibt minSdk 36 / targetSdk 37; CI-Prüfung ausstehend.
+- Room-DAO-Tests mit Robolectric 4.18.1 und AndroidX Arch Core Testing ergänzt. Builds #204 (SDK 37) und #205 (SDK 36) scheiterten, weil CI/Java-Toolchain JDK 17 verwendete. Robolectric 4.18.1 benötigt für API 36/37 JDK 21. CI und Java-Toolchain auf JDK 21 umgestellt; Tests laufen wieder auf API 37. Java-Quell-/Bytecodeziel bleibt 17; App-Plattform minSdk 36 / targetSdk 37. CI-Prüfung ausstehend.
 
 ## Regeln
 - minSdk 36 (Android 16) beibehalten.
