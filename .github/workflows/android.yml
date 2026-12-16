@@ -94,6 +94,9 @@ jobs:
       shell: bash
       run: |
         set -eu
+        # sdkmanager beendet die Eingabe nach den Lizenzabfragen; das beendete
+        # yes erzeugt dabei SIGPIPE. Nur fuer diese Eingabepipelines pipefail abschalten.
+        set +o pipefail
         SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
         yes | "$SDKMANAGER" --licenses
         # Android 17 (API 37) wird aktuell im Preview-Kanal ausgeliefert.
