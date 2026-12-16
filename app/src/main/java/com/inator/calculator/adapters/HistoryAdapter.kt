@@ -114,12 +114,15 @@ class HistoryAdapter(
         View.OnClickListener, SwipeItemTouchHelper.TouchViewHolder {
 
         override fun onClick(v: View?) {
+            val position = bindingAdapterPosition
+            if (position == RecyclerView.NO_POSITION) return
+
             if (v == binding.viewUndoSwipe.buttonUndo) {
-                swippableHistoryItems[adapterPosition].swiped = false
-                swippableHistoryItemsSwiped.remove(swippableHistoryItems[adapterPosition])
-                notifyItemChanged(adapterPosition)
+                swippableHistoryItems[position].swiped = false
+                swippableHistoryItemsSwiped.remove(swippableHistoryItems[position])
+                notifyItemChanged(position)
             } else {
-                listener.onItemClicked(swippableHistoryItems[adapterPosition].history)
+                listener.onItemClicked(swippableHistoryItems[position].history)
             }
         }
 

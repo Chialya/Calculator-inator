@@ -53,3 +53,7 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen und Prüfergebnisse, ohne CI/
 
 ## ConverterRepository
 - `ConverterRepository` verwendet eine `@Volatile`-Singleton-Referenz mit Double-Checked Locking und speichert nur `applicationContext.resources`, keine Activity-Referenz. So wird die Initialisierung bei parallelen Zugriffen abgesichert.
+
+
+## RecyclerView / Verlauf
+- `HistoryAdapter.ContentViewHolder` verwendet `bindingAdapterPosition` statt des veralteten `adapterPosition` und ignoriert Klicks bei `RecyclerView.NO_POSITION` (Modernisierungsschritt 4.1, Build #160 ausstehend).
