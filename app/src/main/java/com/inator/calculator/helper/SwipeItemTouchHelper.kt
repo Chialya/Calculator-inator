@@ -22,9 +22,8 @@ class SwipeItemTouchHelper(adapter: SwipeHelperAdapter) :
         viewHolder: RecyclerView.ViewHolder
     ): Int {
         return if (viewHolder is HistoryAdapter.ContentViewHolder) {
-            val dragFlags = ItemTouchHelper.UP or ItemTouchHelper.DOWN
             val swipeFlags = ItemTouchHelper.START
-            makeMovementFlags(dragFlags, swipeFlags)
+            makeMovementFlags(0, swipeFlags)
         } else {
             makeMovementFlags(0, 0)
         }
@@ -36,7 +35,7 @@ class SwipeItemTouchHelper(adapter: SwipeHelperAdapter) :
         source: RecyclerView.ViewHolder,
         target: RecyclerView.ViewHolder
     ): Boolean {
-        return source.itemViewType == target.itemViewType
+        return false
     }
 
     override fun getSwipeDirs(

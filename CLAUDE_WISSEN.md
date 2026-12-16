@@ -66,6 +66,9 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen und Prüfergebnisse, ohne CI/
 - `CalculatorInputViewModel` verwendet für neue Verlaufseinträge direkt ein `HistoryRepository` und startet den Insert im eigenen `viewModelScope` auf `Dispatchers.IO`. Es erzeugt kein zweites, manuell verwaltetes `HistoryViewModel` mehr. Dadurch bleibt die Coroutine-Lifecycle-Verantwortung beim tatsächlich durch den ViewModelProvider verwalteten ViewModel (Debug-Build #168 erfolgreich und vom Nutzer bestätigt).
 
 
+## Verlauf – Swipe-Verhalten
+- `SwipeItemTouchHelper` erlaubt ausschließlich den implementierten horizontalen Swipe (`START`). Drag-and-drop war zuvor über `UP`/`DOWN` freigeschaltet, `onMove()` änderte aber die Adapterliste nicht. Nicht implementiertes Verschieben ist daher deaktiviert; `onMove()` meldet keine erfolgreiche Bewegung mehr.
+
 ## Activity-Menü
 - `MainActivity.onCreateOptionsMenu()` gibt nach dem Inflaten des Menüs `true` zurück.
 - `onOptionsItemSelected()` gibt für die beiden tatsächlich behandelten Menüaktionen explizit `true` zurück und delegiert unbekannte IDs an `super`. Damit wird die Menüaktion korrekt als verarbeitet markiert.
