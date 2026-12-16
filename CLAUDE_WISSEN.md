@@ -54,8 +54,8 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen und Prüfergebnisse, ohne CI/
 ## Wechselkurs-Aktualisierung (manuell)
 - Es gibt keinerlei automatische Netzwerkabrufe. Aktualisierung ausschließlich über den klickbaren Fußzeilentext „Aktualisieren“.
 - `Data.saveExchangeRates()` speichert bei erfolgreichem API-Abruf zusätzlich `_updated_at` (Unix-Millisekunden); Fehler verändern den Zeitstempel nicht. Der Asset-Fallback setzt keinen Abrufzeitpunkt.
-- Die Fußzeile zeigt Anbieter und Datum/Uhrzeit des letzten erfolgreichen Abrufs. Ab 24 Stunden wird der Zeitstempel rot markiert, ohne Abruf auszulösen.
-- Während des Abrufs werden „Läuft …“ und ein Fortschrittsbalken angezeigt; Erfolg/Fehler wird per Snackbar bestätigt. `updateRateInfo()` wird nach dem View-Aufbau zusätzlich aufgerufen, damit die Fußzeile auch bei einer Neuinstallation ohne gespeicherten Abrufzeitpunkt erscheint.
+- Die Fußzeile zeigt Anbieter und Datum/Uhrzeit des letzten erfolgreichen Abrufs. Anbieter und Beschriftung sind statische XML-TextViews; der Datums-TextView enthält bereits im Layout den roten Erststart-Hinweis „Noch nicht aktualisiert“. Kotlin aktualisiert nur den Datumswert und dessen Farbe. Ab 24 Stunden wird der Zeitstempel rot markiert, ohne Abruf auszulösen.
+- Während des Abrufs werden „Läuft …“ und ein Fortschrittsbalken angezeigt; Erfolg/Fehler wird per Snackbar bestätigt. Der Erststart-Hinweis ist im XML vorinitialisiert und hängt nicht von einem Aufruf von `updateRateInfo()` ab.
 
 ## ConverterRepository
 - `ConverterRepository` verwendet eine `@Volatile`-Singleton-Referenz mit Double-Checked Locking und speichert nur `applicationContext.resources`, keine Activity-Referenz. So wird die Initialisierung bei parallelen Zugriffen abgesichert.

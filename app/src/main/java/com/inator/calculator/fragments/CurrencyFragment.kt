@@ -152,7 +152,8 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
             ).format(Date(it))
             if (hasExactUpdateTime) date else date + getString(R.string.rate_update_time_unknown)
         } ?: getString(R.string.rate_update_unknown)
-        binding.rateInfo.text = getString(R.string.rate_footer, dateText)
+        // Anbieter und Hinweistext stehen statisch im Layout. Hier wird nur das Datum aktualisiert.
+        binding.rateInfo.text = dateText
         val isStale = lastUpdatedAt?.let {
             System.currentTimeMillis() - it >= MILLIS_PER_DAY
         } ?: true

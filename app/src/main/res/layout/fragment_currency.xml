@@ -85,19 +85,38 @@
             android:textSize="36sp" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <TextView
-        android:id="@+id/rateInfo"
+    <LinearLayout
+        android:id="@+id/rateInfoContainer"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
         android:layout_marginEnd="12dp"
         android:layout_marginBottom="20dp"
-        android:text="@string/rate_footer"
-        android:textSize="16sp"
-        android:lineSpacingExtra="2dp"
+        android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/refreshButton"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/rate_provider"
+            android:textSize="16sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/rate_update_label"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/rateInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/rate_update_unknown"
+            android:textColor="?attr/rateInfoErrorColor"
+            android:textSize="16sp" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/refreshButton"
@@ -111,8 +130,8 @@
         android:textColor="?attr/colorPrimary"
         android:textSize="16sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="@+id/rateInfo"
+        app:layout_constraintBottom_toBottomOf="@+id/rateInfoContainer"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/rateInfo" />
+        app:layout_constraintTop_toTopOf="@+id/rateInfoContainer" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

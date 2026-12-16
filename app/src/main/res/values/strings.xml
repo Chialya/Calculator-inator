@@ -47,7 +47,8 @@
     <string name="cancel">Cancel</string>
     <string name="undo">UNDO</string>
     <string name="removed">Removed</string>
-    <string name="rate_footer">Frankfurter (frankfurter.dev)\nLetzte Aktualisierung:\n%1$s</string>
+    <string name="rate_provider">Frankfurter (frankfurter.dev)</string>
+    <string name="rate_update_label">Letzte Aktualisierung:</string>
     <string name="rate_update_unknown">Noch nicht aktualisiert</string>
     <string name="rate_update_time_unknown">Uhrzeit nicht gespeichert</string>
     <string name="rate_update_action">Aktualisieren</string>
