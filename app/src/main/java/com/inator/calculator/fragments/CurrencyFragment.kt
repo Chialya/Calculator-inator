@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.text.method.DigitsKeyListener
 import android.view.View
 import android.view.animation.AnimationUtils
 import android.widget.AdapterView
@@ -148,6 +149,12 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
 
 
     private fun setUpViews() {
+        // numberDecimal allein erlaubt auf Android kein Komma als manuell eingegebenes Zeichen.
+        // Der explizite Zeichensatz lässt Punkt und Komma durch die Eingabeprüfung.
+        val amountKeyListener = DigitsKeyListener.getInstance("0123456789.,-")
+        binding.input1.keyListener = amountKeyListener
+        binding.input2.keyListener = amountKeyListener
+
         binding.change.setOnClickListener {
             binding.run {
                 val otherSelected = currencySpinner1.selectedItemPosition
