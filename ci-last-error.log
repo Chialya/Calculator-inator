@@ -1,30 +1,76 @@
-Downloading https://services.gradle.org/distributions/gradle-9.9.3-bin.zip
-............10%.............20%.............30%.............40%.............50%.............60%.............70%............80%.............90%.............100%
 
-Welcome to Gradle 9.9.3!
+Welcome to Gradle 9.6.0!
 
 Here are the highlights of this release:
- - Performance improvements for Kotlin DSL compilation
- - Test filtering for non-method JUnit Platform tests
- - Wrapper settings preserved on upgrade
- - Predefined groups in the Problems API
+ - Improved Configuration Cache hit rates
+ - Additional CLI rendering options
+ - Important project hierarchy lookup deprecations
 
-For more details see https://docs.gradle.org/9.9.3/release-notes.html
+For more details see https://docs.gradle.org/9.6.0/release-notes.html
 
 Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :app
+WARNING: The option setting 'android.enableR8.fullMode=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:dataBindingMergeDependencyArtifactsDebug
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:processDebugNavigationResources
+> Task :app:mergeDebugResources
+> Task :app:generateDebugBuildConfig
+> Task :app:parseDebugLocalResources
+> Task :app:javaPreCompileDebug
+> Task :app:dataBindingGenBaseClassesDebug
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:generateDebugRFile
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:checkDebugDuplicateClasses
+> Task :app:desugarDebugFileDependencies
+> Task :app:kspDebugKotlin
+> Task :app:mergeExtDexDebug
+> Task :app:mergeLibDexDebug
+> Task :app:mapDebugSourceSetPaths
+> Task :app:checkDebugAarMetadata
+> Task :app:compileDebugNavigationResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:processDebugManifestForPackage
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:extractProguardFiles
+> Task :app:processDebugResources
+
+> Task :app:compileDebugKotlin FAILED
+e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/fragments/CalculatorFragment.kt:176:81 Unresolved reference 'colorPrimary'.
+e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/fragments/CalculatorFragment.kt:177:83 Unresolved reference 'colorOnPrimary'.
+e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/fragments/CalculatorFragment.kt:188:83 Unresolved reference 'colorOnPrimary'.
+
+[Incubating] Problems report is available at: file:///home/runner/work/Calculator-inator/Calculator-inator/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-A problem occurred configuring root project 'Calculator-inator'.
-> Could not resolve all artifacts for configuration 'classpath'.
-   > Could not find com.android.tools.build:gradle:9.6.0.
-     Searched in the following locations:
-       - https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.6.0/gradle-9.6.0.pom
-       - https://repo.maven.apache.org/maven2/com/android/tools/build/gradle/9.6.0/gradle-9.6.0.pom
-       - https://plugins.gradle.org/m2/com/android/tools/build/gradle/9.6.0/gradle-9.6.0.pom
-     Required by:
-         buildscript of root project 'Calculator-inator'
+Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
@@ -32,9 +78,16 @@ A problem occurred configuring root project 'Calculator-inator'.
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 7s
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 2m 2s
+34 actionable tasks: 34 executed
 
 ---
-Run: https://github.com/Chialya/Calculator-inator/actions/runs/49738729219
-Commit: aad733dd86cc5652cf1752cb7607a3a7f335bebc
-Zeit: 2026-12-16T06:53:40Z
+Run: https://github.com/Chialya/Calculator-inator/actions/runs/49740165944
+Commit: 120b881abd0746aa01ef6ab7621646b59566ef55
+Zeit: 2026-12-16T07:05:19Z
