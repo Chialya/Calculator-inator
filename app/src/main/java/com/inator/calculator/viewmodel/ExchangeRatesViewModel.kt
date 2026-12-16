@@ -11,26 +11,23 @@ import com.inator.calculator.repository.Data
 class ExchangeRatesViewModel(application: Application) : AndroidViewModel(application) {
     private val currencyLiveData: MutableLiveData<Currency> = MutableLiveData<Currency>()
 
-    // true, wenn der letzte Abrufversuch fehlgeschlagen ist (z. B. keine Verbindung).
-    // Dient der UI, um auf veraltete/gecachte Kurse hinzuweisen.
-    private val lastFetchFailed: MutableLiveData<Boolean> = MutableLiveData(false)
+    private val fetchResult: MutableLiveData<Boolean?> = MutableLiveData(null)
 
     fun getExchangeRates(context: Context): LiveData<Currency> {
         currencyLiveData.value = Data.getInstance(context).getExchangeRatesFromPreferences()
         return currencyLiveData
     }
 
-    fun getLastFetchFailed(): LiveData<Boolean> {
-        return lastFetchFailed
-    }
+    fun getFetchResult(): LiveData<Boolean?> = fetchResult
 
     fun isFetching(context: Context): LiveData<Boolean> {
         return Data.getInstance(context).getIsFetching()
     }
 
     fun fetchExchangeRates(context: Context) {
+        fetchResult.value = null
         Data.getInstance(context).fetchExchangeRates { success ->
-            lastFetchFailed.postValue(!success)
+            fetchResult.postValue(success)
             if (success) getExchangeRates(context)
         }
     }

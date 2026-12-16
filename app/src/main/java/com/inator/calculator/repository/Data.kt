@@ -37,14 +37,15 @@ class Data(context: Context) {
 
     private var isFetching: MutableLiveData<Boolean> = MutableLiveData(false)
 
-    private fun saveExchangeRates(currency: Currency) {
+    private fun saveExchangeRates(currency: Currency, fetchedAt: Long? = null) {
         preferenceRates.edit {
             clear()
             putString("_base", currency.base)
             putString(
                 "_date",
-                SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(currency.date!!)
+                SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(currency.date!!)
             )
+            if (fetchedAt != null) putLong("_updated_at", fetchedAt)
             currency.rates?.forEach {
                 putFloat(it.code, it.value)
             }
@@ -107,7 +108,7 @@ class Data(context: Context) {
             override fun onResponse(call: Call<Currency?>, response: Response<Currency?>) {
                 val currency = response.body()
                 if (response.isSuccessful && currency != null) {
-                    saveExchangeRates(currency)
+                    saveExchangeRates(currency, System.currentTimeMillis())
                     isFetching.postValue(false)
                     doOnComplete(true)
                 } else {

@@ -88,13 +88,30 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="4dp"
-        android:textSize="12sp"
-        android:text="@string/rate_source"
-        app:layout_constraintBottom_toTopOf="@+id/refreshButton"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="20dp"
+        android:text="@string/rate_footer"
+        android:textSize="16sp"
+        android:lineSpacingExtra="2dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/refreshButton"
         app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/refreshButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="20dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:text="@string/rate_update_action"
+        android:textColor="?attr/colorPrimary"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@+id/rateInfo"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/rateInfo" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/change"
@@ -109,16 +126,5 @@
         app:layout_constraintEnd_toStartOf="@+id/currencySpinner2"
         app:layout_constraintStart_toEndOf="@+id/currencySpinner1"
         app:layout_constraintTop_toTopOf="@+id/currencySpinner1" />
-
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/refreshButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="20dp"
-        android:contentDescription="@string/refresh"
-        android:src="@drawable/ic_refresh"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

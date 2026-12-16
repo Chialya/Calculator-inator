@@ -11,8 +11,6 @@ import android.view.inputmethod.InputMethodManager
 import android.view.animation.AnimationUtils
 import android.widget.AdapterView
 import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -28,6 +26,7 @@ import com.inator.calculator.viewmodel.ExchangeRatesViewModel
 import java.text.DecimalFormatSymbols
 import java.text.SimpleDateFormat
 import java.util.*
+import com.google.android.material.snackbar.Snackbar
 
 
 class CurrencyFragment : Fragment(R.layout.fragment_currency) {
@@ -37,51 +36,53 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
     private var _binding: FragmentCurrencyBinding? = null
     private val binding get() = _binding!!
 
-    // Datum des zuletzt gespeicherten Kursstands, fuer den Hinweistext bei fehlgeschlagenem Abruf.
-    private var lastKnownRateDate: String? = null
-    private var lastFetchFailed: Boolean = false
+    // Zeitpunkt des letzten erfolgreichen manuellen Abrufs.
+    private var lastUpdatedAt: Long? = null
+    private var hasExactUpdateTime: Boolean = false
+    private var isFetchingRates: Boolean = false
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         _binding = FragmentCurrencyBinding.bind(view)
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.refreshButton) { _, _ ->
-            WindowInsetsCompat.CONSUMED
-        }
         val sharedPrefs = requireContext().getSharedPreferences("Exchange-Rates", Context.MODE_PRIVATE)
-        val todayMillis = Calendar.getInstance().timeInMillis
-        val lastUpdatedDate = sharedPrefs.getString("_date", null)?.let { date ->
-            runCatching {
-                SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).apply {
-                    isLenient = false
-                }.parse(date)?.time
-            }.getOrNull()
-        }
-
-        // Fehlende/ungueltige oder mindestens einen Tag alte Kurse beim Start aktualisieren.
-        if (lastUpdatedDate == null ||
-            lastUpdatedDate > todayMillis ||
-            todayMillis - lastUpdatedDate >= MILLIS_PER_DAY
-        ) {
-            getExchangeRates()
-        }
-
-        exchangeRatesViewModel.isFetching(requireContext())
-            .observe(viewLifecycleOwner) {
-                binding.progressBar.isVisible = it
+        val savedUpdateTime = sharedPrefs.getLong("_updated_at", 0L)
+        hasExactUpdateTime = savedUpdateTime > 0L
+        lastUpdatedAt = savedUpdateTime.takeIf { it > 0L }
+            ?: sharedPrefs.getString("_date", null)?.let { date ->
+                runCatching {
+                    SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).apply {
+                        isLenient = false
+                    }.parse(date)?.time
+                }.getOrNull()
             }
+        updateRateInfo()
 
-        exchangeRatesViewModel.getLastFetchFailed().observe(viewLifecycleOwner) { failed ->
-            lastFetchFailed = failed
-            updateRateInfo()
+        // Netzwerkabrufe erfolgen ausschließlich nach ausdrücklichem Tippen.
+        binding.progressBar.isVisible = false
+        exchangeRatesViewModel.isFetching(requireContext()).observe(viewLifecycleOwner) { fetching ->
+            isFetchingRates = fetching
+            binding.progressBar.isVisible = fetching
+            binding.refreshButton.text = getString(
+                if (fetching) R.string.rate_updating else R.string.rate_update_action
+            )
+            binding.refreshButton.isEnabled = !fetching
+        }
+
+        exchangeRatesViewModel.getFetchResult().observe(viewLifecycleOwner) { success ->
+            if (success == null) return@observe
+            if (success) {
+                lastUpdatedAt = sharedPrefs.getLong("_updated_at", System.currentTimeMillis())
+                hasExactUpdateTime = true
+                updateRateInfo()
+                Snackbar.make(binding.root, R.string.rate_update_success, Snackbar.LENGTH_LONG).show()
+            } else {
+                Snackbar.make(binding.root, R.string.rate_update_failed, Snackbar.LENGTH_LONG).show()
+            }
         }
 
         exchangeRatesViewModel.getExchangeRates(requireContext()).observe(
             viewLifecycleOwner
         ) {
-            if (it?.date != null) {
-                lastKnownRateDate =
-                    SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(it.date)
-            }
             updateRateInfo()
             if (it?.rates != null) {
                 binding.currencySpinner1.adapter = SpinnerAdapter(
@@ -141,20 +142,22 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
         }
     }
 
-    // Zeigt unter dem Ergebnisfeld entweder den Quellenhinweis oder, falls der letzte Abruf
-    // fehlgeschlagen ist (z. B. offline), einen roten Warnhinweis mit dem Stand der gecachten Kurse.
+    // Anbieter und letzter erfolgreicher Abruf stehen dauerhaft in der Fußzeile.
+    // Älter als 24 Stunden wird ausschließlich optisch rot markiert; es gibt keinen Auto-Abruf.
     private fun updateRateInfo() {
-        if (lastFetchFailed) {
-            binding.rateInfo.setTextColor(resolveThemeColor(R.attr.rateInfoErrorColor))
-            binding.rateInfo.text = lastKnownRateDate?.let {
-                getString(R.string.rate_stale_no_connection, it)
-            } ?: getString(R.string.rate_unavailable_no_connection)
-        } else {
-            binding.rateInfo.setTextColor(resolveThemeColor(android.R.attr.textColorSecondary))
-            binding.rateInfo.text = lastKnownRateDate?.let {
-                getString(R.string.rate_source_with_date, it)
-            } ?: getString(R.string.rate_source)
-        }
+        val dateText = lastUpdatedAt?.let {
+            val date = SimpleDateFormat(
+                if (hasExactUpdateTime) "dd.MM.yyyy · HH:mm" else "dd.MM.yyyy · ",
+                Locale.getDefault()
+            ).format(Date(it))
+            if (hasExactUpdateTime) date else date + getString(R.string.rate_update_time_unknown)
+        } ?: getString(R.string.rate_update_unknown)
+        binding.rateInfo.text = getString(R.string.rate_footer, dateText)
+        val isStale = lastUpdatedAt?.let {
+            System.currentTimeMillis() - it >= MILLIS_PER_DAY
+        } ?: false
+        val colorAttr = if (isStale) R.attr.rateInfoErrorColor else android.R.attr.textColorSecondary
+        binding.rateInfo.setTextColor(resolveThemeColor(colorAttr))
     }
 
 
@@ -205,7 +208,7 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
             }
         }
         binding.refreshButton.setOnClickListener {
-            getExchangeRates()
+            if (!isFetchingRates) getExchangeRates()
         }
 
         binding.currencySpinner1.onItemSelectedListener =
@@ -339,6 +342,6 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
     }
 
     companion object {
-        private const val MILLIS_PER_DAY = 86400000
+        private const val MILLIS_PER_DAY = 86_400_000L
     }
 }
