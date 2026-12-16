@@ -1,5 +1,10 @@
 # Calculator-inator – Ziel, Status und Modernisierungsplan
 
+## Stand (17.12.2026, Rechner-Design)
+- Design-Auswahl „Material 3“/„Legacy“ in Einstellungen ergänzt. Sie gilt ausschließlich für die Rechner-Seite; App-Theme, Verlauf, Umrechner und Währungsseite bleiben unverändert.
+- Legacy orientiert sich am Original-Screenshot `fastlane/metadata/android/en-US/images/phoneScreenshots/03.png`: Anzeige dunkel, erweiterter Tastenblock hellblau (5×3), Ziffernblock dunkelgrau mit separater Rechenzeichen-Spalte. Hochformat-Layouts entsprechend angeordnet; Querformat behält seine vorhandene Anordnung.
+- Farbpalette: Anzeige `#1b1b1e`, Ziffernblock `#44474f`, Ziffern `#e0dee2`, Rechenzeichen `#acc7ff`, erweiterter Block `#acc7ff`/`#17427f`. Debug-Build zur Geräteprüfung ausstehend.
+
 ## Ziel
 Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah am bisherigen Calculator-inator.
 - Kotlin als Hauptsprache.
