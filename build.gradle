@@ -4,7 +4,7 @@ buildscript {
         appCompatVersion = '1.7.1'
         coreVersion = '1.17.0'
         constraintLayoutVersion = '2.2.2'
-        coroutinesVersion = '1.7.0'
+        coroutinesVersion = '1.10.2'
         lifecycleVersion = '2.6.1'
         materialVersion = '1.13.0'
         roomVersion = '2.7.2'
