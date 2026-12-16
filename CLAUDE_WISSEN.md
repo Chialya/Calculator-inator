@@ -63,3 +63,10 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen und Prüfergebnisse, ohne CI/
 
 ## Room / Singleton-Initialisierung
 - `AppDatabase.getDatabase()` verwendet `@Volatile` und Double-Checked Locking. Die zweite Prüfung von `INSTANCE` erfolgt innerhalb von `synchronized`, sodass parallele Erstzugriffe nicht nacheinander mehrere Room-Datenbankinstanzen erzeugen (Commit mit Debug-Build #166 ausstehend).
+
+
+## Verlaufspanel / Zurück-Navigation
+- `DraggablePanel` muss `isOpen` in `smoothPanelOpen()` und `smoothPanelClose()` selbst aktualisieren, damit Gesten und Zurück-Navigation denselben Zustand sehen. Ein Zurück-Callback darf sich nach dem ersten Schließen nicht dauerhaft mit `remove()` entfernen.
+- Panel-Animationen werden zentral verwaltet; vor einer neuen Animation wird eine eventuell laufende abgebrochen, damit schnelle Folgeaktionen keine konkurrierenden Animator-Updates erzeugen.
+- Back-Verhalten: offenes Verlaufspanel schließen; andernfalls offenes SlidingPane schließen; wenn beide geschlossen sind, Back an Activity/System delegieren.
+- Gerätetest Build #165: Back klappte den Verlauf ohne sichtbare Animation ein; nach vorherigem Ausfahren per Wischgeste führte ein Griff-Tap das Panel sofort vollständig aus; ein weiteres Back beendete die App. Korrektur in Commit #167, Gerätetest ausstehend.

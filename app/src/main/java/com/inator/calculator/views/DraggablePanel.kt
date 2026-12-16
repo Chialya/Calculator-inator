@@ -28,6 +28,7 @@ class DraggablePanel(context: Context?, attrs: AttributeSet?) : LinearLayout(con
     //From where after Action Up the panel should go i.e. open or close
     private val centerPoint = 0.5f
     private var mPanelSlideListener: PanelSlideListener? = null
+    private var panelAnimator: ValueAnimator? = null
     override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
         if (originalHeight == -1) {
             originalHeight = measuredHeight
@@ -95,30 +96,29 @@ class DraggablePanel(context: Context?, attrs: AttributeSet?) : LinearLayout(con
     }
 
     private fun smoothPanelOpen(duration: Int) {
-        ValueAnimator.ofInt(height, fullHeight).apply {
-            addUpdateListener {
-                layoutParams = ViewGroup.LayoutParams(width, (animatedValue as Int))
-            }
-            this.duration = duration.toLong()
-            interpolator = DecelerateInterpolator()
-            start()
-        }
-
+        isOpen = true
+        animatePanelHeight(fullHeight, duration)
         dragOffset = 1.0f
         dispatchOnPanelOpened(this)
     }
 
     fun smoothPanelClose(duration: Int) {
-        ValueAnimator.ofInt(height, originalHeight).apply {
+        isOpen = false
+        animatePanelHeight(originalHeight, duration)
+        dragOffset = 0.0f
+        dispatchOnPanelClosed(this)
+    }
+
+    private fun animatePanelHeight(targetHeight: Int, duration: Int) {
+        panelAnimator?.cancel()
+        panelAnimator = ValueAnimator.ofInt(height, targetHeight).apply {
             addUpdateListener {
-                layoutParams = ViewGroup.LayoutParams(width, (animatedValue as Int))
+                layoutParams = ViewGroup.LayoutParams(width, animatedValue as Int)
             }
             this.duration = duration.toLong()
             interpolator = DecelerateInterpolator()
             start()
         }
-        dragOffset = 0.0f
-        dispatchOnPanelClosed(this)
     }
 
     fun isOpen(): Boolean {

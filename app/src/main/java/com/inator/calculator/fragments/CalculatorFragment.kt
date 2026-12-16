@@ -62,12 +62,18 @@ class CalculatorFragment : Fragment() {
             setupHistoryPanel()
         }
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, true) {
-            if (binding.draggablePanel.isOpen()) {
-                binding.draggablePanel.smoothPanelClose(300)
-                remove()
-            } else if (binding.slidingPaneLayout.isOpen) {
-                binding.slidingPaneLayout.closePane()
-                remove()
+            when {
+                binding.draggablePanel.isOpen() -> {
+                    binding.draggablePanel.smoothPanelClose(300)
+                }
+                binding.slidingPaneLayout.isOpen -> {
+                    binding.slidingPaneLayout.closePane()
+                }
+                else -> {
+                    isEnabled = false
+                    requireActivity().onBackPressedDispatcher.onBackPressed()
+                    isEnabled = true
+                }
             }
         }
         mainActivity.addMenuProvider(object : MenuProvider {
