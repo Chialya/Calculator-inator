@@ -12,7 +12,7 @@ import android.widget.RemoteViews
 import com.inator.calculator.R
 import com.inator.calculator.repository.toExpression
 import com.inator.calculator.repository.toSimpleString
-import org.mariuszgromada.math.mxparser.Expression
+import com.ezylang.evalex.Expression
 
 class CalcWidget : AppWidgetProvider() {
     private val actions = listOf(
@@ -78,7 +78,7 @@ class CalcWidget : AppWidgetProvider() {
                 }
             } else if (action == "EQUAL") {
                 setAllClear(context, true)
-                val result = input?.let { Expression(it.toExpression()).calculate() }
+                val result = input?.let { Expression(it.toExpression()).evaluate().getNumberValue().toDouble() }
                 result?.toSimpleString()
             } else {
                 setAllClear(context, false)

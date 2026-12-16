@@ -3,7 +3,7 @@ package com.inator.calculator.repository
 import android.content.Context
 import androidx.lifecycle.LiveData
 import com.inator.calculator.R
-import org.mariuszgromada.math.mxparser.Expression
+import com.ezylang.evalex.Expression
 
 class ConverterRepository(context: Context) {
 
@@ -80,6 +80,6 @@ class ConverterRepository(context: Context) {
 private fun String.evaluate(): Double {
     return if (!contains('*') && !contains('/')) toDouble()
     else {
-        Expression(this).calculate()
+        Expression(this).evaluate().getNumberValue().toDouble()
     }
 }
