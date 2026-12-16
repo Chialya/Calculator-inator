@@ -93,8 +93,11 @@ jobs:
     - name: Android-17-SDK installieren
       shell: bash
       run: |
-        set -euo pipefail
-        yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37"
+        set -eu
+        SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+        yes | "$SDKMANAGER" --licenses
+        # Android 17 (API 37) wird aktuell im Preview-Kanal ausgeliefert.
+        yes | "$SDKMANAGER" --channel=3 "platforms;android-37"
 
     # Versionsbezeichnung aus Build-Nummer + Datum/Uhrzeit statt einer statischen Nummer,
     # die mit der des Original-Projekts identisch waere (versionCode 7 / versionName 1.3.0).
