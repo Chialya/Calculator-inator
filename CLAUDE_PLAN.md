@@ -4,7 +4,7 @@
 Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah am bisherigen Calculator-inator.
 - Programmiersprache: Kotlin (bereits vollständig Kotlin; siehe Bestandsaufnahme unten).
 - Zielplattform: mindestens Android 16 (API 36), bevorzugt Android 17 (API 37).
-- `compileSdk` und `targetSdk` werden schrittweise auf 36 und anschließend 37 angehoben.
+- `compileSdk 37` und `targetSdk 37` sind gesetzt und erfolgreich gebaut.
 - `minSdk 21` bleibt zunächst erhalten. Das Ziel Android 16/17 bedeutet ausdrücklich nicht, ältere Android-Versionen aus der Unterstützung zu entfernen.
 - Keine unnötige Neuentwicklung oder Architektur-Umbauten. Bestehende Funktionen, App-ID, Signatur und F-Droid-Veröffentlichung bleiben erhalten.
 
@@ -17,7 +17,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - EUR ist in der Währungsliste vorhanden (Gerätetest bestätigt).
 - Zuletzt erfolgreich gebaut: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4, Room 2.7.2 und `compileSdk 36` (Debug-CI-Lauf 49673886211).
 - Aktuelle Toolchain-Umstellung: AGP 9.5.3, Gradle 9.6.0, integriertes Kotlin (AGP-Standard KGP 2.2.10) und KSP 2.3.15 sind mit dem letzten Debug-CI-Lauf erfolgreich validiert. BuildConfig ist explizit im App-Modul aktiviert.
-- `compileSdk 37` und Android-17-SDK-Installation sind mit Debug-Build #92 (Run-ID `49682299367`, Commit `56dd0cc6`) erfolgreich validiert. `targetSdk 37` wurde mit Commit `d5ae2018` gesetzt; Debug-Build #93 (Run-ID `49682978353`) erfolgreich, vom Nutzer installiert. Android-17-Gerätetest steht noch aus. `minSdk 21` bleibt erhalten. Edge-to-Edge ist implementiert und Debug-CI-Lauf #72 (49677634459) erfolgreich. Statische Prüfung: keine eigenen alten Back-Callbacks und keine festen Orientierungs-/Aspect-Ratio-Vorgaben im Manifest. Geräteprüfung auf Pixel 7 / Android 17 erfolgreich (Insets, alle Bereiche, Tastatur, Einstellungen und Zurück-Geste).
+- `compileSdk 37` und Android-17-SDK-Installation sind mit Debug-Build #92 (Run-ID `49682299367`, Commit `56dd0cc6`) erfolgreich validiert. `targetSdk 37` wurde mit Commit `d5ae2018` gesetzt; Debug-Build #93 (Run-ID `49682978353`) erfolgreich und installiert. Der Nutzer meldet den Android-17-Gerätetest als unauffällig; Rechner, Umrechner, Einstellungen, Tastatur und weitere Funktionen laufen nach bisheriger Prüfung. `minSdk 21` bleibt erhalten. Edge-to-Edge und die statischen Android-17-Prüfungen sind abgeschlossen.
 - Widget-Kontrast: Build #77 zeigt nach Gerätetest weiße Zahlen. Die Tasten-/Displayfarbe wird zusätzlich per `RemoteViews.setTextColor()` gesetzt.
 - Debug-Updateproblem erkannt: CI hatte den DSK-Schlüssel nur für Releases vorbereitet. Debug-APKs nutzten daher pro Runner einen anderen temporären Android-Debug-Schlüssel und waren zwischen CI-Läufen nicht aktualisierbar. Workflow korrigiert: Debug und Release verwenden denselben dauerhaften DSK-Schlüssel. Build #78 muss installiert werden; wegen des Signaturwechsels gegenüber #77 ist dafür einmalig eine Neuinstallation nötig. Danach sollten Debug-Updates direkt funktionieren.
 - Bekannte offene Punkte: F1 Spinner-Position im Währungsumrechner; B6 aktuelle Wechselkurse möglichst im Release-Build mitliefern; E1 README-Badges und Links korrigieren.
@@ -25,7 +25,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 ## Bestandsaufnahme
 - Repository-Baum enthält **40 Kotlin-Dateien und keine Java-Quelldateien**. Eine Java-zu-Kotlin-Massenmigration ist daher nicht erforderlich.
 - Ausgangsbasis vor der Modernisierung: AGP 8.0.1, Gradle 8.0, Kotlin 1.8.21, KSP 1.8.21-1.0.11 und Java-/JVM-Ziel 11.
-- Bibliotheken sind teilweise weiterhin veraltet (u. a. AppCompat 1.6.1, Core 1.10.0, Lifecycle 2.6.1, Coroutines 1.7.0, Material 1.9.0, Retrofit 2.9.0).
+- Bibliotheksupdates: Core 1.17.0, AppCompat 1.7.1 und Preference KTX 1.2.1 sind umgesetzt und erfolgreich gebaut (Core #97, AppCompat #99, Preference #100). Weiterhin offen sind u. a. ConstraintLayout 2.1.4, Lifecycle 2.6.1, Coroutines 1.7.0, Material 1.9.0 und Retrofit 2.9.0.
 - CI verwendet JDK 17. Debug-Builds werden über die exakte Commit-Zeile ausgelöst; Releases ausschließlich manuell über „Run workflow“.
 
 ## Modernisierungsplan
@@ -48,20 +48,20 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 ### 3. Android 17 als bevorzugtes Ziel
 - ☑ 3.1 Stabile AGP-Version mit API-37-Unterstützung ausgewählt: AGP 9.5.3.
 - ☑ 3.2 `compileSdk 37` gesetzt; SDK-Installation, Gradle/KSP-Auflösung und Debug-Build #92 (49682299367) erfolgreich.
-- ◐ 3.3 `targetSdk 37` gesetzt (Commit `d5ae2018`); Debug-Build #93 (Run-ID `49682978353`) erfolgreich und vom Nutzer installiert. Statische Vorprüfung: keine Bluetooth-/RFCOMM-Nutzung, keine Reflection auf `MessageQueue` oder `static final`, kein dynamisches Laden nativer Bibliotheken, keine lokalen Netzwerkzugriffe; Widget verwendet nur Text/Buttons und keine Bitmaps.
-- ◐ 3.4 Android-17-Gerätetest nach Installation ausstehend; gezielt Rechner, Umrechner, Währungsumrechner, Einstellungen, Tastatur, Zurück-Geste und Widget prüfen. Statische Prüfung der targetSdk-Änderungen: kein Bluetooth/RFCOMM, keine MessageQueue-/static-final-Reflection, keine nativen DCL-Bibliotheken, keine LAN-Verbindungen; Widget enthält keine Bitmap-Daten in RemoteViews. Die geänderte Activity-Neustartlogik bei Tastatur-/Navigations-Konfigurationswechseln wird praktisch geprüft.
+- ☑ 3.3 `targetSdk 37` gesetzt (Commit `d5ae2018`); Debug-Build #93 (Run-ID `49682978353`) erfolgreich und installiert. Statische Vorprüfung der Android-17-Verhaltensänderungen abgeschlossen.
+- ☑ 3.4 Android-17-Gerätetest vom Nutzer als unauffällig bestätigt; keine ungewöhnlichen Verhaltensänderungen festgestellt.
 - ☑ 3.5 Debug-Build für `compileSdk 37` und `targetSdk 37` erfolgreich; Installation auf Android 17 bestätigt.
 
 ### 4. Kotlin und Architektur
 - ☐ 4.1 Bestehenden Kotlin-Code auf aktuelle Compiler-Warnungen und veraltete Android-/Kotlin-APIs prüfen.
 - ☐ 4.2 Nur dort modernisieren, wo es Stabilität, Wartbarkeit oder Android-Kompatibilität verbessert; keine pauschale Neuschreibung.
-- ☐ 4.3 Coroutines, Lifecycle, Room/KSP und Netzwerkzugriff auf zueinander passende stabile Versionen aktualisieren.
+- ☐ 4.3 Coroutines, Lifecycle, Room/KSP und Netzwerkzugriff auf zueinander passende stabile Versionen aktualisieren. Coroutines-Update benötigt zunächst eine kompatible Kotlin/AGP-Entscheidung.
 - ☐ 4.4 Room-Datenbank und Verlauf nach jedem relevanten Update testen.
 - ☐ 4.5 Alte Gradle-Properties, Jetifier und nicht mehr benötigte Konfigurationen erst entfernen, wenn nachweislich entbehrlich.
 
 ### 5. Bibliotheken und Abschluss
-- ◐ 5.1 AndroidX Core aktualisiert von 1.10.0 auf 1.17.0 (Commit `945848e3`); bewusst vor der ab September 2026 veröffentlichten 1.19.x-Linie geblieben, da AndroidX seit Juli 2026 für neue Artefakte standardmäßig minSdk 24 vorsieht. Debug-Build ausstehend. AppCompat, ConstraintLayout, Preference und Lifecycle folgen einzeln nach minSdk-Prüfung.
-- ☐ 5.2 Material, Room, Coroutines, Retrofit/Gson und mXparser einzeln aktualisieren und testen.
+- ☑ 5.1 AndroidX Core 1.17.0 (Commit `945848e3`, Debug #97 erfolgreich), AppCompat 1.7.1 (Commit `f0cf862c`, Debug #99 erfolgreich) und Preference KTX 1.2.1 (Commit `98cfafa6`, Debug #100 erfolgreich). Neuere AndroidX-Versionen werden nur übernommen, wenn `minSdk 21` nachweislich unterstützt bleibt.
+- ◐ 5.2 Material, Room, Coroutines, Retrofit/Gson, ConstraintLayout und mXparser einzeln auf stabile Updates prüfen; jede Änderung separat bauen und testen. Room 2.7.2 bleibt wegen `minSdk 21` zunächst bestehen.
 - ☐ 5.3 Lizenz-/F-Droid-Verträglichkeit aller Abhängigkeiten prüfen.
 - ☐ 5.4 Unit-Tests, Lint, Debug- und Release-Build erfolgreich durchlaufen lassen.
 - ☐ 5.5 Abschließender Geräte- und Offline-Test; erst danach neuen Release erstellen.
