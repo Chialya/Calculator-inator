@@ -9,7 +9,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - App-ID, Signatur und F-Droid-Veröffentlichung bleiben erhalten.
 
 ## Stand (16.12.2026, Schriftgewicht-Anpassung)
-- Manrope-Gewichte angepasst: normale Texte 500, Medium-Styles 600, Bold 700. Die variable TTF wird über eine Font-Family-Ressource mit expliziten Weight-/Variation-Mappings angesprochen. Debug-Build zur visuellen Prüfung durch den Nutzer ausstehend.
+- Manrope-Gewichte: normale Texte 500, Medium-Styles 600, Bold 700. Nach Nutzerprüfung wurde festgestellt, dass Android 12+ (values-v31) die Basistheme-Datei überschreibt und weiterhin direkt @font/manrope lud. Auch die v31-Themes verwenden jetzt die Font-Family-Ressource mit expliziten Weight-/Variation-Mappings. Neuer Debug-Build zur visuellen Prüfung ausstehend.
 - Build #188: vom Nutzer auf dem Gerät getestet und als fehlerfrei bestätigt.
 - Build #189: CI erfolgreich; vom Nutzer nicht manuell getestet.
 - Build #190: CI erfolgreich und vom Nutzer getestet; EvalEx-Auswertung durch Regressionstests abgedeckt.
