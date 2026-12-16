@@ -25,7 +25,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 ## Bestandsaufnahme
 - Repository-Baum enthält **40 Kotlin-Dateien und keine Java-Quelldateien**. Eine Java-zu-Kotlin-Massenmigration ist daher nicht erforderlich.
 - Ausgangsbasis vor der Modernisierung: AGP 8.0.1, Gradle 8.0, Kotlin 1.8.21, KSP 1.8.21-1.0.11 und Java-/JVM-Ziel 11.
-- Bibliotheksupdates: Core 1.17.0, AppCompat 1.7.1 und Preference KTX 1.2.1 sind umgesetzt und erfolgreich gebaut (Core #97, AppCompat #99, Preference #100). Weiterhin offen sind u. a. ConstraintLayout 2.1.4, Lifecycle 2.6.1, Coroutines 1.7.0, Material 1.13.0 (Update Build #102 wegen entfernten `MaterialR.attr.colorError` zunächst fehlgeschlagen; Referenz durch app-eigenes Theme-Attribut ersetzt, erneuter Build ausstehend) und Retrofit 2.9.0.
+- Bibliotheksupdates: Core 1.17.0 (#97), AppCompat 1.7.1 (#99), Preference KTX 1.2.1 (#100), Material 1.13.0 (Fehler aus #102 behoben, #105 und #106 erfolgreich) sowie Retrofit 3.0.0 (#107 erfolgreich). `minSdk 21` bleibt unverändert. ConstraintLayout 2.1.4, Lifecycle 2.6.1 und Coroutines 1.7.0 sind noch zu prüfen. mXparser 5.2.1 bleibt vorerst unverändert: Die aktuelle 6.1.2-Version hat eine sicherheitsrelevante Parser-Korrektur, die Dual-Lizenz ist jedoch nicht uneingeschränkt FOSS-/F-Droid-kompatibel und muss vor einem Update bzw. einer Veröffentlichung geklärt werden.
 - CI verwendet JDK 17. Debug-Builds werden über die exakte Commit-Zeile ausgelöst; Releases ausschließlich manuell über „Run workflow“.
 
 ## Modernisierungsplan
@@ -61,8 +61,8 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 
 ### 5. Bibliotheken und Abschluss
 - ☑ 5.1 AndroidX Core 1.17.0 (Commit `945848e3`, Debug #97 erfolgreich), AppCompat 1.7.1 (Commit `f0cf862c`, Debug #99 erfolgreich) und Preference KTX 1.2.1 (Commit `98cfafa6`, Debug #100 erfolgreich). Neuere AndroidX-Versionen werden nur übernommen, wenn `minSdk 21` nachweislich unterstützt bleibt.
-- ◐ 5.2 Material, Room, Coroutines, Retrofit/Gson, ConstraintLayout und mXparser einzeln auf stabile Updates prüfen; jede Änderung separat bauen und testen. Room 2.7.2 bleibt wegen `minSdk 21` zunächst bestehen.
-- ☐ 5.3 Lizenz-/F-Droid-Verträglichkeit aller Abhängigkeiten prüfen.
+- ◐ 5.2 Material 1.13.0 und Retrofit/Gson 3.0.0 sind umgesetzt und erfolgreich gebaut (#105/#106/#107). Room 2.7.2 bleibt wegen `minSdk 21` zunächst bestehen. ConstraintLayout 2.2.2, Lifecycle und Coroutines weiter auf minSdk-/Toolchain-Kompatibilität prüfen. mXparser 6.1.2 enthält einen Security-Fix, wird wegen seiner Dual-Lizenz aber erst nach Klärung der F-Droid-Verträglichkeit übernommen.
+- ◐ 5.3 Lizenz-/F-Droid-Verträglichkeit prüfen: mXparser verwendet eine Dual-Lizenz mit nichtkommerziellen Einschränkungen; diese ist für eine uneingeschränkt freie F-Droid-Veröffentlichung problematisch. Ersatz oder Lizenzklärung vor dem nächsten Release prüfen.
 - ☐ 5.4 Unit-Tests, Lint, Debug- und Release-Build erfolgreich durchlaufen lassen.
 - ☐ 5.5 Abschließender Geräte- und Offline-Test; erst danach neuen Release erstellen.
 
