@@ -18,6 +18,8 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - Zuletzt erfolgreich gebaut: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4, Room 2.7.2 und `compileSdk 36` (Debug-CI-Lauf 49673886211).
 - Aktuelle Toolchain-Umstellung: AGP 9.5.3, Gradle 9.6.0, integriertes Kotlin (AGP-Standard KGP 2.2.10) und KSP 2.3.15 sind mit dem letzten Debug-CI-Lauf erfolgreich validiert. BuildConfig ist explizit im App-Modul aktiviert.
 - `compileSdk 36`, `targetSdk 36` und `minSdk 21`; Edge-to-Edge ist implementiert und Debug-CI-Lauf #72 (49677634459) erfolgreich. Statische Prüfung: keine eigenen alten Back-Callbacks und keine festen Orientierungs-/Aspect-Ratio-Vorgaben im Manifest. Geräteprüfung auf Pixel 7 / Android 17 erfolgreich (Insets, alle Bereiche, Tastatur, Einstellungen und Zurück-Geste).
+- Widget-Kontrast: Build #77 zeigt nach Gerätetest weiße Zahlen. Die Tasten-/Displayfarbe wird zusätzlich per `RemoteViews.setTextColor()` gesetzt.
+- Debug-Updateproblem erkannt: CI hatte den DSK-Schlüssel nur für Releases vorbereitet. Debug-APKs nutzten daher pro Runner einen anderen temporären Android-Debug-Schlüssel und waren zwischen CI-Läufen nicht aktualisierbar. Workflow korrigiert: Debug und Release verwenden denselben dauerhaften DSK-Schlüssel. Build #78 muss installiert werden; wegen des Signaturwechsels gegenüber #77 ist dafür einmalig eine Neuinstallation nötig. Danach sollten Debug-Updates direkt funktionieren.
 - Bekannte offene Punkte: F1 Spinner-Position im Währungsumrechner; B6 aktuelle Wechselkurse möglichst im Release-Build mitliefern; E1 README-Badges und Links korrigieren.
 
 ## Bestandsaufnahme
