@@ -17,7 +17,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - EUR ist in der Währungsliste vorhanden (Gerätetest bestätigt).
 - Zuletzt erfolgreich gebaut: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4, Room 2.7.2 und `compileSdk 36` (Debug-CI-Lauf 49673886211).
 - Aktuelle Toolchain-Umstellung: AGP 9.5.3, Gradle 9.6.0, integriertes Kotlin (AGP-Standard KGP 2.2.10) und KSP 2.3.15 sind mit dem letzten Debug-CI-Lauf erfolgreich validiert. BuildConfig ist explizit im App-Modul aktiviert.
-- `compileSdk 36`, `targetSdk 36` und `minSdk 21`; Edge-to-Edge ist implementiert und Debug-CI-Lauf #72 (49677634459) erfolgreich. Statische Prüfung: keine eigenen alten Back-Callbacks und keine festen Orientierungs-/Aspect-Ratio-Vorgaben im Manifest. Geräteprüfung steht noch aus.
+- `compileSdk 36`, `targetSdk 36` und `minSdk 21`; Edge-to-Edge ist implementiert und Debug-CI-Lauf #72 (49677634459) erfolgreich. Statische Prüfung: keine eigenen alten Back-Callbacks und keine festen Orientierungs-/Aspect-Ratio-Vorgaben im Manifest. Geräteprüfung auf Pixel 7 / Android 17 erfolgreich (Insets, alle Bereiche, Tastatur, Einstellungen und Zurück-Geste).
 - Bekannte offene Punkte: F1 Spinner-Position im Währungsumrechner; B6 aktuelle Wechselkurse möglichst im Release-Build mitliefern; E1 README-Badges und Links korrigieren.
 
 ## Bestandsaufnahme
@@ -41,7 +41,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ 2.2 `targetSdk 36` gesetzt; Debug-CI-Lauf #70 (49676998945) erfolgreich. Geräte-Verhaltensprüfung folgt nach den Insets-Anpassungen.
 - ☑ 2.3 Edge-to-Edge und Window-Insets umgesetzt: MainActivity und SettingsActivity behandeln Systemleisten-Insets am jeweiligen Activity-Root; Fragment-Inhalte liegen innerhalb des gepaddeten Main-Roots. Debug-CI-Lauf #72 (49677634459) erfolgreich.
 - ☑ 2.4 Statische Prüfung abgeschlossen: Manifest ohne Orientierungs-/Aspect-Ratio-Sperren, `allowBackup=true` ohne eigene Backup-Regeldatei; keine eigenen alten Back-Callbacks. Widget ist horizontal/vertikal skalierbar und nutzt ab API 23 immutable PendingIntents. Praktische Funktionsprüfung folgt mit 2.5.
-- ☐ 2.5 Debug-Build und Gerätetest auf Android 16; Insets, Tastatur und System-Zurück-Geste praktisch prüfen.
+- ◐ 2.5 Debug-Build und Gerätetest auf Pixel 7 / Android 17 erfolgreich: Insets, alle drei Bereiche, Tastatur, Einstellungen und Zurück-Geste geprüft. Dabei wurde geringer Textkontrast im Rechner-Widget entdeckt; weiße Schrift für Display und alle Tasten umgesetzt, abschließender Widget-Test nach CI-Build ausstehend.
 
 ### 3. Android 17 als bevorzugtes Ziel
 - ☑ 3.1 Stabile AGP-Version mit API-37-Unterstützung ausgewählt: AGP 9.5.3.
