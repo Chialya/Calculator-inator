@@ -47,7 +47,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 
 ### 3. Android 17 als bevorzugtes Ziel
 - ☑ 3.1 Stabile AGP-Version mit API-37-Unterstützung ausgewählt: AGP 9.5.3.
-- ◐ 3.2 `compileSdk 37` gesetzt; Android-17-SDK-Installation in CI ergänzt. Debug-Build zur Build-/Lint-Prüfung ausgelöst.
+- ◐ 3.2 `compileSdk 37` gesetzt. Erster CI-Versuch scheiterte vor Gradle, da API 37 nur im Preview-Kanal gefunden wird; CI-Installation auf `--channel=3` korrigiert. Erneuter Debug-Build zur Build-/Lint-Prüfung ausgelöst.
 - ☐ 3.3 `targetSdk 37` setzen und alle damit verbundenen Verhaltensänderungen prüfen.
 - ☐ 3.4 Android-17-spezifische Änderungen, Berechtigungen, Widgets, Insets und System-Back-Verhalten testen.
 - ☐ 3.5 Debug-Build und Gerätetest auf Android 17.
