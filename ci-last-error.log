@@ -38,8 +38,8 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :app:kspDebugKotlin
 > Task :app:mergeExtDexDebug
 > Task :app:mergeLibDexDebug
-> Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
+> Task :app:checkDebugAarMetadata
 > Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
@@ -58,10 +58,8 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :app:processDebugManifestForPackage
 > Task :app:processDebugResources
 
-> Task :app:compileDebugKotlin
-e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/fragments/CalculatorFragment.kt:177:89 Unresolved reference 'colorPrimary'.
-
 > Task :app:compileDebugKotlin FAILED
+e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/fragments/CalculatorFragment.kt:177:89 Unresolved reference 'colorPrimary'.
 
 [Incubating] Problems report is available at: file:///home/runner/work/Calculator-inator/Calculator-inator/build/reports/problems/problems-report.html
 
@@ -84,10 +82,10 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 1m 56s
+BUILD FAILED in 1m 41s
 34 actionable tasks: 34 executed
 
 ---
-Run: https://github.com/Chialya/Calculator-inator/actions/runs/49769181173
-Commit: d757230c0061c2d9b1c99fe8dc696845550c3147
-Zeit: 2026-12-16T09:58:01Z
+Run: https://github.com/Chialya/Calculator-inator/actions/runs/49769650211
+Commit: 46cfaae3a6f79050bb8180d6c6896cddb693b66d
+Zeit: 2026-12-16T10:00:24Z
