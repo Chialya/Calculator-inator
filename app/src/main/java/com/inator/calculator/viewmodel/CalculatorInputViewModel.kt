@@ -10,7 +10,8 @@ import com.inator.calculator.R
 import com.inator.calculator.model.History
 import com.inator.calculator.repository.toExpression
 import com.inator.calculator.repository.toSimpleString
-import org.mariuszgromada.math.mxparser.Expression
+import com.ezylang.evalex.Expression
+import java.math.BigDecimal
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -32,6 +33,13 @@ class CalculatorInputViewModel(application: Application) : AndroidViewModel(appl
     val isInverseLiveData: LiveData<Boolean> = isInverseMutableLiveData
 
     private var isDecimal = false
+
+    var isRadiansMode: Boolean = true
+        private set
+
+    fun toggleAngleMode() {
+        isRadiansMode = !isRadiansMode
+    }
 
     fun setCursor(position: Int) {
         cursorMutableLiveData.value = position
@@ -87,14 +95,13 @@ class CalculatorInputViewModel(application: Application) : AndroidViewModel(appl
 
     fun equalClicked(context: Context)  /*if we do have to save to history*/ {
         val currentInput = inputLiveData.value!!
-        var result = 0.0
+        var result = BigDecimal.ZERO
         try {
-            if (operators.contains(currentInput[currentInput.length - 1])) {
+            if (currentInput.isNotEmpty() && operators.contains(currentInput.last())) {
                 return
             }
             if (currentInput.isNotEmpty()) {
-                result =
-                    Expression(inputLiveData.value!!.toExpression()).calculate()
+                result = Expression(currentInput.toExpression(isRadiansMode)).evaluate().getNumberValue()
                 inputMutableLiveData.value = result.toSimpleString()
             }
             outputMutableLiveData.value = ""
@@ -109,16 +116,12 @@ class CalculatorInputViewModel(application: Application) : AndroidViewModel(appl
 
     fun calculateOutput() {
         val currentInput = inputLiveData.value!!
-        val result: Double
         try {
             if (currentInput.matches(numRegex)) {
                 outputMutableLiveData.value = ""
             } else if (currentInput.isNotEmpty()) {
-                result =
-                    Expression(inputLiveData.value!!.toExpression()).calculate()
-                if (result.toSimpleString() != "NaN") {
-                    outputMutableLiveData.value = result.toSimpleString()
-                }
+                val result = Expression(currentInput.toExpression(isRadiansMode)).evaluate().getNumberValue()
+                outputMutableLiveData.value = result.toSimpleString()
             } else {
                 outputMutableLiveData.value = ""
             }

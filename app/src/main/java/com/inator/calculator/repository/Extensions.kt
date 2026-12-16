@@ -2,15 +2,22 @@ package com.inator.calculator.repository
 
 import java.math.BigDecimal
 
-fun String.toExpression(): String {
+fun String.toExpression(isRadiansMode: Boolean = true): String {
     return replace('×', '*')
         .replace('÷', '/')
-        .replace("π", "pi")
-        .replace("sin⁻¹", "asin")
-        .replace("cos⁻¹", "acos")
-        .replace("tan⁻¹", "atan")
-        .replace("log", "log10")
+        .replace("π", "PI")
+        .replace("sin⁻¹", if (isRadiansMode) "ASINR" else "ASIN")
+        .replace("cos⁻¹", if (isRadiansMode) "ACOSR" else "ACOS")
+        .replace("tan⁻¹", if (isRadiansMode) "ATANR" else "ATAN")
+        .replace("sin(", if (isRadiansMode) "SINR(" else "SIN(")
+        .replace("cos(", if (isRadiansMode) "COSR(" else "COS(")
+        .replace("tan(", if (isRadiansMode) "TANR(" else "TAN(")
+        .replace("ln", "LOG")
+        .replace("log", "LOG10")
+        .replace("√", "SQRT(")
+        .replace("e", "E")
         .maybeAppendClosedBrackets()
+        .replaceFactorials()
 }
 
 fun Double.toSimpleString(): String {
@@ -21,13 +28,78 @@ fun BigDecimal.toSimpleString(): String {
     return toPlainString().removeSuffix(".0")
 }
 
+private fun String.replaceFactorials(): String {
+    var expression = this
+    var index = 0
+
+    while (index < expression.length) {
+        if (expression[index] != '!') {
+            index++
+            continue
+        }
+
+        var cursor = index - 1
+        while (cursor >= 0 && expression[cursor].isWhitespace()) cursor--
+        if (cursor < 0) {
+            index++
+            continue
+        }
+
+        val operandStart = if (expression[cursor] == ')') {
+            var depth = 1
+            cursor--
+            while (cursor >= 0 && depth > 0) {
+                when (expression[cursor]) {
+                    ')' -> depth++
+                    '(' -> depth--
+                }
+                cursor--
+            }
+            if (depth != 0) {
+                index++
+                continue
+            }
+
+            val openingParenthesis = cursor + 1
+            var functionStart = openingParenthesis
+            var nameCursor = openingParenthesis - 1
+            while (nameCursor >= 0 &&
+                (expression[nameCursor].isLetterOrDigit() || expression[nameCursor] == '_')
+            ) {
+                nameCursor--
+            }
+            if (nameCursor < openingParenthesis - 1) nameCursor + 1 else functionStart
+        } else {
+            while (cursor >= 0 &&
+                (expression[cursor].isLetterOrDigit() || expression[cursor] == '.')
+            ) {
+                cursor--
+            }
+            cursor + 1
+        }
+
+        val operand = expression.substring(operandStart, index).trim()
+        if (operand.isEmpty()) {
+            index++
+            continue
+        }
+
+        val prefix = expression.substring(0, operandStart)
+        val factorial = "FACT($operand)"
+        expression = prefix + factorial + expression.substring(index + 1)
+        index = prefix.length + factorial.length
+    }
+
+    return expression
+}
+
 private fun String.maybeAppendClosedBrackets(): String {
     var expression = this
 
     var open = 0
     var close = 0
 
-    for (i in 0 until length) {
+    for (i in indices) {
         if (this[i] == '(') {
             open++
         } else if (this[i] == ')') {
@@ -35,11 +107,10 @@ private fun String.maybeAppendClosedBrackets(): String {
         }
     }
     if (open - close > 0) {
-        for (j in 0 until open - close) expression += ")"
+        repeat(open - close) { expression += ")" }
     } else if (close - open > 0) {
-        for (j in 0 until close - open) expression = "($expression"
+        repeat(close - open) { expression = "($expression" }
     }
 
     return expression
 }
-

@@ -27,7 +27,6 @@ import com.inator.calculator.extensions.*
 import com.inator.calculator.viewmodel.CalculatorInputViewModel
 import com.inator.calculator.viewmodel.HistoryViewModel
 import com.inator.calculator.views.DraggablePanel
-import org.mariuszgromada.math.mxparser.mXparser
 
 
 class CalculatorFragment : Fragment() {
@@ -209,6 +208,11 @@ class CalculatorFragment : Fragment() {
             TypedValue.COMPLEX_UNIT_SP
         )
 
+        // Keep the angle button label in sync with the ViewModel's current mode.
+        angleButton.text = resources.getString(
+            if (calcViewModel.isRadiansMode) R.string.degree else R.string.radian
+        )
+
         // Don't show keyboard on focus/click
         input.showSoftInputOnFocus = false
         input.requestFocus()
@@ -321,14 +325,10 @@ class CalculatorFragment : Fragment() {
             calcViewModel.inverseClicked()
         }
         angleButton.setOnClickListener {
-            if (mXparser.checkIfRadiansMode()) {
-                mXparser.setDegreesMode()
-                angleButton.text = resources.getString(R.string.radian)
-            } else {
-                mXparser.setRadiansMode()
-                angleButton.text =
-                    resources.getString(R.string.degree)
-            }
+            calcViewModel.toggleAngleMode()
+            angleButton.text = resources.getString(
+                if (calcViewModel.isRadiansMode) R.string.degree else R.string.radian
+            )
             calcViewModel.calculateOutput()
         }
         equalButton.setOnClickListener {

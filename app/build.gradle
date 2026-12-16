@@ -112,6 +112,6 @@ dependencies {
     // Shared preferences
     implementation 'androidx.preference:preference-ktx:1.2.1'
 
-    // mXparser
-    implementation 'org.mariuszgromada.math:MathParser.org-mXparser:5.2.1'
+    // EvalEx: Apache-2.0, ohne externe Laufzeit-Abhängigkeiten; Java 11+
+    implementation 'com.ezylang:EvalEx:3.8.0'
 }
