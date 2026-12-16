@@ -101,7 +101,6 @@ jobs:
         yes | "$SDKMANAGER" --licenses
         # Android 17 (API 37) wird aktuell im Preview-Kanal ausgeliefert.
         yes | "$SDKMANAGER" --channel=3 "platforms;android-37.0"
-        yes | "$SDKMANAGER" --channel=3 "build-tools;37.0.0"
 
     # Versionsbezeichnung aus Build-Nummer + Datum/Uhrzeit statt einer statischen Nummer,
     # die mit der des Original-Projekts identisch waere (versionCode 7 / versionName 1.3.0).

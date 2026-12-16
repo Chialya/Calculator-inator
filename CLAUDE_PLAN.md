@@ -16,7 +16,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - F3 Quellenhinweis behoben und gepusht: Commit `46299fd` (Ursache: `textColorSecondary` ist eine `ColorStateList`, keine direkt nutzbare Farbe). Offline-Verhalten noch separat testen.
 - EUR ist in der Währungsliste vorhanden (Gerätetest bestätigt).
 - Zuletzt erfolgreich gebaut: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4, Room 2.7.2 und `compileSdk 36` (Debug-CI-Lauf 49673886211).
-- Aktuelle Toolchain: AGP 9.5.3, Gradle 9.6.0, integriertes Kotlin (KGP 2.2.10) und KSP 2.3.15 waren erfolgreich validiert. Upgrade auf AGP 9.6.0 / Gradle 9.9.3 läuft (Commits `27cb5c54` und `aad733dd`); AGP 9.6 verwendet standardmäßig KGP 2.5.0. CI-Auswertung steht aus.
+- Aktuelle stabile Toolchain: AGP 9.5.3, Gradle 9.6.0, integriertes Kotlin (KGP 2.2.10) und KSP 2.3.15. AGP 9.6.0 ist noch nicht stabil veröffentlicht (nur 9.6.0-alpha09); die versuchsweise Umstellung wurde wegen fehlendem Maven-Artefakt zurückgenommen. Kein Alpha-Einsatz.
 - `compileSdk 37` und Android-17-SDK-Installation sind mit Debug-Build #92 (Run-ID `49682299367`, Commit `56dd0cc6`) erfolgreich validiert. `targetSdk 37` wurde mit Commit `d5ae2018` gesetzt; Debug-Build #93 (Run-ID `49682978353`) erfolgreich und installiert. Der Nutzer meldet den Android-17-Gerätetest als unauffällig; Rechner, Umrechner, Einstellungen, Tastatur und weitere Funktionen laufen nach bisheriger Prüfung. `minSdk 21` bleibt erhalten. Edge-to-Edge und die statischen Android-17-Prüfungen sind abgeschlossen.
 - Widget-Kontrast: Build #77 zeigt nach Gerätetest weiße Zahlen. Die Tasten-/Displayfarbe wird zusätzlich per `RemoteViews.setTextColor()` gesetzt.
 - Debug-Updateproblem erkannt: CI hatte den DSK-Schlüssel nur für Releases vorbereitet. Debug-APKs nutzten daher pro Runner einen anderen temporären Android-Debug-Schlüssel und waren zwischen CI-Läufen nicht aktualisierbar. Workflow korrigiert: Debug und Release verwenden denselben dauerhaften DSK-Schlüssel. Build #78 muss installiert werden; wegen des Signaturwechsels gegenüber #77 ist dafür einmalig eine Neuinstallation nötig. Danach sollten Debug-Updates direkt funktionieren.
@@ -37,7 +37,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ 1.2 Erste Toolchain-Stufe: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4 und Java/JVM 17; Debug-CI erfolgreich.
 - ☑ 1.3 Room auf 2.7.2 aktualisiert und `compileSdk 36` gesetzt; Debug-CI erfolgreich.
 - ☑ 1.4 Migration auf AGP 9.5.3, Gradle 9.6.0, integriertes Kotlin und KSP 2.3.15; Debug-CI erfolgreich.
-- ◐ 1.5 Upgrade auf AGP 9.6.0 und Gradle 9.9.3; KGP-Standard 2.5.0 und Build-Tools 37.0.0. Debug-CI-Auswertung läuft.
+- ☐ 1.5 AGP 9.6.0 erst nach stabiler Veröffentlichung übernehmen. Derzeit ist nur 9.6.0-alpha09 verfügbar; AGP 9.5.3 / Gradle 9.6.0 bleiben aktiv.
 
 ### 2. Android 16 als Mindestziel
 - ☑ 2.1 `compileSdk 36` gesetzt und im Debug-CI-Lauf 49673886211 erfolgreich gebaut.
@@ -54,9 +54,9 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ 3.5 Debug-Build für `compileSdk 37` und `targetSdk 37` erfolgreich; Installation auf Android 17 bestätigt.
 
 ### 4. Kotlin und Architektur
-- ◐ 4.1 Kotlin-Codeprüfung läuft. Widget-Rücktaste abgesichert (`c214ccfa`); Parser-Unit-Tests ergänzt (`8dde20f`); Singleton-Initialisierung des Kurs-Repositorys thread-sicher gemacht (`b86ede15`). CI-Auswertung folgt.
+- ◐ 4.1 Kotlin-Codeprüfung läuft. Widget-Rücktaste mit Debug-Build #114 erfolgreich abgesichert; Parser-Unit-Tests mit Debug-Build #122 erfolgreich; Singleton-Initialisierung des Kurs-Repositorys thread-sicher gemacht (`b86ede15`), integrierter Debug-Build #126 steht noch aus.
 - ☐ 4.2 Nur dort modernisieren, wo es Stabilität, Wartbarkeit oder Android-Kompatibilität verbessert; keine pauschale Neuschreibung.
-- ◐ 4.3 Coroutines 1.11.0 ist mit Kotlin 2.2.20+ kompatibel; AGP 9.6 bringt KGP 2.5.0 als Standard. Nach erfolgreicher Toolchain-Validierung Coroutines aktualisieren. Lifecycle bleibt vorerst 2.6.1, da minSdk 21 bei neueren AndroidX-Artefakten nicht gesichert ist.
+- ☐ 4.3 Coroutines 1.11.0 benötigt Kotlin 2.2.20+. Aktuelles integriertes KGP unter AGP 9.5.3 ist 2.2.10; Update erst nach einer stabilen kompatiblen Toolchain. Lifecycle bleibt vorerst 2.6.1, da minSdk 21 bei neueren AndroidX-Artefakten nicht gesichert ist.
 - ☐ 4.4 Room-Datenbank und Verlauf nach jedem relevanten Update testen.
 - ☐ 4.5 Alte Gradle-Properties, Jetifier und nicht mehr benötigte Konfigurationen erst entfernen, wenn nachweislich entbehrlich.
 
@@ -65,10 +65,10 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ◐ 5.2 Material 1.13.0 (#105/#106), Retrofit/Gson 3.0.0 (#107), ConstraintLayout 2.2.2 (#109) und EvalEx 3.8.0 (#112) sind erfolgreich gebaut. mXparser wurde entfernt. Room 2.7.2 bleibt wegen `minSdk 21` zunächst bestehen. Lifecycle und Coroutines weiter auf minSdk-/Toolchain-Kompatibilität prüfen.
 - ◐ 5.3 Lizenz-/F-Droid-Verträglichkeit prüfen: mXparser wurde durch EvalEx 3.8.0 (Apache-2.0) ersetzt. Die übrigen direkten und transitiven Abhängigkeiten sowie deren Lizenzhinweise bleiben zu prüfen.
 - ☐ 5.4 Unit-Tests, Lint, Debug- und Release-Build erfolgreich durchlaufen lassen.
-- ◐ 5.5 Parser-Migration auf dem Gerät nach Build #113 als unauffällig bestätigt; automatische Parser-Unit-Tests in Commit `8dde20f` ergänzt. CI-Auswertung und Offline-Test stehen noch aus.
+- ◐ 5.5 Parser-Migration auf dem Gerät nach Build #113 als unauffällig bestätigt; automatische Parser-Unit-Tests in Commit `8dde20f` durch Debug-Build #122 erfolgreich. Offline-Test steht noch aus.
 
 ### 6. Weitere offene Projektpunkte
-- ◐ F1 Zweites Währungsfeld mit `layout_constraintVertical_bias="0"` oben am verfügbaren Bereich verankert (Commit `3c035372`). Debug-Build und Gerätetest stehen aus.
+- ◐ F1 Zweites Währungsfeld mit `layout_constraintVertical_bias="0"` oben am verfügbaren Bereich verankert (Commit `3c035372`); Debug-Build #117 erfolgreich, Gerätetest steht aus.
 - ☐ B6 Möglichst aktuelle Wechselkurse bereits beim Release-Build als Asset mitliefern und beim ersten Start lokal übernehmen.
 - ☑ A9 Debug-Trigger durch den erfolgreichen Debug-CI-Lauf 49673886211 bestätigt.
 - ☑ E1 README-Badges und GitHub-Links auf `Chialya/Calculator-inator` sowie den eigenen F-Droid-Repository-Endpunkt umgestellt.
