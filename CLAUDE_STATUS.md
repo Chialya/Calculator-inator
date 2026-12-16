@@ -2,7 +2,7 @@
 
 Stand: 16.12.2026
 Branch: main
-HEAD: 254d10e0d3ce27f78e5d8c12d0d40e80e84937d1
+HEAD: ea470702c658912ebf534eb899f3f99b5f3c662d
 
 ## Abgeschlossen
 - Android-17-Kompatibilität und Edge-to-edge.
@@ -20,12 +20,13 @@ HEAD: 254d10e0d3ce27f78e5d8c12d0d40e80e84937d1
 - Build #198: Dokumentationsaktualisierung CI erfolgreich.
 - Build #199: CrashLogHandler von API-28-/API-29-Fallbacks bereinigt; CI erfolgreich.
 - Build #200: Manrope lokal eingebunden; CI erfolgreich.
+- Build #201: Manrope-Lizenz zusätzlich in den APK-Assets; Debug-CI erfolgreich.
 
 ## Aktuell
 - Plattformbasis: minSdk 36 (Android 16), targetSdk 37 (Android 17).
 - CrashLogHandler schreibt nur noch über MediaStore.Downloads.
 - Manrope wird als lokale variable TTF geladen; Google-Play-Services-Fontanbieter und Font-Zertifikate sind entfernt.
-- SIL-OFL-1.1-Lizenz liegt im Repository; die Kopie in den APK-Assets wird mit Build #201 ergänzt.
+- SIL-OFL-1.1-Lizenz liegt im Repository und wird zusätzlich aus `app/src/main/assets/licenses/` in der APK ausgeliefert.
 - Direkte Laufzeitabhängigkeiten wurden auf FOSS-Lizenzen geprüft; keine proprietäre Bibliothek in den Gradle-Laufzeitabhängigkeiten gefunden.
 - JUnit 4.13.2 (EPL-1.0) ist ausschließlich testImplementation und nicht Teil der Laufzeit.
 - Transitive Bibliotheken und alle Bild-/Flag-Ressourcen benötigen noch eine abschließende Lizenzprüfung.
