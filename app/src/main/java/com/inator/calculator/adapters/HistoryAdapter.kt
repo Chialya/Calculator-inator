@@ -4,7 +4,6 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
@@ -27,7 +26,6 @@ class HistoryAdapter(
     private val VIEW_CONTENT = 1
     private val VIEW_SECTION = 0
 
-    private var swippableHistoryItemsSwiped: ArrayList<SwippableHistoryItem> = ArrayList()
     private var swippableHistoryItems: ArrayList<SwippableHistoryItem> =
         historyItems.mapTo(ArrayList()) { SwippableHistoryItem.fromHistory(it) }
 
@@ -93,19 +91,10 @@ class HistoryAdapter(
         }
     }
 
-    private fun shouldCreateDivider(position: Int): Boolean {
-        return if (position + 1 == swippableHistoryItems.size) {
-            true
-        } else {
-            val nextHistory = swippableHistoryItems[position + 1].history
-            val history = swippableHistoryItems[position].history
-            nextHistory.date != history.date
-        }
-    }
 
     fun updateList(list: List<History>) {
         swippableHistoryItems.clear()
-        swippableHistoryItems.addAll(list.map { SwippableHistoryItem.fromHistory(it) })
+        list.mapTo(swippableHistoryItems) { SwippableHistoryItem.fromHistory(it) }
         notifyDataSetChanged()
     }
 
@@ -119,7 +108,6 @@ class HistoryAdapter(
 
             if (v == binding.viewUndoSwipe.buttonUndo) {
                 swippableHistoryItems[position].swiped = false
-                swippableHistoryItemsSwiped.remove(swippableHistoryItems[position])
                 notifyItemChanged(position)
             } else {
                 listener.onItemClicked(swippableHistoryItems[position].history)
@@ -152,14 +140,12 @@ class HistoryAdapter(
         // handle when double swipe
         if (swippableHistoryItems[position].swiped) {
             viewModel.deleteHistoryById(swippableHistoryItems[position].history.eid)
-            swippableHistoryItemsSwiped.remove(swippableHistoryItems[position])
             swippableHistoryItems.removeAt(position)
             notifyItemRemoved(position)
             return
         }
         if (getItemViewType(position) != VIEW_SECTION) {
             swippableHistoryItems[position].swiped = true
-            swippableHistoryItemsSwiped.add(swippableHistoryItems[position])
             notifyItemChanged(position)
         }
 

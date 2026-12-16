@@ -56,5 +56,6 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen und Prüfergebnisse, ohne CI/
 
 
 ## RecyclerView / Verlauf
+- Der Verlauf-Adapter aktualisiert seine interne Liste mit `mapTo` ohne zusätzliche Zwischenliste. Ungenutzte Swipe-Verwaltung, Divider-Hilfsfunktion und TextView-Import wurden entfernt. (Debug-Build #163 erfolgreich).
 - `HistoryAdapter.ContentViewHolder` verwendet `bindingAdapterPosition` statt des veralteten `adapterPosition` und ignoriert Klicks bei `RecyclerView.NO_POSITION` (Build #160 erfolgreich).
 - `HistoryDao.getHistory()` sortiert die Einträge explizit mit `ORDER BY eid ASC`. Die automatisch steigende Primärschlüssel-ID bildet die Einfügereihenfolge ab und verhindert, dass die Datumsgruppierung von einer nicht garantierten SQLite-Reihenfolge abhängt (Debug-Build #161 erfolgreich).
