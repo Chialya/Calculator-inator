@@ -474,7 +474,13 @@ class CalculatorFragment : Fragment() {
             binding.inverseButton.backgroundTintList = ColorStateList.valueOf(
                 if (legacy) Color.parseColor("#17427f") else onPrimary
             )
-            binding.inverseButton.setTextColor(if (legacy) Color.parseColor("#e0dee2") else primary)
+            val isDarkMode = (resources.configuration.uiMode and
+                android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+                android.content.res.Configuration.UI_MODE_NIGHT_YES
+            binding.inverseButton.setTextColor(
+                if (legacy && isDarkMode) Color.parseColor("#fefefe")
+                else if (legacy) Color.parseColor("#e0dee2") else primary
+            )
         } else {
             binding.inverseButton.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
             binding.inverseButton.setTextColor(advancedText)
