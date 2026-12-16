@@ -23,6 +23,7 @@ Branch: main
 - Build #207: JDK 21 und Robolectric-Tests auf Android 17/API 37; zwei DAO-Testannahmen schlugen fehl.
 - Build #208: Room-DAO-Tests korrigiert; Debug-CI erfolgreich und vom Nutzer bestätigt.
 - Build #209: Dokumentationsaktualisierung; Debug-CI erfolgreich.
+- Build #210: drei Offline-Kurscache-Regressionstests ergänzt; Debug-CI erfolgreich und vom Nutzer bestätigt.
 
 ## Aktuell
 - Plattformbasis: minSdk 36 (Android 16), targetSdk 37 (Android 17).
@@ -36,7 +37,7 @@ Branch: main
 - Transitive Laufzeitabhängigkeiten benötigen noch eine abschließende Lizenzprüfung.
 
 ## Nächster Schritt
-- Unit-Tests, Lint und Offlinebetrieb vervollständigen. Neue Robolectric-Tests prüfen Asset-Fallback, unveränderten lokalen Cache und Reparatur eines unvollständigen Caches; CI-Ergebnis steht noch aus. Danach transitive Laufzeitlizenzen und Release-Pfad/mitgelieferte Wechselkurse abschließen.
+- Transitive Laufzeitabhängigkeiten vollständig erfassen und Lizenzen prüfen. Danach Release-Pfad und mitgelieferte Wechselkurse abschließen.
 
 ## Regeln
 - minSdk 36 (Android 16) beibehalten.
