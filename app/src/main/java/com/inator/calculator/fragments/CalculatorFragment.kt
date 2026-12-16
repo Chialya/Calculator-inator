@@ -19,6 +19,7 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.preference.PreferenceManager
 import androidx.slidingpanelayout.widget.SlidingPaneLayout
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.R as MaterialR
@@ -38,6 +39,7 @@ class CalculatorFragment : Fragment() {
     private val mainActivity get() = activity as MainActivity
 
     private val historyFragment = HistoryFragment()
+    private var inverseMode = false
 
     private var _binding: Binding? = null
     private val binding get() = _binding!!
@@ -181,11 +183,9 @@ class CalculatorFragment : Fragment() {
         }
 
         calcViewModel.isInverseLiveData.observe(viewLifecycleOwner) {
+            inverseMode = it
+            updateInverseButtonStyle()
             if (it) {
-                val colorPrimary = MaterialColors.getColor(requireView(), AppCompatR.attr.colorPrimary)
-                val colorOnPrimary = MaterialColors.getColor(requireView(), MaterialR.attr.colorOnPrimary)
-                inverseButton.backgroundTintList = ColorStateList.valueOf(colorOnPrimary)
-                inverseButton.setTextColor(colorPrimary)
                 sinButton.setText(R.string.asin)
                 cosButton.setText(R.string.acos)
                 tanButton.setText(R.string.atan)
@@ -193,9 +193,6 @@ class CalculatorFragment : Fragment() {
                 naturalLogButton.setText(R.string.eRaisedTo)
                 log10Button.setText(R.string.tenRaisedTo)
             } else {
-                inverseButton.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
-                val colorOnPrimary = MaterialColors.getColor(requireView(), MaterialR.attr.colorOnPrimary)
-                inverseButton.setTextColor(colorOnPrimary)
                 sinButton.setText(R.string.sin)
                 cosButton.setText(R.string.cos)
                 tanButton.setText(R.string.tan)
@@ -221,6 +218,9 @@ class CalculatorFragment : Fragment() {
         angleButton.text = resources.getString(
             if (calcViewModel.isRadiansMode) R.string.degree else R.string.radian
         )
+
+        // Apply the persisted calculator palette without changing the app-wide theme.
+        applyCalculatorDesign()
 
         // Don't show keyboard on focus/click
         input.showSoftInputOnFocus = false
@@ -393,8 +393,80 @@ class CalculatorFragment : Fragment() {
 
     }
 
+    private fun applyCalculatorDesign() {
+        val legacy = PreferenceManager.getDefaultSharedPreferences(requireContext())
+            .getString("calculator_design", "material3") == "legacy"
+        val surface = MaterialColors.getColor(requireView(), MaterialR.attr.colorSurface)
+        val surfaceVariant = MaterialColors.getColor(requireView(), MaterialR.attr.colorSurfaceVariant)
+        val onBackground = MaterialColors.getColor(requireView(), MaterialR.attr.colorOnBackground)
+        val primary = MaterialColors.getColor(requireView(), AppCompatR.attr.colorPrimary)
+        val onPrimary = MaterialColors.getColor(requireView(), MaterialR.attr.colorOnPrimary)
+        val keypadBackground = if (legacy) Color.parseColor("#44474f") else surfaceVariant
+        val displayBackground = if (legacy) Color.parseColor("#1b1b1e") else surface
+        val digitColor = if (legacy) Color.parseColor("#e0dee2") else onBackground
+        val operatorColor = if (legacy) Color.parseColor("#acc7ff") else primary
+        val advancedBackground = if (legacy) Color.parseColor("#acc7ff") else primary
+        val advancedText = if (legacy) Color.parseColor("#17427f") else onPrimary
+
+        binding.simpleCalcRoot.setBackgroundColor(keypadBackground)
+        binding.advCalcRoot.setBackgroundColor(advancedBackground)
+        binding.draggablePanel.setBackgroundColor(displayBackground)
+        binding.inputField.setBackgroundColor(displayBackground)
+        binding.input.setTextColor(digitColor)
+        binding.output.setTextColor(digitColor)
+        binding.header.setTextColor(digitColor)
+
+        val digitButtons = listOf(binding.button0, binding.button1, binding.button2,
+            binding.button3, binding.button4, binding.button5, binding.button6,
+            binding.button7, binding.button8, binding.button9, binding.decimalButton,
+            binding.equalButton)
+        digitButtons.forEach {
+            it.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
+            it.setTextColor(digitColor)
+        }
+        val operationButtons = listOf(binding.addButton, binding.subButton,
+            binding.multButton, binding.divideButton, binding.clearButton)
+        operationButtons.forEach {
+            it.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
+            it.setTextColor(operatorColor)
+        }
+        binding.clearButton.iconTint = ColorStateList.valueOf(operatorColor)
+
+        val advancedButtons = listOf(binding.angleButton, binding.closeBracketButton,
+            binding.cosButton, binding.eulerNumButton, binding.factorialButton,
+            binding.log10Button, binding.naturalLogButton, binding.openBracketButton,
+            binding.percentButton, binding.piButton, binding.rootButton,
+            binding.powerButton, binding.sinButton, binding.tanButton)
+        advancedButtons.forEach {
+            it.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
+            it.setTextColor(advancedText)
+        }
+        binding.slideButton.iconTint = ColorStateList.valueOf(advancedText)
+        updateInverseButtonStyle(legacy, advancedText, digitColor, onPrimary, primary)
+    }
+
+    private fun updateInverseButtonStyle(
+        legacy: Boolean = PreferenceManager.getDefaultSharedPreferences(requireContext())
+            .getString("calculator_design", "material3") == "legacy",
+        advancedText: Int = if (legacy) Color.parseColor("#17427f") else MaterialColors.getColor(requireView(), MaterialR.attr.colorOnPrimary),
+        digitColor: Int = if (legacy) Color.parseColor("#e0dee2") else MaterialColors.getColor(requireView(), MaterialR.attr.colorOnBackground),
+        onPrimary: Int = MaterialColors.getColor(requireView(), MaterialR.attr.colorOnPrimary),
+        primary: Int = MaterialColors.getColor(requireView(), AppCompatR.attr.colorPrimary)
+    ) {
+        if (inverseMode) {
+            binding.inverseButton.backgroundTintList = ColorStateList.valueOf(
+                if (legacy) Color.parseColor("#17427f") else onPrimary
+            )
+            binding.inverseButton.setTextColor(if (legacy) Color.parseColor("#e0dee2") else primary)
+        } else {
+            binding.inverseButton.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
+            binding.inverseButton.setTextColor(advancedText)
+        }
+    }
+
     override fun onResume() {
         super.onResume()
+        if (_binding != null) applyCalculatorDesign()
         val imm: InputMethodManager? = requireContext().getSystemService()
         imm?.hideSoftInputFromWindow(binding.input.windowToken, 0)
     }
@@ -409,6 +481,8 @@ class CalculatorFragment : Fragment() {
         val historyContainer = binding.historyContainer
         val slidingPaneLayout = binding.slidingPaneLayout
         val draggablePanel = binding.draggablePanel
+        val simpleCalcRoot = binding.simpleCalc.root
+        val advCalcRoot = binding.advCalc.root
         val inputField = binding.inputField.root
         val input = binding.inputField.input
         val header = binding.inputField.header
