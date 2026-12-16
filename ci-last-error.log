@@ -1,105 +1,18 @@
-Downloading https://services.gradle.org/distributions/gradle-9.6.0-bin.zip
-.............10%.............20%..............30%.............40%..............50%.............60%.............70%..............80%.............90%..............100%
-
-Welcome to Gradle 9.6.0!
-
-Here are the highlights of this release:
- - Improved Configuration Cache hit rates
- - Additional CLI rendering options
- - Important project hierarchy lookup deprecations
-
-For more details see https://docs.gradle.org/9.6.0/release-notes.html
-
-Starting a Gradle Daemon (subsequent builds will be faster)
-
-> Configure project :app
-WARNING: The option setting 'android.enableR8.fullMode=false' is deprecated.
-The current default is 'true'.
-It will be removed in version 10.0 of the Android Gradle plugin.
-Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
-WARNING: The option setting 'android.nonFinalResIds=false' is deprecated.
-The current default is 'true'.
-It will be removed in version 10.0 of the Android Gradle plugin.
-Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
-WARNING: The option setting 'android.enableJetifier=true' is deprecated.
-The current default is 'false'.
-It will be removed in version 10.0 of the Android Gradle plugin.
-Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
-
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:dataBindingMergeDependencyArtifactsDebug
-> Task :app:generateDebugResources
-> Task :app:generateDebugBuildConfig
-> Task :app:packageDebugResources
-> Task :app:processDebugNavigationResources
-> Task :app:parseDebugLocalResources
-> Task :app:mergeDebugResources
-> Task :app:javaPreCompileDebug
-> Task :app:dataBindingGenBaseClassesDebug
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :app:mergeDebugAssets
-> Task :app:compressDebugAssets
-> Task :app:generateDebugRFile
-> Task :app:generateDebugGlobalSynthetics
-> Task :app:checkDebugDuplicateClasses
-> Task :app:desugarDebugFileDependencies
-> Task :app:kspDebugKotlin
-> Task :app:mergeExtDexDebug
-> Task :app:mergeLibDexDebug
-> Task :app:checkDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :app:processDebugMainManifest
-> Task :app:processDebugManifest
-> Task :app:mergeDebugJniLibFolders
-> Task :app:mergeDebugNativeLibs NO-SOURCE
-> Task :app:stripDebugDebugSymbols NO-SOURCE
-> Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:processDebugManifestForPackage
-> Task :app:javaPreCompileDebugUnitTest
-> Task :app:preDebugAndroidTestBuild SKIPPED
-> Task :app:extractProguardFiles
-> Task :app:processDebugResources
-
-> Task :app:compileDebugKotlin FAILED
-e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/repository/ConverterRepository.kt:6:12 Unresolved reference 'mariuszgromada'.
-e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/repository/ConverterRepository.kt:83:9 Unresolved reference 'Expression'.
-e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/widget/CalcWidget.kt:15:12 Unresolved reference 'mariuszgromada'.
-e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/widget/CalcWidget.kt:81:37 Cannot infer type for this parameter. Specify it explicitly.
-e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/widget/CalcWidget.kt:81:43 Unresolved reference 'Expression'.
-
-[Incubating] Problems report is available at: file:///home/runner/work/Calculator-inator/Calculator-inator/build/reports/problems/problems-report.html
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
-   > Compilation error. See log for more details
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD FAILED in 1m 55s
-34 actionable tasks: 34 executed
+Exception in thread "main" java.lang.RuntimeException: Could not load wrapper properties from '/home/runner/work/Calculator-inator/Calculator-inator/gradle/wrapper/gradle-wrapper.properties'.
+	at org.gradle.wrapper.WrapperExecutor.<init>(WrapperExecutor.java:63)
+	at org.gradle.wrapper.WrapperExecutor.forWrapperPropertiesFile(WrapperExecutor.java:46)
+	at org.gradle.wrapper.GradleWrapperMain.main(GradleWrapperMain.java:62)
+Caused by: java.net.URISyntaxException: Illegal character in scheme name at index 5: https\://services.gradle.org/distributions/gradle-9.9.3-bin.zip
+	at java.base/java.net.URI$Parser.fail(URI.java:2976)
+	at java.base/java.net.URI$Parser.checkChars(URI.java:3147)
+	at java.base/java.net.URI$Parser.parse(URI.java:3173)
+	at java.base/java.net.URI.<init>(URI.java:623)
+	at org.gradle.wrapper.WrapperExecutor.readDistroUrl(WrapperExecutor.java:82)
+	at org.gradle.wrapper.WrapperExecutor.prepareDistributionUri(WrapperExecutor.java:69)
+	at org.gradle.wrapper.WrapperExecutor.<init>(WrapperExecutor.java:55)
+	... 2 more
 
 ---
-Run: https://github.com/Chialya/Calculator-inator/actions/runs/49735872179
-Commit: 9ff93c3310ab3a9b0ea201fd4c5d1b35fa267b67
-Zeit: 2026-12-16T06:35:37Z
+Run: https://github.com/Chialya/Calculator-inator/actions/runs/49738707862
+Commit: 27cb5c54e4b9202f891d59eda19fc7de31398a93
+Zeit: 2026-12-16T06:53:16Z
