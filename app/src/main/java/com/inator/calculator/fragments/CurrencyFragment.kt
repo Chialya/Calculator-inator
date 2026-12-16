@@ -8,7 +8,6 @@ import android.text.TextWatcher
 import android.text.method.DigitsKeyListener
 import android.view.View
 import android.view.inputmethod.InputMethodManager
-import android.view.animation.AnimationUtils
 import android.widget.AdapterView
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
@@ -19,7 +18,6 @@ import com.inator.calculator.adapters.SpinnerAdapter
 import com.inator.calculator.databinding.FragmentCurrencyBinding
 import com.inator.calculator.extensions.formatCurrencyInput
 import com.inator.calculator.extensions.handleStartingDecimal
-import com.inator.calculator.extensions.isLandscape
 import com.inator.calculator.extensions.isValidNumber
 import com.inator.calculator.viewmodel.CurrencyInputViewModel
 import com.inator.calculator.viewmodel.ExchangeRatesViewModel
@@ -155,7 +153,7 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
         binding.rateInfo.text = getString(R.string.rate_footer, dateText)
         val isStale = lastUpdatedAt?.let {
             System.currentTimeMillis() - it >= MILLIS_PER_DAY
-        } ?: false
+        } ?: true
         val colorAttr = if (isStale) R.attr.rateInfoErrorColor else android.R.attr.textColorSecondary
         binding.rateInfo.setTextColor(resolveThemeColor(colorAttr))
     }
@@ -192,21 +190,6 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
                 ?.hideSoftInputFromWindow(binding.root.windowToken, 0)
         }
 
-        binding.change.setOnClickListener {
-            binding.run {
-                val otherSelected = currencySpinner1.selectedItemPosition
-                if (!requireContext().isLandscape) {
-                    val moveUpAnimation = AnimationUtils.loadAnimation(context, R.anim.move_up)
-                    val moveDownAnimation = AnimationUtils.loadAnimation(context, R.anim.move_down)
-                    currencySpinner1.startAnimation(moveDownAnimation)
-                    currencySpinner2.startAnimation(moveUpAnimation)
-                    currencySpinner1.startAnimation(moveUpAnimation)
-                    currencySpinner2.startAnimation(moveDownAnimation)
-                }
-                currencySpinner1.setSelection(currencySpinner2.selectedItemPosition)
-                currencySpinner2.setSelection(otherSelected)
-            }
-        }
         binding.refreshButton.setOnClickListener {
             if (!isFetchingRates) getExchangeRates()
         }
