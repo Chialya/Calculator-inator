@@ -107,10 +107,11 @@ jobs:
     # .jks-Datei) in einen temporären Pfad und prüft mit keytool, dass Alias und Passwort
     # passen, bevor der eigentliche Build startet. Der Pfad landet als nicht-geheimer Wert
     # in ANDROID_KEYSTORE_PATH (GITHUB_ENV); die Passwörter selbst werden nirgends geloggt.
-    # Läuft nur bei mode=release - und das ist (siehe oben) ausschliesslich über einen
-    # manuellen Lauf erreichbar, nie über einen Push.
+    # Derselbe dauerhafte DSK-Schlüssel wird für Debug und Release verwendet.
+    # Sonst erhält jeder CI-Debug-Build einen neuen temporären Android-Debug-Key
+    # und kann die vorherige Debug-Version nicht aktualisieren.
+    # Der Schritt signiert nur; eine Veröffentlichung bleibt ausschließlich manuell.
     - name: DSK-Signierschlüssel vorbereiten
-      if: env.IS_RELEASE == 'true'
       shell: bash
       env:
         DSK_SIGNING: ${{ secrets.DSK_SIGNING }}
