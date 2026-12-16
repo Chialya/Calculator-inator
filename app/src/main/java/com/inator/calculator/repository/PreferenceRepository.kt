@@ -9,15 +9,13 @@ import com.inator.calculator.model.Rate
 class PreferenceRepository(context: Context) {
 
     companion object {
+        @Volatile
         private var instance: PreferenceRepository? = null
 
         fun getInstance(context: Context): PreferenceRepository {
-            if (instance == null) {
-                synchronized(PreferenceRepository::class) {
-                    instance = PreferenceRepository(context)
-                }
+            return instance ?: synchronized(PreferenceRepository::class) {
+                instance ?: PreferenceRepository(context.applicationContext).also { instance = it }
             }
-            return instance!!
         }
     }
 
@@ -83,10 +81,10 @@ class PreferenceRepository(context: Context) {
     }
 
     fun getCurrencySpinner1(): String? {
-        return appPrefs.getString(CURRENCY_SPINNER_1, "AED")
+        return appPrefs.getString(CURRENCY_SPINNER_1, "EUR")
     }
 
     fun getCurrencySpinner2(): String? {
-        return appPrefs.getString(CURRENCY_SPINNER_2, "AFN")
+        return appPrefs.getString(CURRENCY_SPINNER_2, "USD")
     }
 }
