@@ -11,4 +11,12 @@
         <item>2</item>
     </string-array>
 
+    <string-array name="calculator_design_entries">
+        <item>@string/calculator_design_material3</item>
+        <item>@string/calculator_design_legacy</item>
+    </string-array>
+    <string-array name="calculator_design_values">
+        <item>material3</item>
+        <item>legacy</item>
+    </string-array>
 </resources>
