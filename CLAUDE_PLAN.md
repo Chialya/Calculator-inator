@@ -67,7 +67,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ 5.5 Parser-Migration auf dem Gerät nach Build #113 als unauffällig bestätigt. Offline-Test steht noch aus; erst danach einen neuen Release erstellen.
 
 ### 6. Weitere offene Projektpunkte
-- ☐ F1 Kosmetischer Fehler: `currencySpinner2` kann nach Auswahl über den Suchdialog unter den Swap-Button rutschen. Details in `CLAUDE_WISSEN.md`.
+- ◐ F1 Zweites Währungsfeld mit `layout_constraintVertical_bias="0"` oben am verfügbaren Bereich verankert (Commit `3c035372`). Debug-Build und Gerätetest stehen aus.
 - ☐ B6 Möglichst aktuelle Wechselkurse bereits beim Release-Build als Asset mitliefern und beim ersten Start lokal übernehmen.
 - ☑ A9 Debug-Trigger durch den erfolgreichen Debug-CI-Lauf 49673886211 bestätigt.
 - ☐ E1 README-Badges und Links vom Original auf das eigene Repository umstellen.
