@@ -54,11 +54,11 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ 3.5 Debug-Build für `compileSdk 37` und `targetSdk 37` erfolgreich; Installation auf Android 17 bestätigt.
 
 ### 4. Kotlin und Architektur
-- ◐ 4.1 Kotlin-Codeprüfung läuft. Widget-Rücktaste #114 und Parser-Unit-Tests #122 erfolgreich; Kurs-, Preference- und Converter-Repository nutzen jetzt thread-sichere Singleton-Initialisierung mit `applicationContext` (`b86ede15`, `b6364dd`, aktueller Commit). Dezimaltrennzeichen im Währungsrechner werden mit #152 geprüft.
+- ◐ 4.1 Kotlin-Codeprüfung läuft. Widget-Rücktaste #114 und Parser-Unit-Tests #122 erfolgreich; Kurs-, Preference- und Converter-Repository nutzen thread-sichere Singleton-Initialisierung mit `applicationContext` (`b86ede15`, `b6364dd`, `46cfaae`). Dezimaltrennzeichen im Währungsrechner mit Debug-Build #154 und Unit-Tests erfolgreich korrigiert.
 - ☐ 4.2 Nur dort modernisieren, wo es Stabilität, Wartbarkeit oder Android-Kompatibilität verbessert; keine pauschale Neuschreibung.
 - ☑ 4.3 Coroutines auf 1.10.2 aktualisiert (`c5b484e2`); diese Linie basiert auf Kotlin 2.1.0 und ist mit dem integrierten KGP 2.2.10 kompatibel. Debug-Build #133 und Coroutines-Build #134 erfolgreich. Coroutines 1.11.0 bleibt bis zu einer passenden stabilen Kotlin/AGP-Kombination zurückgestellt. Lifecycle bleibt vorerst 2.6.1, da minSdk 21 bei neueren AndroidX-Artefakten nicht gesichert ist.
 - ☐ 4.4 Room-Datenbank und Verlauf nach jedem relevanten Update testen.
-- ◐ 4.5 Jetifier entfernt (`79b6dd7`), Debug-Build #145 erfolgreich. Die Rückkehr zu AGP-Defaults für Ressourcen-IDs schlug in #151 fehl, weil `CalculatorFragment` transitive Attribute über die App-R-Klasse referenzierte. `colorOnPrimary` kommt aus Material, `colorPrimary` aus AppCompat; beide Referenzen sind jetzt explizit den richtigen Bibliotheks-R-Klassen zugeordnet. #152 zeigte zunächst noch die falsche Zuordnung von `colorPrimary`; korrigiert. R8-Full-Mode bleibt separat zu prüfen.
+- ☑ 4.5 Jetifier entfernt (`79b6dd7`), Debug-Build #145 erfolgreich. Die Rückkehr zu AGP-Defaults für Ressourcen-IDs ist mit Debug-Build #154 erfolgreich; `colorOnPrimary` wird explizit aus Material, `colorPrimary` aus AppCompat referenziert. R8-Full-Mode bleibt separat zu prüfen.
 
 ### 5. Bibliotheken und Abschluss
 - ☑ 5.1 AndroidX Core 1.17.0 (Commit `945848e3`, Debug #97 erfolgreich), AppCompat 1.7.1 (Commit `f0cf862c`, Debug #99 erfolgreich) und Preference KTX 1.2.1 (Commit `98cfafa6`, Debug #100 erfolgreich). Neuere AndroidX-Versionen werden nur übernommen, wenn `minSdk 21` nachweislich unterstützt bleibt.
@@ -68,7 +68,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ◐ 5.5 Parser-Migration auf dem Gerät nach Build #113 als unauffällig bestätigt; automatische Parser-Unit-Tests in Commit `8dde20f` durch Debug-Build #122 erfolgreich. Offline-Test steht noch aus.
 
 ### 6. Weitere offene Projektpunkte
-- ◐ F1 Zweites Währungsfeld mit `layout_constraintVertical_bias="0"` oben am verfügbaren Bereich verankert (Commit `3c035372`); Debug-Build #117 erfolgreich. Neue Installationen erhalten EUR/USD (`b6364dd`); veraltete gespeicherte Codes fallen auf gültige Werte zurück (`f859270`). Der Dezimaltrenner im Währungsrechner akzeptiert jetzt Punkt und Komma; Berechnung normalisiert intern auf Punkt, Ausgabe bleibt gerätelokalisiert. Unit-Tests ergänzen beide Eingabeformen.
+- ◐ F1 Layout, EUR/USD-Defaults und Fallback alter gespeicherter Währungen wurden in #145 vom Nutzer erfolgreich getestet. Dezimaleingaben akzeptieren seit #154 Punkt und Komma; intern wird auf Punkt normalisiert, Ergebnisse folgen der Gerätesprache. Unit-Tests erfolgreich; Gerätetest dieser Korrektur steht noch aus.
 - ◐ B6 `app/src/main/assets/initial_exchange_rates.json` enthält einen gültigen Frankfurter-Fallback für Offline-Erststarts; `Data` übernimmt ihn nur bei leerem lokalem Cache. Beim manuellen Release wird dieselbe Datei vor dem Build mit aktuellen API-Daten überschrieben. Debug-Build #136 und Folge-Build #137 prüfen Code/Asset; Release-Pfad bleibt ohne ausdrückliche Freigabe ungetestet.
 - ☑ A9 Debug-Trigger durch den erfolgreichen Debug-CI-Lauf 49673886211 bestätigt.
 - ☑ E1 README-Badges und GitHub-Links auf `Chialya/Calculator-inator` sowie den eigenen F-Droid-Repository-Endpunkt umgestellt.
