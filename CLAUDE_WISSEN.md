@@ -63,8 +63,12 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen und Prüfergebnisse, ohne CI/
 
 ## Room / Singleton-Initialisierung
 - `AppDatabase.getDatabase()` verwendet `@Volatile` und Double-Checked Locking. Die zweite Prüfung von `INSTANCE` erfolgt innerhalb von `synchronized`, sodass parallele Erstzugriffe nicht nacheinander mehrere Room-Datenbankinstanzen erzeugen (Debug-Build #166 erfolgreich).
-- `CalculatorInputViewModel` verwendet für neue Verlaufseinträge direkt ein `HistoryRepository` und startet den Insert im eigenen `viewModelScope` auf `Dispatchers.IO`. Es erzeugt kein zweites, manuell verwaltetes `HistoryViewModel` mehr. Dadurch bleibt die Coroutine-Lifecycle-Verantwortung beim tatsächlich durch den ViewModelProvider verwalteten ViewModel.
+- `CalculatorInputViewModel` verwendet für neue Verlaufseinträge direkt ein `HistoryRepository` und startet den Insert im eigenen `viewModelScope` auf `Dispatchers.IO`. Es erzeugt kein zweites, manuell verwaltetes `HistoryViewModel` mehr. Dadurch bleibt die Coroutine-Lifecycle-Verantwortung beim tatsächlich durch den ViewModelProvider verwalteten ViewModel (Debug-Build #168 erfolgreich und vom Nutzer bestätigt).
 
+
+## Activity-Menü
+- `MainActivity.onCreateOptionsMenu()` gibt nach dem Inflaten des Menüs `true` zurück.
+- `onOptionsItemSelected()` gibt für die beiden tatsächlich behandelten Menüaktionen explizit `true` zurück und delegiert unbekannte IDs an `super`. Damit wird die Menüaktion korrekt als verarbeitet markiert.
 
 ## Verlaufspanel / Zurück-Navigation
 - `DraggablePanel` muss `isOpen` in `smoothPanelOpen()` und `smoothPanelClose()` selbst aktualisieren, damit Gesten und Zurück-Navigation denselben Zustand sehen. Ein Zurück-Callback darf sich nach dem ersten Schließen nicht dauerhaft mit `remove()` entfernen.
