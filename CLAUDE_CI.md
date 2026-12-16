@@ -43,3 +43,5 @@ DSK-Schlüssel über Secrets, Alias `synocourier` – derselbe gemeinsame Schlü
 - Cache-Schluessel ist an Ubuntu, Android-37-Preview und Build-Tools 36 gebunden. Nur bei Cache-Miss werden SDK-Pakete und Lizenzen erneut geladen.
 - Der vorhandene Gradle-Cache aus `setup-java@v6` bleibt unveraendert aktiv.
 - Nach Aenderungen an SDK-Versionen/Komponenten den Cache-Schluessel erhoehen.
+
+- Build #230 hat den neuen Android-SDK-Cache im Cache-Miss-Fall erfolgreich validiert und den Cache erstmalig gespeichert. Der naechste echte Build sollte die SDK-Pakete aus dem Cache wiederherstellen.
