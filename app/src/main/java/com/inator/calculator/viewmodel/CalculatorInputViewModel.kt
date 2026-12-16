@@ -6,19 +6,26 @@ import androidx.core.text.isDigitsOnly
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
 import com.inator.calculator.R
 import com.inator.calculator.model.History
+import com.inator.calculator.repository.AppDatabase
+import com.inator.calculator.repository.HistoryRepository
 import com.inator.calculator.repository.toExpression
 import com.inator.calculator.repository.toSimpleString
 import com.ezylang.evalex.Expression
 import java.math.BigDecimal
 import java.text.SimpleDateFormat
 import java.util.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class CalculatorInputViewModel(application: Application) : AndroidViewModel(application) {
     private val operators = listOf('^', '÷', '×', '+', '-')
     private val numRegex = "-?[0-9]+\\.?[0-9]*".toRegex()
-    private val historyViewModel = HistoryViewModel(application)
+    private val historyRepository = HistoryRepository(
+        AppDatabase.getDatabase(application).getHistoryDao()
+    )
 
     private val inputMutableLiveData = MutableLiveData("")
     val inputLiveData: LiveData<String> = inputMutableLiveData
@@ -135,7 +142,9 @@ class CalculatorInputViewModel(application: Application) : AndroidViewModel(appl
         val calendar = Calendar.getInstance()
         val date = SimpleDateFormat("dd MMM", Locale.getDefault()).format(calendar.time)
         val history = History(expression, answer, date)
-        historyViewModel.insertHistory(history)
+        viewModelScope.launch(Dispatchers.IO) {
+            historyRepository.insert(history)
+        }
     }
 
     private fun insert(input: String) {
