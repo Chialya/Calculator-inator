@@ -34,22 +34,22 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :app:generateDebugBuildConfig
 > Task :app:packageDebugResources
 > Task :app:processDebugNavigationResources
-> Task :app:mergeDebugResources
 > Task :app:parseDebugLocalResources
-> Task :app:dataBindingGenBaseClassesDebug
-> Task :app:generateDebugRFile
+> Task :app:mergeDebugResources
 > Task :app:javaPreCompileDebug
+> Task :app:dataBindingGenBaseClassesDebug
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:mergeDebugAssets
 > Task :app:compressDebugAssets
+> Task :app:generateDebugRFile
 > Task :app:generateDebugGlobalSynthetics
 > Task :app:checkDebugDuplicateClasses
 > Task :app:desugarDebugFileDependencies
 > Task :app:kspDebugKotlin
 > Task :app:mergeExtDexDebug
 > Task :app:mergeLibDexDebug
-> Task :app:mapDebugSourceSetPaths
 > Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
 > Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
@@ -60,16 +60,20 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :app:stripDebugDebugSymbols NO-SOURCE
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
-> Task :app:processDebugManifestForPackage
 > Task :app:writeDebugSigningConfigVersions
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:processDebugManifestForPackage
 > Task :app:javaPreCompileDebugUnitTest
+> Task :app:preDebugAndroidTestBuild SKIPPED
 > Task :app:extractProguardFiles
 > Task :app:processDebugResources
 
 > Task :app:compileDebugKotlin FAILED
-e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/fragments/CurrencyFragment.kt:126:76 Unresolved reference 'colorError'.
+e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/repository/ConverterRepository.kt:6:12 Unresolved reference 'mariuszgromada'.
+e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/repository/ConverterRepository.kt:83:9 Unresolved reference 'Expression'.
+e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/widget/CalcWidget.kt:15:12 Unresolved reference 'mariuszgromada'.
+e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/widget/CalcWidget.kt:81:37 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/widget/CalcWidget.kt:81:43 Unresolved reference 'Expression'.
 
 [Incubating] Problems report is available at: file:///home/runner/work/Calculator-inator/Calculator-inator/build/reports/problems/problems-report.html
 
@@ -92,10 +96,10 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 1m 36s
+BUILD FAILED in 1m 55s
 34 actionable tasks: 34 executed
 
 ---
-Run: https://github.com/Chialya/Calculator-inator/actions/runs/49733235715
-Commit: 4fb2d362f8f0a3eaa995f07f624c5aabd9c00819
-Zeit: 2026-12-16T06:17:12Z
+Run: https://github.com/Chialya/Calculator-inator/actions/runs/49735872179
+Commit: 9ff93c3310ab3a9b0ea201fd4c5d1b35fa267b67
+Zeit: 2026-12-16T06:35:37Z
