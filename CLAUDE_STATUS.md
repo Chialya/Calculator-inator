@@ -4,6 +4,7 @@ Stand: 16.12.2026 (CI-Optimierung)
 Branch: main
 
 ## Abgeschlossen
+- Build #230: Debug-CI erfolgreich; Android-37-SDK-Installation bei Cache-Miss erfolgreich, SDK-Cache wurde anschließend gespeichert. Damit ist der neue Calculator-SDK-Cache technisch geprüft und initial befüllt.
 - Android-17-Kompatibilität und Edge-to-edge.
 - Rechner-, Umrechner- und Währungseingabe auf dem Pixel 7 getestet.
 - Verlauf-Löschung mit Undo/Timer getestet.
@@ -34,7 +35,7 @@ Branch: main
 - Nächste Korrektur: optionale Lombok-Generated-Metadaten für R8 mit einer eng begrenzten `-dontwarn lombok.Generated`-Regel behandeln. EvalEx deklariert Lombok upstream als `provided`, also nicht als Laufzeitabhängigkeit.
 
 ## Aktuell
-- Android-SDK-Cache in der Debug-/Release-CI ergänzt: nur die benötigte API-37-Preview-Plattform und Build-Tools 36.0.0 sowie Platform-Tools/Lizenzen werden gezielt verwaltet; SDK-Installation nur bei Cache-Miss. Cache-Pfade sind auf die benötigten SDK-Pakete begrenzt.
+- Android-SDK-Cache in der Debug-/Release-CI ergänzt: nur die benötigte API-37-Preview-Plattform und Build-Tools 36.0.0 sowie Platform-Tools/Lizenzen werden gezielt verwaltet; SDK-Installation nur bei Cache-Miss. Cache-Pfade sind auf die benötigten SDK-Pakete begrenzt. Build #230 hat den Cache-Miss-Pfad erfolgreich ausgeführt und den Cache gespeichert.
 - Gradle-Cache war bereits aktiv und bleibt bestehen.
 - F-Droid-Workflow cached Android Build-Tools 36.0.0; Platform-Tools werden vom Setup-Action bereitgestellt. Build 34 scheiterte nach erfolgreicher fdroidserver-Installation, weil `aapt` nicht im PATH lag; der Pfad wird jetzt explizit ergänzt. Build 36/37 zeigten zusätzlich, dass `setup-android` ohne explizite Paketliste das veraltete SDK-Paket `tools` anfordert. Korrektur: nur `platform-tools` explizit anfordern. Build 38 erfolgreich: SDK-Setup, Build-Tools-Cache, fdroidserver-Installation, APK-Prüfung, Indexerstellung und Veröffentlichung auf `gh-pages` abgeschlossen.
 - F-Droid-APK-Analysecache (`fdroid/tmp`) war bereits vorhanden und bleibt bestehen. Build-Tools-Cache wurde in Build 38 erfolgreich angelegt. fdroidserver selbst wird auf frischen GitHub-Runnern weiterhin installiert; persistente Runner/Container würden dafür unverhältnismäßig mehr Wartung bedeuten.
@@ -51,7 +52,7 @@ Branch: main
 
 ## Nächster Schritt
 - Beim nächsten F-Droid-Lauf prüfen, dass der Build-Tools-Cache wiederhergestellt wird (Cache-Hit).
-- Android-SDK-Cache beim nächsten gezielten Calculator-Build auf Cache-Hit kontrollieren.
+- Beim nächsten Calculator-Build prüfen, dass der Android-SDK-Cache wiederhergestellt wird (Cache-Hit).
 - Den offenen Release-Pfad separat weiterprüfen.
 
 ## Regeln
