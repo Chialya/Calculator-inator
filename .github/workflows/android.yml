@@ -183,6 +183,7 @@ jobs:
         ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
       run: |
         set -euo pipefail
+        # Release-Unit-Tests laufen über die vorhandene Debug-Testvariante.
         if [ "$IS_RELEASE" = "true" ]; then
           ./gradlew assembleRelease testDebugUnitTest lintRelease 2>&1 | tee build.log
         else
