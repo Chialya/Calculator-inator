@@ -51,6 +51,9 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen und Prüfergebnisse, ohne CI/
 - Dezimale Währungseingaben akzeptieren Komma und Punkt. `String.toDecimalValue()` normalisiert Komma intern auf Punkt; `Double.formatCurrencyAmount()` formatiert Ergebnisse mit der Gerätesprache (in Deutschland Komma). Dadurch werden Eingaben wie `12,34` und `12.34` sofort berechnet, während die Ausgabe lokal formatiert bleibt. Tests liegen in `CurrencyDecimalInputTest`.
 
 
+## Wechselkurs-Aktualisierung beim App-Start
+- `CurrencyFragment` prüft das gespeicherte Datum `_date` aus `Exchange-Rates`. Ein Abruf ist erforderlich, wenn kein gültiges Datum existiert, das Datum in der Zukunft liegt oder der gespeicherte Kursstand mindestens 24 Stunden alt ist. Die frühere Bedingung war invertiert und wurde korrigiert.
+
 ## ConverterRepository
 - `ConverterRepository` verwendet eine `@Volatile`-Singleton-Referenz mit Double-Checked Locking und speichert nur `applicationContext.resources`, keine Activity-Referenz. So wird die Initialisierung bei parallelen Zugriffen abgesichert.
 

@@ -47,16 +47,22 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
         ViewCompat.setOnApplyWindowInsetsListener(binding.refreshButton) { _, _ ->
             WindowInsetsCompat.CONSUMED
         }
-        val sharedPrefs = context?.getSharedPreferences("Exchange-Rates", Context.MODE_PRIVATE)
-        val todayDate = Calendar.getInstance().time
-        val lastUpdatedDateString = sharedPrefs?.getString("_date", "null")
+        val sharedPrefs = requireContext().getSharedPreferences("Exchange-Rates", Context.MODE_PRIVATE)
+        val todayMillis = Calendar.getInstance().timeInMillis
+        val lastUpdatedDate = sharedPrefs.getString("_date", null)?.let { date ->
+            runCatching {
+                SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).apply {
+                    isLenient = false
+                }.parse(date)?.time
+            }.getOrNull()
+        }
 
-        if (lastUpdatedDateString == "null") {
+        // Fehlende/ungueltige oder mindestens einen Tag alte Kurse beim Start aktualisieren.
+        if (lastUpdatedDate == null ||
+            lastUpdatedDate > todayMillis ||
+            todayMillis - lastUpdatedDate >= MILLIS_PER_DAY
+        ) {
             getExchangeRates()
-        } else {
-            val lastUpdatedDate =
-                SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).parse(lastUpdatedDateString!!)
-            if (todayDate.time - lastUpdatedDate!!.time < MILLIS_PER_DAY) getExchangeRates()
         }
 
         exchangeRatesViewModel.isFetching(requireContext())
