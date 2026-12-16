@@ -16,7 +16,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - F3 Quellenhinweis behoben und gepusht: Commit `46299fd` (Ursache: `textColorSecondary` ist eine `ColorStateList`, keine direkt nutzbare Farbe). Offline-Verhalten noch separat testen.
 - EUR ist in der Währungsliste vorhanden (Gerätetest bestätigt).
 - Zuletzt erfolgreich gebaut: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4, Room 2.7.2 und `compileSdk 36` (Debug-CI-Lauf 49673886211).
-- Aktuelle Toolchain-Umstellung: AGP 9.5.3, Gradle 9.6.0, integriertes Kotlin (AGP-Standard KGP 2.2.10) und KSP 2.3.15 sind mit dem letzten Debug-CI-Lauf erfolgreich validiert. BuildConfig ist explizit im App-Modul aktiviert.
+- Aktuelle Toolchain: AGP 9.5.3, Gradle 9.6.0, integriertes Kotlin (KGP 2.2.10) und KSP 2.3.15 waren erfolgreich validiert. Upgrade auf AGP 9.6.0 / Gradle 9.9.3 läuft (Commits `27cb5c54` und `aad733dd`); AGP 9.6 verwendet standardmäßig KGP 2.5.0. CI-Auswertung steht aus.
 - `compileSdk 37` und Android-17-SDK-Installation sind mit Debug-Build #92 (Run-ID `49682299367`, Commit `56dd0cc6`) erfolgreich validiert. `targetSdk 37` wurde mit Commit `d5ae2018` gesetzt; Debug-Build #93 (Run-ID `49682978353`) erfolgreich und installiert. Der Nutzer meldet den Android-17-Gerätetest als unauffällig; Rechner, Umrechner, Einstellungen, Tastatur und weitere Funktionen laufen nach bisheriger Prüfung. `minSdk 21` bleibt erhalten. Edge-to-Edge und die statischen Android-17-Prüfungen sind abgeschlossen.
 - Widget-Kontrast: Build #77 zeigt nach Gerätetest weiße Zahlen. Die Tasten-/Displayfarbe wird zusätzlich per `RemoteViews.setTextColor()` gesetzt.
 - Debug-Updateproblem erkannt: CI hatte den DSK-Schlüssel nur für Releases vorbereitet. Debug-APKs nutzten daher pro Runner einen anderen temporären Android-Debug-Schlüssel und waren zwischen CI-Läufen nicht aktualisierbar. Workflow korrigiert: Debug und Release verwenden denselben dauerhaften DSK-Schlüssel. Build #78 muss installiert werden; wegen des Signaturwechsels gegenüber #77 ist dafür einmalig eine Neuinstallation nötig. Danach sollten Debug-Updates direkt funktionieren.
@@ -37,6 +37,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ 1.2 Erste Toolchain-Stufe: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4 und Java/JVM 17; Debug-CI erfolgreich.
 - ☑ 1.3 Room auf 2.7.2 aktualisiert und `compileSdk 36` gesetzt; Debug-CI erfolgreich.
 - ☑ 1.4 Migration auf AGP 9.5.3, Gradle 9.6.0, integriertes Kotlin und KSP 2.3.15; Debug-CI erfolgreich.
+- ◐ 1.5 Upgrade auf AGP 9.6.0 und Gradle 9.9.3; KGP-Standard 2.5.0 und Build-Tools 37.0.0. Debug-CI-Auswertung läuft.
 
 ### 2. Android 16 als Mindestziel
 - ☑ 2.1 `compileSdk 36` gesetzt und im Debug-CI-Lauf 49673886211 erfolgreich gebaut.
@@ -55,7 +56,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 ### 4. Kotlin und Architektur
 - ◐ 4.1 Kotlin-Codeprüfung läuft. Widget-Rücktaste abgesichert (`c214ccfa`); Parser-Unit-Tests ergänzt (`8dde20f`); Singleton-Initialisierung des Kurs-Repositorys thread-sicher gemacht (`b86ede15`). CI-Auswertung folgt.
 - ☐ 4.2 Nur dort modernisieren, wo es Stabilität, Wartbarkeit oder Android-Kompatibilität verbessert; keine pauschale Neuschreibung.
-- ☐ 4.3 Coroutines, Lifecycle, Room/KSP und Netzwerkzugriff auf zueinander passende stabile Versionen aktualisieren. Coroutines-Update benötigt zunächst eine kompatible Kotlin/AGP-Entscheidung.
+- ◐ 4.3 Coroutines 1.11.0 ist mit Kotlin 2.2.20+ kompatibel; AGP 9.6 bringt KGP 2.5.0 als Standard. Nach erfolgreicher Toolchain-Validierung Coroutines aktualisieren. Lifecycle bleibt vorerst 2.6.1, da minSdk 21 bei neueren AndroidX-Artefakten nicht gesichert ist.
 - ☐ 4.4 Room-Datenbank und Verlauf nach jedem relevanten Update testen.
 - ☐ 4.5 Alte Gradle-Properties, Jetifier und nicht mehr benötigte Konfigurationen erst entfernen, wenn nachweislich entbehrlich.
 
