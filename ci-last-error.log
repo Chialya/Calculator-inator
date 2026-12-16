@@ -1,18 +1,40 @@
-Exception in thread "main" java.lang.RuntimeException: Could not load wrapper properties from '/home/runner/work/Calculator-inator/Calculator-inator/gradle/wrapper/gradle-wrapper.properties'.
-	at org.gradle.wrapper.WrapperExecutor.<init>(WrapperExecutor.java:63)
-	at org.gradle.wrapper.WrapperExecutor.forWrapperPropertiesFile(WrapperExecutor.java:46)
-	at org.gradle.wrapper.GradleWrapperMain.main(GradleWrapperMain.java:62)
-Caused by: java.net.URISyntaxException: Illegal character in scheme name at index 5: https\://services.gradle.org/distributions/gradle-9.9.3-bin.zip
-	at java.base/java.net.URI$Parser.fail(URI.java:2976)
-	at java.base/java.net.URI$Parser.checkChars(URI.java:3147)
-	at java.base/java.net.URI$Parser.parse(URI.java:3173)
-	at java.base/java.net.URI.<init>(URI.java:623)
-	at org.gradle.wrapper.WrapperExecutor.readDistroUrl(WrapperExecutor.java:82)
-	at org.gradle.wrapper.WrapperExecutor.prepareDistributionUri(WrapperExecutor.java:69)
-	at org.gradle.wrapper.WrapperExecutor.<init>(WrapperExecutor.java:55)
-	... 2 more
+Downloading https://services.gradle.org/distributions/gradle-9.9.3-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%............80%.............90%.............100%
+
+Welcome to Gradle 9.9.3!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.3/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+A problem occurred configuring root project 'Calculator-inator'.
+> Could not resolve all artifacts for configuration 'classpath'.
+   > Could not find com.android.tools.build:gradle:9.6.0.
+     Searched in the following locations:
+       - https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.6.0/gradle-9.6.0.pom
+       - https://repo.maven.apache.org/maven2/com/android/tools/build/gradle/9.6.0/gradle-9.6.0.pom
+       - https://plugins.gradle.org/m2/com/android/tools/build/gradle/9.6.0/gradle-9.6.0.pom
+     Required by:
+         buildscript of root project 'Calculator-inator'
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 7s
 
 ---
-Run: https://github.com/Chialya/Calculator-inator/actions/runs/49738707862
-Commit: 27cb5c54e4b9202f891d59eda19fc7de31398a93
-Zeit: 2026-12-16T06:53:16Z
+Run: https://github.com/Chialya/Calculator-inator/actions/runs/49738729219
+Commit: aad733dd86cc5652cf1752cb7607a3a7f335bebc
+Zeit: 2026-12-16T06:53:40Z
