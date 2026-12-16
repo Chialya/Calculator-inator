@@ -8,7 +8,8 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - Keine unnötige Neuentwicklung oder Architektur-Umbauten.
 - App-ID, Signatur und F-Droid-Veröffentlichung bleiben erhalten.
 
-## Stand (16.12.2026, aktualisiert nach CI-Optimierung und Build #230)
+## Stand (16.12.2026, Schriftgewicht-Anpassung)
+- Manrope-Gewichte angepasst: normale Texte 500, Medium-Styles 600, Bold 700. Die variable TTF wird über eine Font-Family-Ressource mit expliziten Weight-/Variation-Mappings angesprochen. Debug-Build zur visuellen Prüfung durch den Nutzer ausstehend.
 - Build #188: vom Nutzer auf dem Gerät getestet und als fehlerfrei bestätigt.
 - Build #189: CI erfolgreich; vom Nutzer nicht manuell getestet.
 - Build #190: CI erfolgreich und vom Nutzer getestet; EvalEx-Auswertung durch Regressionstests abgedeckt.

@@ -1,6 +1,6 @@
 # Calculator-inator – Arbeitsstatus
 
-Stand: 16.12.2026 (CI-Optimierung)
+Stand: 16.12.2026 (Manrope-Gewichte angepasst)
 Branch: main
 
 ## Abgeschlossen
@@ -35,6 +35,7 @@ Branch: main
 - ProGuard-Korrektur `-dontwarn lombok.Generated` ist im Commit `bafec315` enthalten. Build #230 bestätigt den Debug-Build mit dieser Regel; der Release-R8-Pfad muss noch durch einen manuellen Release-Test geprüft werden.
 
 ## Aktuell
+- Manrope-Schriftgewichte angepasst: normal 500, Medium 600, Bold 700. `manrope_family.xml` mappt Android-Schriftgewichte auf die variable `manrope.ttf`; Light- und Dark-Theme verwenden diese Font-Family. Debug-Build zur visuellen Prüfung durch den Nutzer ausstehend.
 - Android-SDK-Cache in der Debug-/Release-CI ergänzt: nur die benötigte API-37-Preview-Plattform und Build-Tools 36.0.0 sowie Platform-Tools/Lizenzen werden gezielt verwaltet; SDK-Installation nur bei Cache-Miss. Cache-Pfade sind auf die benötigten SDK-Pakete begrenzt. Build #230 hat den Cache-Miss-Pfad erfolgreich ausgeführt und den Cache gespeichert.
 - Gradle-Cache war bereits aktiv und bleibt bestehen.
 - F-Droid-Workflow cached Android Build-Tools 36.0.0; Platform-Tools werden vom Setup-Action bereitgestellt. Build 34 scheiterte nach erfolgreicher fdroidserver-Installation, weil `aapt` nicht im PATH lag; der Pfad wird jetzt explizit ergänzt. Build 36/37 zeigten zusätzlich, dass `setup-android` ohne explizite Paketliste das veraltete SDK-Paket `tools` anfordert. Korrektur: nur `platform-tools` explizit anfordern. Build 38 erfolgreich: SDK-Setup, Build-Tools-Cache, fdroidserver-Installation, APK-Prüfung, Indexerstellung und Veröffentlichung auf `gh-pages` abgeschlossen.
