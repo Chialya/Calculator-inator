@@ -21,9 +21,12 @@
 - Schreibfehler dürfen den ursprünglichen Absturzhandler nicht blockieren.
 
 ## Technische Randbedingungen
-- minSdk 36 (Android 16), compileSdk 37, targetSdk 37, JDK 17.
+- minSdk 36 (Android 16), compileSdk 37, targetSdk 37.
+- JDK 21 für Gradle/CI und Robolectric; Java-Quell-/Bytecodeziel bleibt 17.
 
 ## Room-DAO-Tests
-- Lokale JVM-Tests verwenden Robolectric 4.18.1 mit SDK 35 und `androidx.arch.core:core-testing` 2.2.0. SDK 36 und 37 lassen sich mit dieser Robolectric-Version nicht initialisieren. SDK 35 ist ausschließlich die Testlaufzeit; die App selbst bleibt bei minSdk 36 / targetSdk 37.
+- Lokale JVM-Tests verwenden Robolectric 4.18.1 mit SDK 37 und `androidx.arch.core:core-testing` 2.2.0.
+- Robolectric 4.18.1 benötigt für Android API 36/37 Java 21; CI und Gradle-Java-Toolchain verwenden deshalb JDK 21. Die App bleibt bei minSdk 36 / targetSdk 37.
 - Die Datenbank wird pro Test als In-Memory-Room-Datenbank angelegt und danach geschlossen.
+- `HistoryDao.insert` liefert `Unit`; die automatisch generierte ID wird nicht in das übergebene Entity-Objekt zurückgeschrieben. Tests lesen sie deshalb aus dem von Room beobachteten Datenbankergebnis.
 - Getestet werden Insert/Auto-ID, LiveData-Reihenfolge, Löschen eines Eintrags und vollständiges Leeren.

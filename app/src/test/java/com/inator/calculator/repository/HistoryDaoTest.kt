@@ -48,11 +48,11 @@ class HistoryDaoTest {
         val observed = observeHistory()
         try {
             dao.insert(entry)
-            assertTrue(entry.eid > 0)
-            assertEquals(listOf(entry.eid), observed.last.map { it.eid })
-            assertEquals("12 × 3", observed.last.single().expr)
-            assertEquals("36", observed.last.single().answer)
-            assertEquals("16.12.2026", observed.last.single().date)
+            val stored = observed.last.single()
+            assertTrue(stored.eid > 0)
+            assertEquals("12 × 3", stored.expr)
+            assertEquals("36", stored.answer)
+            assertEquals("16.12.2026", stored.date)
         } finally {
             observed.close()
         }
@@ -76,15 +76,18 @@ class HistoryDaoTest {
 
     @Test
     fun deleteRemovesOnlyRequestedEntry() = runBlocking {
-        val first = History("1 + 1", "2", "first")
-        val second = History("2 + 2", "4", "second")
-        dao.insert(first)
-        dao.insert(second)
+        dao.insert(History("1 + 1", "2", "first"))
+        dao.insert(History("2 + 2", "4", "second"))
 
         val observed = observeHistory()
         try {
-            dao.delete(first.eid)
-            assertEquals(listOf(second.eid), observed.last.map { it.eid })
+            val firstId = observed.last.first { it.expr == "1 + 1" }.eid
+            val secondId = observed.last.first { it.expr == "2 + 2" }.eid
+            assertTrue(firstId > 0)
+            assertTrue(secondId > 0)
+
+            dao.delete(firstId)
+            assertEquals(listOf(secondId), observed.last.map { it.eid })
         } finally {
             observed.close()
         }

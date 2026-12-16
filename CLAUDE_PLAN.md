@@ -13,7 +13,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - Build #189: CI erfolgreich; vom Nutzer nicht manuell getestet.
 - Build #190: CI erfolgreich und vom Nutzer getestet; EvalEx-Auswertung durch Regressionstests abgedeckt.
 - Build #191: CI erfolgreich und vom Nutzer getestet; offene Verlauf-Löschungen werden beim Zerstören der History-View zuverlässig abgeschlossen.
-- Build #193: CI erfolgreich und vom Nutzer auf Android 17 getestet; minSdk 36 (Android 16) bestätigt.
+- Build #193: CI erfolgreich und vom Nutzer auf Android 17 getestet; minSdk 36 bestätigt.
 - Build #195: AppCompat 1.8.0 und AndroidX Core 1.19.1 erfolgreich durch CI gebaut.
 - Build #196: Room 2.8.5 erfolgreich durch CI gebaut.
 - Build #197: Lifecycle 2.11.1 erfolgreich durch CI gebaut.
@@ -32,7 +32,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 2. Room-Datenbank und Verlauf abschließend prüfen. (Codeprüfung und Gerätetest abgeschlossen; DAO-Tests folgen in Schritt 5.)
 3. Bibliothekskompatibilität für Android 16/17 prüfen; keine Rücksicht auf ältere Android-Versionen. AppCompat 1.8.0, Core 1.19.1, Room 2.8.5 und Lifecycle 2.11.1 sind aktualisiert und per CI bestätigt. Coroutines 1.10.2 bleibt wegen Kotlin 2.2.10; Preference 1.2.1 und ConstraintLayout 2.2.2 sind stabil aktuell. Material Components 1.13.0 bleibt vorerst unverändert.
 4. Lizenz- und F-Droid-Verträglichkeit aller Laufzeitabhängigkeiten prüfen. Direkte Laufzeitbibliotheken sind nach bisheriger Prüfung FOSS (überwiegend Apache-2.0). Manrope wird lokal unter SIL OFL 1.1 eingebunden; Lizenztext liegt im Repository und wird zusätzlich in die APK-Assets aufgenommen. Die Länderflaggen stammen aus dem ursprünglichen GPL-3.0-Projektstand (Commit `cf605bb`, 2021); die übrigen App-Vektorgrafiken wurden ebenfalls im GPL-lizenzierten Upstream-Projekt gepflegt. Transitive Abhängigkeiten sind noch abschließend zu prüfen.
-5. Unit-Tests, Lint und Offlinebetrieb vervollständigen. Vier Room-DAO-Tests für Insert/Auto-ID, LiveData-Reihenfolge und Löschfunktionen ergänzt. Robolectric 4.18.1 unterstützt API 37; laut offizieller Kompatibilitätstabelle benötigt es für API 36/37 Java 21. CI und Java-Toolchain daher auf JDK 21 umgestellt; DAO-Tests laufen wieder auf API 37. Java-Quell-/Bytecodeziel bleibt 17, App-Plattform minSdk 36 / targetSdk 37.
+5. Unit-Tests, Lint und Offlinebetrieb vervollständigen. Vier Room-DAO-Tests für Insert/Auto-ID, LiveData-Reihenfolge und Löschfunktionen ergänzt. Robolectric 4.18.1 unterstützt API 37; laut offizieller Kompatibilitätstabelle benötigt es für API 36/37 Java 21. CI und Java-Toolchain daher auf JDK 21 umgestellt; DAO-Tests laufen auf API 37. Build #207 bestätigte JDK 21 und die API-37-Kompilierung; zwei Testfehler waren fehlerhafte Testannahmen zur von Room generierten ID, nicht Plattformprobleme. Die Tests lesen die IDs jetzt aus den gespeicherten LiveData-Ergebnissen. Java-Quell-/Bytecodeziel bleibt 17, App-Plattform minSdk 36 / targetSdk 37.
 6. Release-Pfad und mitgelieferte Wechselkurse abschließend prüfen.
 7. AGP/Gradle/Kotlin nur bei stabilen, kompatiblen Versionen aktualisieren.
 
