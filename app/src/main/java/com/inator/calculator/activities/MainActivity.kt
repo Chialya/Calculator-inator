@@ -1,12 +1,16 @@
 package com.inator.calculator.activities
 
 import android.content.Intent
+import android.content.res.Configuration
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.preference.PreferenceManager
 import androidx.core.content.getSystemService
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -33,6 +37,29 @@ class MainActivity : AppCompatActivity() {
 
     val topAppBar get() = binding.topAppBar
     val historyBar get() = binding.historyBar
+
+    override fun onResume() {
+        super.onResume()
+        if (::binding.isInitialized) {
+            val legacy = PreferenceManager.getDefaultSharedPreferences(this)
+                .getString("calculator_design", "material3") == "legacy"
+            val isDarkMode = (resources.configuration.uiMode and
+                Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+            updateCalculatorTabAppearance(legacy, isDarkMode)
+        }
+    }
+
+    fun updateCalculatorTabAppearance(legacy: Boolean, isDarkMode: Boolean) {
+        val tint = if (legacy && isDarkMode) {
+            ColorStateList(
+                arrayOf(intArrayOf(android.R.attr.state_selected), intArrayOf()),
+                intArrayOf(Color.parseColor("#acc7ff"), Color.WHITE)
+            )
+        } else {
+            null
+        }
+        binding.tabLayout.setTabIconTint(tint)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
