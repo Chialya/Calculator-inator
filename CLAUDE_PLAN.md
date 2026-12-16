@@ -43,7 +43,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ 2.2 `targetSdk 36` gesetzt; Debug-CI-Lauf #70 (49676998945) erfolgreich. Geräte-Verhaltensprüfung folgt nach den Insets-Anpassungen.
 - ☑ 2.3 Edge-to-Edge und Window-Insets umgesetzt: MainActivity und SettingsActivity behandeln Systemleisten-Insets am jeweiligen Activity-Root; Fragment-Inhalte liegen innerhalb des gepaddeten Main-Roots. Debug-CI-Lauf #72 (49677634459) erfolgreich.
 - ☑ 2.4 Statische Prüfung abgeschlossen: Manifest ohne Orientierungs-/Aspect-Ratio-Sperren, `allowBackup=true` ohne eigene Backup-Regeldatei; keine eigenen alten Back-Callbacks. Widget ist horizontal/vertikal skalierbar und nutzt ab API 23 immutable PendingIntents. Praktische Funktionsprüfung folgt mit 2.5.
-- ◐ 2.5 Debug-Build und Gerätetest auf Pixel 7 / Android 17 erfolgreich: Insets, alle drei Bereiche, Tastatur, Einstellungen und Zurück-Geste geprüft. Dabei wurde geringer Textkontrast im Rechner-Widget entdeckt; weiße Schrift für Display und alle Tasten umgesetzt, abschließender Widget-Test nach CI-Build ausstehend.
+- ☑ 2.5 Debug-Build und Gerätetest auf Pixel 7 / Android 17 erfolgreich: Insets, alle drei Bereiche, Tastatur, Einstellungen und Zurück-Geste geprüft. Widget-Kontrast nach Build #77 ebenfalls vom Nutzer bestätigt (weiße Zahlen).
 
 ### 3. Android 17 als bevorzugtes Ziel
 - ☑ 3.1 Stabile AGP-Version mit API-37-Unterstützung ausgewählt: AGP 9.5.3.
