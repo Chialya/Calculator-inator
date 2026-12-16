@@ -2,23 +2,30 @@
 
 ## Ziel
 Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah am bisherigen Calculator-inator.
-- Programmiersprache: Kotlin.
-- Zielplattform: Android 16/17 (compileSdk 37, targetSdk 37).
+- Kotlin als Hauptsprache.
+- Android 16/17: compileSdk 37, targetSdk 37.
 - minSdk 21 bleibt erhalten.
-- Keine unnötige Neuentwicklung oder Architektur-Umbauten. App-ID, Signatur und F-Droid-Veröffentlichung bleiben erhalten.
+- Keine unnötige Neuentwicklung oder Architektur-Umbauten.
+- App-ID, Signatur und F-Droid-Veröffentlichung bleiben erhalten.
 
-## Aktueller Stand (16.12.2026)
-- Wechselkursabrufe sind ausschließlich manuell; Offlinekurse bleiben lokal verfügbar.
-- Android-17-Gerätetest für Insets, Rechner, Umrechner, Einstellungen und Tastatur war erfolgreich.
-- Währungseingabe und Verlauf-Löschverhalten sind vom Nutzer erfolgreich getestet.
-- Die Builds #186 und #187 stürzten beim Auflösen des eigenen Theme-Attributs `rateInfoErrorColor` ab. Das Attribut wurde deshalb vollständig entfernt; die Fußzeilenfarben werden direkt aus Day-/Night-Farbressourcen geladen.
+## Stand (16.12.2026)
+- Build #188 erfolgreich; der Nutzer hat die App auf dem Gerät getestet und als fehlerfrei bestätigt.
+- Android-17-Gerätetest für Insets, Rechner, Umrechner, Einstellungen und Tastatur erfolgreich.
+- Währungseingabe, Verlauf-Löschung und manuelle Kursaktualisierung erfolgreich getestet.
+- Kursabrufe erfolgen ausschließlich manuell; Offlinekurse bleiben lokal verfügbar.
+- Crash-Protokoll ist integriert und hat den Fehler in der Kursfußzeile diagnostizierbar gemacht.
 - App-ID: de.dasuku.calculator_inator; Namespace: com.inator.calculator.
 
-## Laufende Arbeiten
-- Crash-Protokoll: Bei unbehandeltem Absturz wird eine Datei calculator-inator-crash.txt geschrieben. Android 10+ speichert sie unter Downloads/Calculator-inator; ältere Android-Versionen nutzen den App-spezifischen Download-Ordner. Enthalten sind Zeitpunkt, App-Version, Gerät, Android-Version, Thread und maximal 12.000 Zeichen Stacktrace. Keine laufenden Logs, Eingaben oder Berechnungsverläufe. Danach wird Androids ursprünglicher Absturzhandler aufgerufen.
-- Währungsfußzeile anhand des Crash-Berichts gezielt reparieren; keine spekulativen Änderungen.
+## Modernisierungsfahrplan
+1. Kotlin-Codeprüfung und Regressionstests für die Rechenlogik.
+2. Room-Datenbank und Verlauf abschließend prüfen.
+3. Bibliothekskompatibilität und minSdk-21-Verträglichkeit prüfen.
+4. Lizenz- und F-Droid-Verträglichkeit aller Laufzeitabhängigkeiten prüfen.
+5. Unit-Tests, Lint und Offlinebetrieb vervollständigen.
+6. Release-Pfad und mitgelieferte Wechselkurse abschließend prüfen.
+7. AGP/Gradle/Kotlin nur bei stabilen, kompatiblen Versionen aktualisieren.
 
 ## Vorgehen
-- Kleine, nachvollziehbare Commits.
-- Nach jedem relevanten Code-Commit Debug-Build auslösen und CI-Ergebnis prüfen.
+- Kleine, nachvollziehbare Schritte; pro Schritt ein Commit und ein Debug-CI-Lauf.
+- Funktionierende UI und vom Nutzer bestätigte Eingabeabläufe nicht ohne konkreten Grund verändern.
 - Release ausschließlich nach ausdrücklicher Freigabe.

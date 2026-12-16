@@ -1,15 +1,17 @@
 # Calculator-inator – Claude-Einstieg (Index)
 
-Dieses Repo nutzt mehrere kurze `CLAUDE_*.md`-Dateien statt einer großen. Nicht alles zu Beginn jeder Session lesen – nur gezielt das öffnen, was der Auftrag braucht.
+Dieses Repo nutzt mehrere kurze `CLAUDE_*.md`-Dateien statt einer großen. Nur gezielt lesen.
 
-- `CLAUDE_REGELN.md` – feste Rahmenbedingungen, Arbeitsweise, Secrets/Signatur-Regeln. **Immer zuerst lesen.**
-- `CLAUDE_PLAN.md` – Ziel, Entscheidungen, aktueller Zustand, Schritte, Fortschritt. Bei jedem inhaltlichen Auftrag lesen.
-- `CLAUDE_CI.md` – CI-Workflow, Signatur, Veröffentlichung/F-Droid. Nur bei CI-/Release-Themen lesen.
-- `CLAUDE_WISSEN.md` – technisches Projektwissen (Architektur, Währungsumrechnung, Android-17-Eignung, bekannte Fehler). Nur bei Bedarf lesen.
+- `CLAUDE_REGELN.md` – feste Rahmenbedingungen. **Immer zuerst lesen.**
+- `CLAUDE_PLAN.md` – Ziel und Modernisierungsfahrplan. Bei jedem inhaltlichen Auftrag lesen.
+- `CLAUDE_STATUS.md` – aktueller Arbeitsstand und erledigte Schritte.
+- `CLAUDE_CI.md` – CI, Signatur, Veröffentlichung/F-Droid. Nur bei CI-/Release-Themen.
+- `CLAUDE_WISSEN.md` – technisches Projektwissen. Bei Bedarf lesen.
 
 ## Start jeder Session
 1. `CLAUDE_REGELN.md` lesen.
-2. Je nach Auftrag gezielt `CLAUDE_PLAN.md`, `CLAUDE_CI.md` und/oder `CLAUDE_WISSEN.md` dazu lesen – nicht automatisch alle vier.
-3. Aktuellen Stand von `main` holen, nur die für den Auftrag nötigen Quelldateien öffnen.
+2. `CLAUDE_PLAN.md` bei jedem inhaltlichen Auftrag ergänzen.
+3. Nur weitere relevante Dateien öffnen.
+4. Aktuellen Stand von `main` und die betroffenen Quelldateien prüfen.
 
-Änderungen nur nach Freigabe des Nutzers. Jede Änderung committen und pushen; danach die betroffene(n) `CLAUDE_*.md`-Datei(en) aktualisieren – kurz halten, Veraltetes ersetzen statt anhängen.
+Änderungen nur nach Freigabe des Nutzers. Jede Änderung committen und pushen; danach die betroffenen Dokumentationsdateien kurz aktualisieren.
