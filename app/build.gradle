@@ -114,4 +114,7 @@ dependencies {
 
     // EvalEx: Apache-2.0, ohne externe Laufzeit-Abhängigkeiten; Java 11+
     implementation 'com.ezylang:EvalEx:3.8.0'
+
+    // Unit tests for expression conversion and evaluation
+    testImplementation 'junit:junit:4.13.2'
 }
