@@ -25,21 +25,19 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :app:processDebugNavigationResources
 > Task :app:mergeDebugResources
 > Task :app:generateDebugBuildConfig
-> Task :app:parseDebugLocalResources
-> Task :app:javaPreCompileDebug
-> Task :app:dataBindingGenBaseClassesDebug
 > Task :app:generateDebugAssets UP-TO-DATE
-> Task :app:generateDebugRFile
+> Task :app:javaPreCompileDebug
 > Task :app:mergeDebugAssets
 > Task :app:compressDebugAssets
+> Task :app:parseDebugLocalResources
 > Task :app:generateDebugGlobalSynthetics
+> Task :app:dataBindingGenBaseClassesDebug
+> Task :app:generateDebugRFile
 > Task :app:checkDebugDuplicateClasses
 > Task :app:desugarDebugFileDependencies
-> Task :app:kspDebugKotlin
-> Task :app:mergeExtDexDebug
 > Task :app:mergeLibDexDebug
-> Task :app:mapDebugSourceSetPaths
 > Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
 > Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
@@ -52,14 +50,17 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:preDebugAndroidTestBuild SKIPPED
-> Task :app:javaPreCompileDebugUnitTest
-> Task :app:extractProguardFiles
 > Task :app:processDebugManifestForPackage
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:extractProguardFiles
 > Task :app:processDebugResources
+> Task :app:mergeExtDexDebug
+> Task :app:kspDebugKotlin
 
 > Task :app:compileDebugKotlin FAILED
-e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/fragments/CalculatorFragment.kt:177:89 Unresolved reference 'colorPrimary'.
+e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/adapters/HistoryAdapter.kt:170:21 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/adapters/HistoryAdapter.kt:175:31 Unresolved reference 'buttonRemove'.
 
 [Incubating] Problems report is available at: file:///home/runner/work/Calculator-inator/Calculator-inator/build/reports/problems/problems-report.html
 
@@ -82,10 +83,10 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 1m 41s
+BUILD FAILED in 33s
 34 actionable tasks: 34 executed
 
 ---
-Run: https://github.com/Chialya/Calculator-inator/actions/runs/49769650211
-Commit: 46cfaae3a6f79050bb8180d6c6896cddb693b66d
-Zeit: 2026-12-16T10:00:24Z
+Run: https://github.com/Chialya/Calculator-inator/actions/runs/49795947807
+Commit: f9cef6aaddb83fdbc0d975fb6bf1ef8f42c405e7
+Zeit: 2026-12-16T12:25:42Z
