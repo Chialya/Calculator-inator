@@ -10,7 +10,7 @@ android {
         // Unterstrich statt Bindestrich, da Android-App-IDs keine Bindestriche erlauben.
         applicationId "de.dasuku.calculator_inator"
         minSdk 21
-        targetSdk 36
+        targetSdk 37
         // CI setzt ANDROID_VERSION_CODE/ANDROID_VERSION_NAME (siehe .github/workflows/android.yml),
         // damit die Versionsbezeichnung Build-Nummer + Datum/Uhrzeit zeigt statt einer statischen
         // Nummer, die mit der des Original-Projekts identisch waere. Lokale Builds ohne diese
