@@ -1,6 +1,6 @@
 Kein build.log vorhanden - der Fehlschlag ist vor dem Schritt "Build with Gradle" aufgetreten (z. B. beim Checkout oder bei Setup-Java). Die genaue Fehlermeldung steht nur im Job-Log in der GitHub-Oberfläche.
 
 ---
-Run: https://github.com/Chialya/Calculator-inator/actions/runs/49681755777
-Commit: 223aeb9af244f0a89b76b0a1e81e660a3d98d6f6
-Zeit: 2026-12-16T00:16:31Z
+Run: https://github.com/Chialya/Calculator-inator/actions/runs/49681884878
+Commit: b596adf8a141f886653f9ad9724105e11675d3d2
+Zeit: 2026-12-16T00:17:15Z
