@@ -4,6 +4,8 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import com.inator.calculator.extensions.formatCurrencyAmount
+import com.inator.calculator.extensions.toDecimalValue
 import com.inator.calculator.model.Rate
 import com.inator.calculator.repository.PreferenceRepository
 
@@ -20,7 +22,6 @@ class CurrencyInputViewModel(application: Application) : AndroidViewModel(applic
     }
 
     private val currentInput1: MutableLiveData<String> by lazy {
-
         MutableLiveData("")
     }
     private val currentInput2: MutableLiveData<String> by lazy {
@@ -45,7 +46,6 @@ class CurrencyInputViewModel(application: Application) : AndroidViewModel(applic
         calculateDirect()
     }
 
-
     fun setInput1(string: String) {
         currentInput1.value = string
         if (!currentInput1.value.isNullOrEmpty()) {
@@ -61,27 +61,19 @@ class CurrencyInputViewModel(application: Application) : AndroidViewModel(applic
     }
 
     private fun calculateReverse() {
-        var output = evaluateExchangeRate(
+        outputReverse.value = evaluateExchangeRate(
             currentInput2,
             spinnerTo,
             spinnerFrom
         )
-        if (output.endsWith(".0")) {
-            output = output.substring(0, output.length - 2)
-        }
-        outputReverse.value = output
     }
 
     private fun calculateDirect() {
-        var output = evaluateExchangeRate(
+        outputDirect.value = evaluateExchangeRate(
             currentInput1,
             spinnerFrom,
             spinnerTo
         )
-        if (output.endsWith(".0")) {
-            output = output.substring(0, output.length - 2)
-        }
-        outputDirect.value = output
     }
 
     fun getOutputDirect(): LiveData<String> = outputDirect
@@ -95,11 +87,12 @@ class CurrencyInputViewModel(application: Application) : AndroidViewModel(applic
     ): String {
         val fromRate = fromSpinner.value?.value
         val toRate = toSpinner.value?.value
-        return if (fromRate == null || toRate == null || input.value.isNullOrEmpty()) {
+        val amount = input.value?.toDecimalValue()
+        return if (fromRate == null || toRate == null || amount == null) {
             "0"
         } else {
-            // Round to two decimal places
-            String.format("%.2f", input.value?.toDouble()!! * toRate / fromRate)
+            // Auf zwei Nachkommastellen runden; die Ausgabe folgt der Gerätesprache.
+            (amount * toRate / fromRate).formatCurrencyAmount()
         }
     }
 

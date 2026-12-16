@@ -20,6 +20,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.slidingpanelayout.widget.SlidingPaneLayout
 import com.google.android.material.color.MaterialColors
+import com.google.android.material.R as MaterialR
 import com.inator.calculator.R
 import com.inator.calculator.activities.MainActivity
 import com.inator.calculator.databinding.FragmentCalculatorBinding
@@ -173,8 +174,8 @@ class CalculatorFragment : Fragment() {
 
         calcViewModel.isInverseLiveData.observe(viewLifecycleOwner) {
             if (it) {
-                val colorPrimary = MaterialColors.getColor(requireView(), R.attr.colorPrimary)
-                val colorOnPrimary = MaterialColors.getColor(requireView(), R.attr.colorOnPrimary)
+                val colorPrimary = MaterialColors.getColor(requireView(), MaterialR.attr.colorPrimary)
+                val colorOnPrimary = MaterialColors.getColor(requireView(), MaterialR.attr.colorOnPrimary)
                 inverseButton.backgroundTintList = ColorStateList.valueOf(colorOnPrimary)
                 inverseButton.setTextColor(colorPrimary)
                 sinButton.setText(R.string.asin)
@@ -185,7 +186,7 @@ class CalculatorFragment : Fragment() {
                 log10Button.setText(R.string.tenRaisedTo)
             } else {
                 inverseButton.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
-                val colorOnPrimary = MaterialColors.getColor(requireView(), R.attr.colorOnPrimary)
+                val colorOnPrimary = MaterialColors.getColor(requireView(), MaterialR.attr.colorOnPrimary)
                 inverseButton.setTextColor(colorOnPrimary)
                 sinButton.setText(R.string.sin)
                 cosButton.setText(R.string.cos)
