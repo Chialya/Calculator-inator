@@ -66,6 +66,10 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen und Prüfergebnisse, ohne CI/
 - `CalculatorInputViewModel` verwendet für neue Verlaufseinträge direkt ein `HistoryRepository` und startet den Insert im eigenen `viewModelScope` auf `Dispatchers.IO`. Es erzeugt kein zweites, manuell verwaltetes `HistoryViewModel` mehr. Dadurch bleibt die Coroutine-Lifecycle-Verantwortung beim tatsächlich durch den ViewModelProvider verwalteten ViewModel (Debug-Build #168 erfolgreich und vom Nutzer bestätigt).
 
 
+## Verlauf – Swipe- und Löschverhalten
+- Nach dem ersten horizontalen Swipe wird der Eintrag als „Removed“ markiert. Die Zeile bietet nun explizit `DELETE` und `UNDO`; `DELETE` entfernt den Datensatz per Room-DAO, `UNDO` stellt nur die Anzeige wieder her. Ein zweiter Swipe bleibt als alternative Löschbestätigung erhalten.
+- `HistoryAdapter.updateList()` bewahrt den temporären `swiped`-Zustand anhand der History-ID, wenn Room wegen neu berechneter/veränderter Einträge erneut LiveData ausliefert. So wird eine noch nicht bestätigte Markierung nicht ungewollt zurückgesetzt.
+
 ## Verlauf – Swipe-Verhalten
 - `SwipeItemTouchHelper` erlaubt ausschließlich den implementierten horizontalen Swipe (`START`). Drag-and-drop war zuvor über `UP`/`DOWN` freigeschaltet, `onMove()` änderte aber die Adapterliste nicht. Nicht implementiertes Verschieben ist daher deaktiviert; `onMove()` meldet keine erfolgreiche Bewegung mehr.
 

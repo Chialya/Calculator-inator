@@ -47,6 +47,7 @@
     <string name="cancel">Cancel</string>
     <string name="undo">UNDO</string>
     <string name="removed">Removed</string>
+    <string name="delete_item">DELETE</string>
     <string name="rate_source">Rates: Frankfurter (frankfurter.dev)</string>
     <string name="rate_source_with_date">Rates: Frankfurter · updated %1$s</string>
     <string name="rate_stale_no_connection">No connection – showing last known rates from %1$s</string>

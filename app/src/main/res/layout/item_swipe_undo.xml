@@ -34,6 +34,16 @@
             android:layout_height="wrap_content" />
 
         <Button
+            android:id="@+id/button_remove"
+            android:layout_width="wrap_content"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:paddingLeft="@dimen/spacing_medium"
+            android:paddingRight="@dimen/spacing_medium"
+            android:text="@string/delete_item"
+            android:textColor="@color/text_color" />
+
+        <Button
             android:id="@+id/button_undo"
             android:layout_width="wrap_content"
             android:layout_height="?attr/actionBarSize"

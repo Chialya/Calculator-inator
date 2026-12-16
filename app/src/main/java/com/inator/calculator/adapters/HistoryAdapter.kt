@@ -93,9 +93,27 @@ class HistoryAdapter(
 
 
     fun updateList(list: List<History>) {
+        // Keep pending removals visible while Room emits updates for new history entries.
+        val swipedIds = swippableHistoryItems
+            .filter { it.swiped }
+            .mapTo(HashSet()) { it.history.eid }
         swippableHistoryItems.clear()
-        list.mapTo(swippableHistoryItems) { SwippableHistoryItem.fromHistory(it) }
+        list.mapTo(swippableHistoryItems) {
+            SwippableHistoryItem.fromHistory(it).apply {
+                swiped = it.eid in swipedIds
+            }
+        }
         notifyDataSetChanged()
+    }
+
+    private fun deleteItem(position: Int) {
+        if (position !in swippableHistoryItems.indices) return
+        val item = swippableHistoryItems.removeAt(position)
+        viewModel.deleteHistoryById(item.history.eid)
+        notifyItemRemoved(position)
+        if (position < itemCount) {
+            notifyItemRangeChanged(position, itemCount - position)
+        }
     }
 
     inner class ContentViewHolder(val binding: ItemHistoryBinding) :
@@ -109,6 +127,8 @@ class HistoryAdapter(
             if (v == binding.viewUndoSwipe.buttonUndo) {
                 swippableHistoryItems[position].swiped = false
                 notifyItemChanged(position)
+            } else if (v == binding.viewUndoSwipe.buttonRemove) {
+                deleteItem(position)
             } else {
                 listener.onItemClicked(swippableHistoryItems[position].history)
             }
@@ -137,11 +157,10 @@ class HistoryAdapter(
         RecyclerView.ViewHolder(binding.root)
 
     override fun onItemDismiss(position: Int) {
-        // handle when double swipe
+        if (position !in swippableHistoryItems.indices) return
+        // A second swipe also confirms deletion; the visible DELETE button is the explicit action.
         if (swippableHistoryItems[position].swiped) {
-            viewModel.deleteHistoryById(swippableHistoryItems[position].history.eid)
-            swippableHistoryItems.removeAt(position)
-            notifyItemRemoved(position)
+            deleteItem(position)
             return
         }
         if (getItemViewType(position) != VIEW_SECTION) {
