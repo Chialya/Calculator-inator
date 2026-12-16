@@ -21,7 +21,8 @@ Branch: main
 - Build #200: Manrope lokal eingebunden; CI erfolgreich.
 - Build #201: Manrope-Lizenz zusätzlich in den APK-Assets; Debug-CI erfolgreich.
 - Build #207: JDK 21 und Robolectric-Tests auf Android 17/API 37; zwei DAO-Testannahmen schlugen fehl.
-- Build #208: Room-DAO-Tests korrigiert; Debug-CI erfolgreich und vom Nutzer bestätigt. Getestet werden Insert/Auto-ID, LiveData-Reihenfolge, Löschen eines Eintrags und vollständiges Leeren.
+- Build #208: Room-DAO-Tests korrigiert; Debug-CI erfolgreich und vom Nutzer bestätigt.
+- Build #209: Dokumentationsaktualisierung; Debug-CI erfolgreich.
 
 ## Aktuell
 - Plattformbasis: minSdk 36 (Android 16), targetSdk 37 (Android 17).
@@ -35,7 +36,7 @@ Branch: main
 - Transitive Laufzeitabhängigkeiten benötigen noch eine abschließende Lizenzprüfung.
 
 ## Nächster Schritt
-- Unit-Tests, Lint und Offlinebetrieb vervollständigen. Room-DAO-Tests laufen erfolgreich auf API 37/JDK 21. Als Nächstes Testabdeckung und Lint-Befunde prüfen; danach transitive Laufzeitlizenzen und Release-Pfad/mitgelieferte Wechselkurse abschließen.
+- Unit-Tests, Lint und Offlinebetrieb vervollständigen. Neue Robolectric-Tests prüfen Asset-Fallback, unveränderten lokalen Cache und Reparatur eines unvollständigen Caches; CI-Ergebnis steht noch aus. Danach transitive Laufzeitlizenzen und Release-Pfad/mitgelieferte Wechselkurse abschließen.
 
 ## Regeln
 - minSdk 36 (Android 16) beibehalten.
