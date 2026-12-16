@@ -9,6 +9,13 @@
             android:summary="%s"
             android:title="@string/title_theme"
             app:defaultValue="0" />
+        <ListPreference
+            android:entries="@array/calculator_design_entries"
+            android:entryValues="@array/calculator_design_values"
+            android:key="calculator_design"
+            android:summary="%s"
+            android:title="@string/title_calculator_design"
+            app:defaultValue="material3" />
     </PreferenceCategory>
     <PreferenceCategory android:title="@string/title_about">
 
