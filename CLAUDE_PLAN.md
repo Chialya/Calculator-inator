@@ -25,7 +25,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 ## Bestandsaufnahme
 - Repository-Baum enthält **40 Kotlin-Dateien und keine Java-Quelldateien**. Eine Java-zu-Kotlin-Massenmigration ist daher nicht erforderlich.
 - Ausgangsbasis vor der Modernisierung: AGP 8.0.1, Gradle 8.0, Kotlin 1.8.21, KSP 1.8.21-1.0.11 und Java-/JVM-Ziel 11.
-- Bibliotheksupdates: Core 1.17.0 (#97), AppCompat 1.7.1 (#99), Preference KTX 1.2.1 (#100), Material 1.13.0 (Fehler aus #102 behoben, #105 und #106 erfolgreich) sowie Retrofit 3.0.0 (#107 erfolgreich). `minSdk 21` bleibt unverändert. ConstraintLayout 2.2.2 ist mit `minSdk 21` und Debug-Build #109 erfolgreich validiert. Lifecycle 2.6.1 und Coroutines 1.7.0 sind noch zu prüfen. mXparser wurde wegen seiner nichtkommerziellen Dual-Lizenz vollständig entfernt und durch EvalEx 3.8.0 (Apache-2.0) ersetzt. Rechner, Umrechner und Widget wurden migriert; Debug-Build #112 ist erfolgreich. Der Gerätetest der Rechenfunktionen steht noch aus.
+- Bibliotheksupdates: Core 1.17.0 (#97), AppCompat 1.7.1 (#99), Preference KTX 1.2.1 (#100), Material 1.13.0 (Fehler aus #102 behoben, #105 und #106 erfolgreich) sowie Retrofit 3.0.0 (#107 erfolgreich). `minSdk 21` bleibt unverändert. ConstraintLayout 2.2.2 ist mit `minSdk 21` und Debug-Build #109 erfolgreich validiert. Lifecycle 2.6.1 und Coroutines 1.7.0 sind noch zu prüfen. mXparser wurde wegen seiner nichtkommerziellen Dual-Lizenz vollständig entfernt und durch EvalEx 3.8.0 (Apache-2.0) ersetzt. Rechner, Umrechner und Widget wurden migriert; Debug-Build #112 ist erfolgreich. Der Gerätetest der Rechenfunktionen wurde nach Build #113 vom Nutzer als unauffällig bestätigt.
 - CI verwendet JDK 17. Debug-Builds werden über die exakte Commit-Zeile ausgelöst; Releases ausschließlich manuell über „Run workflow“.
 
 ## Modernisierungsplan
@@ -53,7 +53,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ 3.5 Debug-Build für `compileSdk 37` und `targetSdk 37` erfolgreich; Installation auf Android 17 bestätigt.
 
 ### 4. Kotlin und Architektur
-- ☐ 4.1 Bestehenden Kotlin-Code auf aktuelle Compiler-Warnungen und veraltete Android-/Kotlin-APIs prüfen.
+- ◐ 4.1 Kotlin-Codeprüfung begonnen; erster gefundener Fehler (Widget-Rücktaste bei leerer Eingabe) mit Commit `c214ccfa` abgesichert. Weitere Prüfung folgt.
 - ☐ 4.2 Nur dort modernisieren, wo es Stabilität, Wartbarkeit oder Android-Kompatibilität verbessert; keine pauschale Neuschreibung.
 - ☐ 4.3 Coroutines, Lifecycle, Room/KSP und Netzwerkzugriff auf zueinander passende stabile Versionen aktualisieren. Coroutines-Update benötigt zunächst eine kompatible Kotlin/AGP-Entscheidung.
 - ☐ 4.4 Room-Datenbank und Verlauf nach jedem relevanten Update testen.
@@ -64,7 +64,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ◐ 5.2 Material 1.13.0 (#105/#106), Retrofit/Gson 3.0.0 (#107), ConstraintLayout 2.2.2 (#109) und EvalEx 3.8.0 (#112) sind erfolgreich gebaut. mXparser wurde entfernt. Room 2.7.2 bleibt wegen `minSdk 21` zunächst bestehen. Lifecycle und Coroutines weiter auf minSdk-/Toolchain-Kompatibilität prüfen.
 - ◐ 5.3 Lizenz-/F-Droid-Verträglichkeit prüfen: mXparser wurde durch EvalEx 3.8.0 (Apache-2.0) ersetzt. Die übrigen direkten und transitiven Abhängigkeiten sowie deren Lizenzhinweise bleiben zu prüfen.
 - ☐ 5.4 Unit-Tests, Lint, Debug- und Release-Build erfolgreich durchlaufen lassen.
-- ◐ 5.5 Gerätetest nach Parser-Migration: Grundrechnen, Grad/Radiant, sin/cos/tan und inverse Funktionen, ln/log, Wurzel, Potenz, Fakultät, Modulo, Verlauf, Umrechner und Widget prüfen. Offline-Test danach; erst anschließend neuen Release erstellen.
+- ☑ 5.5 Parser-Migration auf dem Gerät nach Build #113 als unauffällig bestätigt. Offline-Test steht noch aus; erst danach einen neuen Release erstellen.
 
 ### 6. Weitere offene Projektpunkte
 - ☐ F1 Kosmetischer Fehler: `currencySpinner2` kann nach Auswahl über den Suchdialog unter den Swap-Button rutschen. Details in `CLAUDE_WISSEN.md`.
