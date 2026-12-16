@@ -12,6 +12,7 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.LinearLayout
 import androidx.activity.addCallback
+import androidx.appcompat.R as AppCompatR
 import androidx.core.content.getSystemService
 import androidx.core.view.MenuProvider
 import androidx.core.view.isVisible
@@ -174,7 +175,7 @@ class CalculatorFragment : Fragment() {
 
         calcViewModel.isInverseLiveData.observe(viewLifecycleOwner) {
             if (it) {
-                val colorPrimary = MaterialColors.getColor(requireView(), MaterialR.attr.colorPrimary)
+                val colorPrimary = MaterialColors.getColor(requireView(), AppCompatR.attr.colorPrimary)
                 val colorOnPrimary = MaterialColors.getColor(requireView(), MaterialR.attr.colorOnPrimary)
                 inverseButton.backgroundTintList = ColorStateList.valueOf(colorOnPrimary)
                 inverseButton.setTextColor(colorPrimary)
