@@ -72,8 +72,7 @@
         android:layout_marginEnd="10dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/currencySpinner2"
-        app:layout_constraintBottom_toTopOf="@id/rateInfo">
+        app:layout_constraintTop_toBottomOf="@id/currencySpinner2">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/input2"
