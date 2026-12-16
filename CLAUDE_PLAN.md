@@ -11,6 +11,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 ## Stand (16.12.2026)
 - Build #188: vom Nutzer auf dem Gerät getestet und als fehlerfrei bestätigt.
 - Build #189: CI erfolgreich; vom Nutzer nicht manuell getestet.
+- Build #190: CI erfolgreich und vom Nutzer getestet; EvalEx-Auswertung durch Regressionstests abgedeckt.
 - Android-17-Gerätetest für Insets, Rechner, Umrechner, Einstellungen und Tastatur erfolgreich.
 - Währungseingabe, Verlauf-Löschung und manuelle Kursaktualisierung erfolgreich getestet.
 - Kursabrufe erfolgen ausschließlich manuell; Offlinekurse bleiben lokal verfügbar.

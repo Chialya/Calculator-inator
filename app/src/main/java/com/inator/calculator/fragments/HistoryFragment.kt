@@ -54,7 +54,11 @@ class HistoryFragment : Fragment(R.layout.fragment_history), HistoryItemClickLis
     }
 
     override fun onDestroyView() {
-        super.onDestroyView()
+        // Do not leave delayed callbacks attached to an adapter whose view is gone.
+        // Pending swipe deletions are committed just as when the history panel closes.
+        commitPendingRemovals()
+        historyAdapter = null
         _binding = null
+        super.onDestroyView()
     }
 }
