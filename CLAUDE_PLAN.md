@@ -17,7 +17,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - EUR ist in der Währungsliste vorhanden (Gerätetest bestätigt).
 - Zuletzt erfolgreich gebaut: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.4, Room 2.7.2 und `compileSdk 36` (Debug-CI-Lauf 49673886211).
 - Aktuelle Toolchain-Umstellung: AGP 9.5.3, Gradle 9.6.0, integriertes Kotlin (AGP-Standard KGP 2.2.10) und KSP 2.3.15 sind mit dem letzten Debug-CI-Lauf erfolgreich validiert. BuildConfig ist explizit im App-Modul aktiviert.
-- `compileSdk 37` und Android-17-SDK-Installation sind mit Debug-Build #92 (Run-ID `49682299367`, Commit `56dd0cc6`) erfolgreich validiert. `targetSdk` wurde danach auf 37 angehoben; der zugehörige Debug-Build wurde mit Commit `d5ae2018` ausgelöst und steht zur Prüfung aus. `minSdk 21` bleibt erhalten. Edge-to-Edge ist implementiert und Debug-CI-Lauf #72 (49677634459) erfolgreich. Statische Prüfung: keine eigenen alten Back-Callbacks und keine festen Orientierungs-/Aspect-Ratio-Vorgaben im Manifest. Geräteprüfung auf Pixel 7 / Android 17 erfolgreich (Insets, alle Bereiche, Tastatur, Einstellungen und Zurück-Geste).
+- `compileSdk 37` und Android-17-SDK-Installation sind mit Debug-Build #92 (Run-ID `49682299367`, Commit `56dd0cc6`) erfolgreich validiert. `targetSdk 37` wurde mit Commit `d5ae2018` gesetzt; Debug-Build #93 (Run-ID `49682978353`) erfolgreich, vom Nutzer installiert. Android-17-Gerätetest steht noch aus. `minSdk 21` bleibt erhalten. Edge-to-Edge ist implementiert und Debug-CI-Lauf #72 (49677634459) erfolgreich. Statische Prüfung: keine eigenen alten Back-Callbacks und keine festen Orientierungs-/Aspect-Ratio-Vorgaben im Manifest. Geräteprüfung auf Pixel 7 / Android 17 erfolgreich (Insets, alle Bereiche, Tastatur, Einstellungen und Zurück-Geste).
 - Widget-Kontrast: Build #77 zeigt nach Gerätetest weiße Zahlen. Die Tasten-/Displayfarbe wird zusätzlich per `RemoteViews.setTextColor()` gesetzt.
 - Debug-Updateproblem erkannt: CI hatte den DSK-Schlüssel nur für Releases vorbereitet. Debug-APKs nutzten daher pro Runner einen anderen temporären Android-Debug-Schlüssel und waren zwischen CI-Läufen nicht aktualisierbar. Workflow korrigiert: Debug und Release verwenden denselben dauerhaften DSK-Schlüssel. Build #78 muss installiert werden; wegen des Signaturwechsels gegenüber #77 ist dafür einmalig eine Neuinstallation nötig. Danach sollten Debug-Updates direkt funktionieren.
 - Bekannte offene Punkte: F1 Spinner-Position im Währungsumrechner; B6 aktuelle Wechselkurse möglichst im Release-Build mitliefern; E1 README-Badges und Links korrigieren.
@@ -48,9 +48,9 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 ### 3. Android 17 als bevorzugtes Ziel
 - ☑ 3.1 Stabile AGP-Version mit API-37-Unterstützung ausgewählt: AGP 9.5.3.
 - ☑ 3.2 `compileSdk 37` gesetzt; SDK-Installation, Gradle/KSP-Auflösung und Debug-Build #92 (49682299367) erfolgreich.
-- ◐ 3.3 `targetSdk 37` gesetzt (Commit `d5ae2018`). Statische Vorprüfung: keine Bluetooth-/RFCOMM-Nutzung, keine Reflection auf `MessageQueue` oder `static final`, kein dynamisches Laden nativer Bibliotheken, keine lokalen Netzwerkzugriffe; Widget verwendet nur Text/Buttons und keine Bitmaps. Android-17-Verhaltensänderungen werden nach dem Debug-Build und Gerätetest abschließend geprüft.
-- ☐ 3.4 Android-17-spezifische Änderungen, Berechtigungen, Widgets, Insets und System-Back-Verhalten testen.
-- ☐ 3.5 Debug-Build und Gerätetest auf Android 17.
+- ◐ 3.3 `targetSdk 37` gesetzt (Commit `d5ae2018`); Debug-Build #93 (Run-ID `49682978353`) erfolgreich und vom Nutzer installiert. Statische Vorprüfung: keine Bluetooth-/RFCOMM-Nutzung, keine Reflection auf `MessageQueue` oder `static final`, kein dynamisches Laden nativer Bibliotheken, keine lokalen Netzwerkzugriffe; Widget verwendet nur Text/Buttons und keine Bitmaps.
+- ◐ 3.4 Android-17-Gerätetest nach Installation ausstehend; gezielt Rechner, Umrechner, Währungsumrechner, Einstellungen, Tastatur, Zurück-Geste und Widget prüfen.
+- ☑ 3.5 Debug-Build für `compileSdk 37` und `targetSdk 37` erfolgreich; Installation auf Android 17 bestätigt.
 
 ### 4. Kotlin und Architektur
 - ☐ 4.1 Bestehenden Kotlin-Code auf aktuelle Compiler-Warnungen und veraltete Android-/Kotlin-APIs prüfen.
