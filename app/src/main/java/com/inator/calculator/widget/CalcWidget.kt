@@ -74,7 +74,7 @@ class CalcWidget : AppWidgetProvider() {
                     ""
                 } else {
                     setAllClear(context, false)
-                    input?.substring(0, input.length - 1)
+                    input.orEmpty().dropLast(1)
                 }
             } else if (action == "EQUAL") {
                 setAllClear(context, true)
