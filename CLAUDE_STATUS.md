@@ -1,6 +1,6 @@
 # Calculator-inator – Arbeitsstatus
 
-Stand: 16.12.2026 (Manrope-Gewichte angepasst)
+Stand: 17.12.2026 (Rechner-Design ergänzt)
 Branch: main
 
 ## Abgeschlossen
@@ -35,6 +35,7 @@ Branch: main
 - ProGuard-Korrektur `-dontwarn lombok.Generated` ist im Commit `bafec315` enthalten. Build #230 bestätigt den Debug-Build mit dieser Regel; der Release-R8-Pfad muss noch durch einen manuellen Release-Test geprüft werden.
 
 ## Aktuell
+- Rechner-Design-Auswahl „Material 3“/„Legacy“ ergänzt. Einstellung wirkt nur auf die Rechner-Seite. Legacy-Farben und Hochformat-Tastenanordnung orientieren sich am Original-Screenshot 03.png; Querformat-Anordnung bleibt bestehen. Debug-Build zur Geräteprüfung ausstehend.
 - Manrope-Schriftgewichte: normal 500, Medium 600, Bold 700. Nutzerprüfung von Build #235 zeigte keine sichtbare Änderung. Ursache: Android 12+ verwendet `values-v31/themes.xml` bzw. `values-night-v31/themes.xml`, die weiterhin direkt `@font/manrope` referenzierten. Beide v31-Themes wurden auf `@font/manrope_family` umgestellt; damit greift die Gewichtungszuordnung auch auf Android 17. Neuer Debug-Build ausstehend.
 - Android-SDK-Cache in der Debug-/Release-CI ergänzt: nur die benötigte API-37-Preview-Plattform und Build-Tools 36.0.0 sowie Platform-Tools/Lizenzen werden gezielt verwaltet; SDK-Installation nur bei Cache-Miss. Cache-Pfade sind auf die benötigten SDK-Pakete begrenzt. Build #230 hat den Cache-Miss-Pfad erfolgreich ausgeführt und den Cache gespeichert.
 - Gradle-Cache war bereits aktiv und bleibt bestehen.
