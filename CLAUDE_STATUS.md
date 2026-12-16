@@ -20,9 +20,12 @@ Branch: main
 - Build #199: CrashLogHandler von API-28-/API-29-Fallbacks bereinigt; CI erfolgreich.
 - Build #200: Manrope lokal eingebunden; CI erfolgreich.
 - Build #201: Manrope-Lizenz zusätzlich in den APK-Assets; Debug-CI erfolgreich.
+- Build #207: JDK 21 und Robolectric-Tests auf Android 17/API 37; zwei DAO-Testannahmen schlugen fehl.
+- Build #208: Room-DAO-Tests korrigiert; Debug-CI erfolgreich und vom Nutzer bestätigt. Getestet werden Insert/Auto-ID, LiveData-Reihenfolge, Löschen eines Eintrags und vollständiges Leeren.
 
 ## Aktuell
 - Plattformbasis: minSdk 36 (Android 16), targetSdk 37 (Android 17).
+- JDK 21 für Gradle/CI und Robolectric; Java-Quell-/Bytecodeziel bleibt 17.
 - CrashLogHandler schreibt nur noch über MediaStore.Downloads.
 - Manrope wird als lokale variable TTF geladen; Google-Play-Services-Fontanbieter und Font-Zertifikate sind entfernt.
 - SIL-OFL-1.1-Lizenz liegt im Repository und wird zusätzlich aus `app/src/main/assets/licenses/` in der APK ausgeliefert.
@@ -30,7 +33,9 @@ Branch: main
 - JUnit 4.13.2 (EPL-1.0) ist ausschließlich testImplementation und nicht Teil der Laufzeit.
 - Länderflaggen und App-Vektorgrafiken stammen aus dem GPL-3.0-lizenzierten Upstream-Projekt; kein separates Flaggenpaket eingebunden.
 - Transitive Laufzeitabhängigkeiten benötigen noch eine abschließende Lizenzprüfung.
-- Build #207: JDK 21 wird korrekt eingerichtet; Android-17-API-37-Kompilierung und APK-Erstellung laufen durch. Zwei Room-DAO-Tests schlugen fehl, weil die Tests fälschlich erwarteten, dass Room bei einer `suspend fun insert(...): Unit` die generierte ID in das übergebene Entity-Objekt zurückschreibt. Der Löschtest verwendete deshalb ebenfalls ID 0. Korrektur: generierte IDs aus dem beobachteten Datenbankergebnis lesen. API 37 und JDK 21 bleiben unverändert.
+
+## Nächster Schritt
+- Unit-Tests, Lint und Offlinebetrieb vervollständigen. Room-DAO-Tests laufen erfolgreich auf API 37/JDK 21. Als Nächstes Testabdeckung und Lint-Befunde prüfen; danach transitive Laufzeitlizenzen und Release-Pfad/mitgelieferte Wechselkurse abschließen.
 
 ## Regeln
 - minSdk 36 (Android 16) beibehalten.
