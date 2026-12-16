@@ -38,8 +38,8 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :app:checkDebugAarMetadata
 > Task :app:kspDebugKotlin
 > Task :app:mergeExtDexDebug
-> Task :app:mergeLibDexDebug
 > Task :app:mapDebugSourceSetPaths
+> Task :app:mergeLibDexDebug
 > Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
@@ -51,15 +51,15 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
+> Task :app:processDebugManifestForPackage
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
 > Task :app:javaPreCompileDebugUnitTest
+> Task :app:processDebugResources
 > Task :app:mergeDebugUnitTestManifest
-> Task :app:processDebugManifestForPackage
+> Task :app:packageDebugUnitTestForUnitTest
 > Task :app:processDebugUnitTestManifest
 > Task :app:preDebugAndroidTestBuild SKIPPED
 > Task :app:extractProguardFiles
-> Task :app:processDebugResources
-> Task :app:packageDebugUnitTestForUnitTest
 
 > Task :app:compileDebugKotlin
 w: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/prefs/dialogs/MaterialListPreferenceDialog.kt:56:34 'fun bundleOf(vararg pairs: Pair<String, Any?>): Bundle' is deprecated. This method does not provide type safety at compile time. Use the platform `Bundle` class directly instead.
@@ -71,8 +71,8 @@ w: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/jav
 > Task :app:compressDebugJavaRes
 > Task :app:mergeDebugJavaResource
 > Task :app:dexBuilderDebug
-> Task :app:bundleDebugClassesToCompileJar
 > Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
 > Task :app:mergeProjectDexDebug
 > Task :app:generateDebugLintReportModel
 > Task :app:kspDebugUnitTestKotlin
@@ -89,23 +89,13 @@ w: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/jav
 > Task :app:lintAnalyzeDebug
 > Task :app:testDebugUnitTest
 
-HistoryDaoTest > historyIsOrderedByInsertionId FAILED
-    java.lang.RuntimeException at ShadowPackageParser.java:68
-        Caused by: android.content.pm.PackageParser$PackageParserException at PackageParser.java:1240
-
 HistoryDaoTest > insertPersistsFieldsAndGeneratesId FAILED
-    java.lang.RuntimeException at ShadowPackageParser.java:68
-        Caused by: android.content.pm.PackageParser$PackageParserException at PackageParser.java:1240
+    java.lang.AssertionError at HistoryDaoTest.kt:45
 
 HistoryDaoTest > deleteRemovesOnlyRequestedEntry FAILED
-    java.lang.RuntimeException at ShadowPackageParser.java:68
-        Caused by: android.content.pm.PackageParser$PackageParserException at PackageParser.java:1240
+    java.lang.AssertionError at HistoryDaoTest.kt:78
 
-HistoryDaoTest > deleteAllRemovesEveryEntry FAILED
-    java.lang.RuntimeException at ShadowPackageParser.java:68
-        Caused by: android.content.pm.PackageParser$PackageParserException at PackageParser.java:1240
-
-28 tests completed, 4 failed
+28 tests completed, 2 failed
 
 > Task :app:testDebugUnitTest FAILED
 
@@ -126,10 +116,10 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 3m 10s
+BUILD FAILED in 3m 15s
 56 actionable tasks: 56 executed
 
 ---
-Run: https://github.com/Chialya/Calculator-inator/actions/runs/49893932077
-Commit: 43d5a9ec5fe27f721a1ac96c80d136fcbe495869
-Zeit: 2026-12-16T20:16:05Z
+Run: https://github.com/Chialya/Calculator-inator/actions/runs/49895112638
+Commit: 03ff46959aef35a316b77348260fb8a00ca5387c
+Zeit: 2026-12-16T20:21:38Z
