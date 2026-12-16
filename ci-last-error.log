@@ -36,16 +36,16 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :app:checkDebugDuplicateClasses
 > Task :app:desugarDebugFileDependencies
 > Task :app:mergeLibDexDebug
-> Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
+> Task :app:checkDebugAarMetadata
 > Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
 > Task :app:mergeDebugJniLibFolders
 > Task :app:mergeDebugNativeLibs NO-SOURCE
-> Task :app:processDebugManifestForPackage
 > Task :app:stripDebugDebugSymbols NO-SOURCE
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
@@ -58,17 +58,131 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :app:mergeExtDexDebug
 > Task :app:kspDebugKotlin
 
-> Task :app:compileDebugKotlin FAILED
-e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/fragments/CurrencyFragment.kt:137:48 Unresolved reference 'colorError'.
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/CrashLogHandler.kt:45:47 'field versionCode: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/views/CustomEditText.kt:44:61 'field scaledDensity: Float' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/views/SearchableSpinnerDialog.kt:61:36 'fun getSerializable(p0: String?): Serializable?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/views/SearchableSpinnerDialog.kt:62:72 'fun <T : Parcelable!> getParcelable(p0: String?): T?' is deprecated. Deprecated in Java.
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:compressDebugJavaRes
+> Task :app:mergeDebugJavaResource
+> Task :app:dexBuilderDebug
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:mergeProjectDexDebug
+> Task :app:generateDebugLintReportModel
+> Task :app:kspDebugUnitTestKotlin
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compressDebugUnitTestJavaRes
+> Task :app:extractDebugUnitTestJavaRes
+> Task :app:testDebugUnitTest
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:lintAnalyzeDebug
+
+> Task :app:lintReportDebug
+Wrote HTML report to file:///home/runner/work/Calculator-inator/Calculator-inator/app/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///home/runner/work/Calculator-inator/Calculator-inator/app/build/reports/lint-results-debug.sarif
+Lint found 1 error and 284 warnings. First failure:
+/home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/CrashLogHandler.kt:66: Error: Field requires API level 29 (current min is 21): android.provider.MediaStore.Downloads#EXTERNAL_CONTENT_URI [NewApi]
+        val collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+> Task :app:lintDebug FAILED
+Lint found 1 error, 284 warnings. First failure:
+
+/home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/CrashLogHandler.kt:66: Error: Field requires API level 29 (current min is 21): android.provider.MediaStore.Downloads#EXTERNAL_CONTENT_URI [NewApi]
+        val collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "NewApi":
+   This check scans through all the Android API calls in the application and
+   warns about any calls that are not available on all versions targeted by
+   this application (according to its minimum SDK attribute in the manifest).
+
+   If you really want to use this API and don't need to support older devices
+   just set the minSdkVersion in your build.gradle or AndroidManifest.xml
+   files.
+
+   If your code is deliberately accessing newer APIs, and you have ensured
+   (e.g. with conditional execution) that this code will only ever be called
+   on a supported platform, then you can annotate your class or method with
+   the @TargetApi annotation specifying the local minimum SDK to apply, such
+   as @TargetApi(11), such that this check considers 11 rather than your
+   manifest file's minimum SDK as the required API level.
+
+   If you are deliberately setting android: attributes in style definitions,
+   make sure you place this in a values-vNN folder in order to avoid running
+   into runtime conflicts on certain devices where manufacturers have added
+   custom attributes whose ids conflict with the new ones on later platforms.
+
+   Similarly, you can use tools:targetApi="11" in an XML file to indicate that
+   the element will only be inflated in an adequate context.
+
+
+The full lint text report is located at:
+  /home/runner/work/Calculator-inator/Calculator-inator/app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
 
 [Incubating] Problems report is available at: file:///home/runner/work/Calculator-inator/Calculator-inator/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
-   > Compilation error. See log for more details
+Execution failed for task ':app:lintDebug' (registered by plugin 'com.android.internal.application').
+> Lint found errors in the project; aborting build.
+  
+  Fix the issues identified by lint, or create a baseline to see only new errors.
+  To create a baseline, run `gradlew updateLintBaseline` after adding the following to the module's build.gradle file:
+  ```
+  android {
+      lint {
+          baseline = file("lint-baseline.xml")
+      }
+  }
+  ```
+  For more details, see https://developer.android.com/studio/write/lint#snapshot
+  
+  Lint found 1 error, 284 warnings. First failure:
+  
+  /home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/CrashLogHandler.kt:66: Error: Field requires API level 29 (current min is 21): android.provider.MediaStore.Downloads#EXTERNAL_CONTENT_URI [NewApi]
+          val collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  
+     Explanation for issues of type "NewApi":
+     This check scans through all the Android API calls in the application and
+     warns about any calls that are not available on all versions targeted by
+     this application (according to its minimum SDK attribute in the manifest).
+  
+     If you really want to use this API and don't need to support older devices
+     just set the minSdkVersion in your build.gradle or AndroidManifest.xml
+     files.
+  
+     If your code is deliberately accessing newer APIs, and you have ensured
+     (e.g. with conditional execution) that this code will only ever be called
+     on a supported platform, then you can annotate your class or method with
+     the @TargetApi annotation specifying the local minimum SDK to apply, such
+     as @TargetApi(11), such that this check considers 11 rather than your
+     manifest file's minimum SDK as the required API level.
+  
+     If you are deliberately setting android: attributes in style definitions,
+     make sure you place this in a values-vNN folder in order to avoid running
+     into runtime conflicts on certain devices where manufacturers have added
+     custom attributes whose ids conflict with the new ones on later platforms.
+  
+     Similarly, you can use tools:targetApi="11" in an XML file to indicate that
+     the element will only be inflated in an adequate context.
+  
+  
+  The full lint text report is located at:
+    /home/runner/work/Calculator-inator/Calculator-inator/app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
@@ -82,10 +196,10 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 43s
-34 actionable tasks: 34 executed
+BUILD FAILED in 1m 34s
+56 actionable tasks: 56 executed
 
 ---
-Run: https://github.com/Chialya/Calculator-inator/actions/runs/49814619648
-Commit: 34f1186824f7ff6bcfe57e5f58f05badd56d7c6e
-Zeit: 2026-12-16T14:04:14Z
+Run: https://github.com/Chialya/Calculator-inator/actions/runs/49821822372
+Commit: e380d39a8cf41a58cf9290332961078867b30246
+Zeit: 2026-12-16T14:39:06Z
