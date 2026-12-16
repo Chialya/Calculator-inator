@@ -151,13 +151,13 @@ jobs:
         mkdir -p app/src/release/assets
         curl --fail --silent --show-error --location --retry 3 \
           "https://api.frankfurter.dev/v1/latest" \
-          -o app/src/release/assets/initial_exchange_rates.json
+          -o app/src/main/assets/initial_exchange_rates.json
         python3 - <<'PY'
         import json
         from datetime import date
         from pathlib import Path
 
-        path = Path("app/src/release/assets/initial_exchange_rates.json")
+        path = Path("app/src/main/assets/initial_exchange_rates.json")
         data = json.loads(path.read_text(encoding="utf-8"))
         assert isinstance(data.get("base"), str) and len(data["base"]) == 3
         date.fromisoformat(data["date"])
