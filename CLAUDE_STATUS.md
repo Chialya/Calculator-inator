@@ -2,7 +2,7 @@
 
 Stand: 16.12.2026
 Branch: main
-HEAD: 0d2ef5e67db65d39456c9080bb1871ed1837a98d
+HEAD: 96aa1c8ac45f73247f0c04b0f096ddbc1c7c06e3
 
 ## Abgeschlossen
 - Android-17-Kompatibilität und Edge-to-edge.
@@ -23,11 +23,12 @@ HEAD: 0d2ef5e67db65d39456c9080bb1871ed1837a98d
 - Schritt 3: Bibliothekskompatibilität für Android 16/17 weitgehend abgeschlossen.
 - Verbindliche Plattformbasis: minSdk 36 (Android 16), targetSdk 37 (Android 17). Android 15 und älter werden nicht unterstützt.
 - Der zwischenzeitliche Desugaring-Ansatz für alte Android-Versionen wurde verworfen; keine zusätzliche Desugaring-Abhängigkeit.
+- CrashLogHandler wird bereinigt: API-28-Versionsabfrage und Android-5-bis-9-Speicherfallback entfallen, da minSdk 36 gilt; CI steht aus.
 - Room-/Verlaufsprüfung inklusive Build #191 auf dem Gerät abgeschlossen; DAO-Unit-Tests folgen in Schritt 5.
 - Coroutines bleibt auf 1.10.2: Coroutines 1.11.0 setzt laut Upstream-Empfehlung Kotlin 2.2.20 voraus; das Projekt verwendet Kotlin 2.2.10.
-- Preference 1.2.1 ist laut Android Developers weiterhin die stabile Version; ConstraintLayout 2.2.2 ist aktuell.
-- Material Components 1.14.0 ist verfügbar, bleibt aber wegen der umfangreichen Expressive-Änderungen zunächst außen vor; aktuell verwendet das Projekt 1.13.0.
-- Nächste Schritte: Lizenzprüfung, DAO-Unit-Tests, vollständige Tests und Release-Abschlussprüfung.
+- Preference 1.2.1 ist weiterhin stabil aktuell; ConstraintLayout 2.2.2 ist aktuell.
+- Material Components 1.14.0 bleibt wegen der umfangreichen Expressive-Änderungen zunächst außen vor; aktuell verwendet das Projekt 1.13.0.
+- Lizenzprüfung und DAO-Unit-Tests folgen.
 
 ## Regeln
 - minSdk 36 (Android 16) beibehalten.

@@ -1,13 +1,11 @@
 package com.inator.calculator
 
-import android.annotation.TargetApi
 import android.content.ContentValues
 import android.content.Context
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
-import java.io.File
 import java.io.PrintWriter
 import java.io.StringWriter
 import java.text.SimpleDateFormat
@@ -42,8 +40,7 @@ internal object CrashLogHandler {
         val timestamp = SimpleDateFormat("yyyy-MM-dd HH:mm:ss z", Locale.GERMANY).format(Date())
         val version = runCatching {
             val info = context.packageManager.getPackageInfo(context.packageName, 0)
-            if (Build.VERSION.SDK_INT >= 28) "${info.versionName} (${info.longVersionCode})"
-            else "${info.versionName} (${info.versionCode})"
+            "${info.versionName} (${info.longVersionCode})"
         }.getOrDefault("unbekannt")
         val trace = StringWriter().also { throwable.printStackTrace(PrintWriter(it)) }
             .toString().take(MAX_REPORT_CHARS)
@@ -58,11 +55,9 @@ internal object CrashLogHandler {
             $trace
         """.trimIndent()
 
-        if (Build.VERSION.SDK_INT >= 29) writeToDownloads(context, report)
-        else writeToAppDownloads(context, report)
+        writeToDownloads(context, report)
     }
 
-    @TargetApi(29)
     private fun writeToDownloads(context: Context, report: String) {
         val resolver = context.contentResolver
         val collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI
@@ -98,12 +93,5 @@ internal object CrashLogHandler {
             resolver.delete(uri, null, null)
             throw error
         }
-    }
-
-    @Suppress("DEPRECATION")
-    private fun writeToAppDownloads(context: Context, report: String) {
-        val directory = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: context.filesDir
-        val targetDirectory = File(directory, "Calculator-inator").apply { mkdirs() }
-        File(targetDirectory, FILE_NAME).writeText(report, Charsets.UTF_8)
     }
 }
