@@ -2,7 +2,6 @@
 
 Stand: 16.12.2026
 Branch: main
-HEAD: ea470702c658912ebf534eb899f3f99b5f3c662d
 
 ## Abgeschlossen
 - Android-17-Kompatibilität und Edge-to-edge.
@@ -31,7 +30,7 @@ HEAD: ea470702c658912ebf534eb899f3f99b5f3c662d
 - JUnit 4.13.2 (EPL-1.0) ist ausschließlich testImplementation und nicht Teil der Laufzeit.
 - Länderflaggen und App-Vektorgrafiken stammen aus dem GPL-3.0-lizenzierten Upstream-Projekt; kein separates Flaggenpaket eingebunden.
 - Transitive Laufzeitabhängigkeiten benötigen noch eine abschließende Lizenzprüfung.
-- Room-DAO-Tests werden mit Robolectric 4.18.1 und AndroidX Arch Core Testing ergänzt; CI-Ausführung steht aus.
+- Room-DAO-Tests mit Robolectric 4.18.1 und AndroidX Arch Core Testing ergänzt. Build #204 scheiterte ausschließlich an nicht unterstütztem Robolectric-SDK 37; Testkonfiguration auf SDK 36 korrigiert, erneute CI-Prüfung ausstehend.
 
 ## Regeln
 - minSdk 36 (Android 16) beibehalten.

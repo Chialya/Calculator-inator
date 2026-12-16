@@ -24,6 +24,6 @@
 - minSdk 36 (Android 16), compileSdk 37, targetSdk 37, JDK 17.
 
 ## Room-DAO-Tests
-- Lokale JVM-Tests verwenden Robolectric 4.18.1 mit SDK 37 und `androidx.arch.core:core-testing` 2.2.0.
+- Lokale JVM-Tests verwenden Robolectric 4.18.1 mit SDK 36 (Android 16). SDK 37 wird von der verwendeten Robolectric-Version noch nicht unterstützt und `androidx.arch.core:core-testing` 2.2.0.
 - Die Datenbank wird pro Test als In-Memory-Room-Datenbank angelegt und danach geschlossen.
 - Getestet werden Insert/Auto-ID, LiveData-Reihenfolge, Löschen eines Eintrags und vollständiges Leeren.
