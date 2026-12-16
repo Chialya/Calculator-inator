@@ -54,9 +54,9 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ 3.5 Debug-Build für `compileSdk 37` und `targetSdk 37` erfolgreich; Installation auf Android 17 bestätigt.
 
 ### 4. Kotlin und Architektur
-- ◐ 4.1 Kotlin-Codeprüfung läuft. Widget-Rücktaste mit Debug-Build #114 erfolgreich abgesichert; Parser-Unit-Tests mit Debug-Build #122 erfolgreich; Singleton-Initialisierung des Kurs-Repositorys thread-sicher gemacht (`b86ede15`), integrierter Debug-Build #126 steht noch aus.
+- ◐ 4.1 Kotlin-Codeprüfung läuft. Widget-Rücktaste mit Debug-Build #114 erfolgreich abgesichert; Parser-Unit-Tests mit Debug-Build #122 erfolgreich; Singleton-Initialisierung des Kurs-Repositorys thread-sicher gemacht (`b86ede15`) und mit Debug-Build #126 erfolgreich gebaut.
 - ☐ 4.2 Nur dort modernisieren, wo es Stabilität, Wartbarkeit oder Android-Kompatibilität verbessert; keine pauschale Neuschreibung.
-- ◐ 4.3 Coroutines auf 1.10.2 aktualisiert (`c5b484e2`); diese Linie basiert auf Kotlin 2.1.0 und ist mit dem integrierten KGP 2.2.10 kompatibel. Debug-CI-Auswertung läuft. Coroutines 1.11.0 bleibt bis zu einer passenden stabilen Kotlin/AGP-Kombination zurückgestellt. Lifecycle bleibt vorerst 2.6.1, da minSdk 21 bei neueren AndroidX-Artefakten nicht gesichert ist.
+- ◐ 4.3 Coroutines auf 1.10.2 aktualisiert (`c5b484e2`); diese Linie basiert auf Kotlin 2.1.0 und ist mit dem integrierten KGP 2.2.10 kompatibel. Debug-Build #133 mit der stabilen Toolchain erfolgreich; Build #134 prüft die aktualisierte Coroutines-Version. Coroutines 1.11.0 bleibt bis zu einer passenden stabilen Kotlin/AGP-Kombination zurückgestellt. Lifecycle bleibt vorerst 2.6.1, da minSdk 21 bei neueren AndroidX-Artefakten nicht gesichert ist.
 - ☐ 4.4 Room-Datenbank und Verlauf nach jedem relevanten Update testen.
 - ☐ 4.5 Alte Gradle-Properties, Jetifier und nicht mehr benötigte Konfigurationen erst entfernen, wenn nachweislich entbehrlich.
 
@@ -69,7 +69,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 
 ### 6. Weitere offene Projektpunkte
 - ◐ F1 Zweites Währungsfeld mit `layout_constraintVertical_bias="0"` oben am verfügbaren Bereich verankert (Commit `3c035372`); Debug-Build #117 erfolgreich, Gerätetest steht aus.
-- ☐ B6 Möglichst aktuelle Wechselkurse bereits beim Release-Build als Asset mitliefern und beim ersten Start lokal übernehmen.
+- ◐ B6 Release-Workflow lädt aktuelle Frankfurter-Kurse nach `app/src/release/assets/initial_exchange_rates.json`; `Data` übernimmt das Asset nur bei leerem lokalem Cache. JSON-Parser-Test und Debug-CI laufen mit Commit `137ccfbe`; Release-Pfad wird nicht ohne ausdrückliche Release-Freigabe ausgeführt.
 - ☑ A9 Debug-Trigger durch den erfolgreichen Debug-CI-Lauf 49673886211 bestätigt.
 - ☑ E1 README-Badges und GitHub-Links auf `Chialya/Calculator-inator` sowie den eigenen F-Droid-Repository-Endpunkt umgestellt.
 
