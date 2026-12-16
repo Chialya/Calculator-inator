@@ -29,7 +29,7 @@ class HistoryAdapter(
 
     private var swippableHistoryItemsSwiped: ArrayList<SwippableHistoryItem> = ArrayList()
     private var swippableHistoryItems: ArrayList<SwippableHistoryItem> =
-        historyItems.map { SwippableHistoryItem.fromHistory(it) } as ArrayList<SwippableHistoryItem>
+        historyItems.mapTo(ArrayList()) { SwippableHistoryItem.fromHistory(it) }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val vh: RecyclerView.ViewHolder = if (viewType == VIEW_CONTENT) {
