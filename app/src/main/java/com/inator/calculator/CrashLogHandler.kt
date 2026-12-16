@@ -1,5 +1,6 @@
 package com.inator.calculator
 
+import android.annotation.TargetApi
 import android.content.ContentValues
 import android.content.Context
 import android.net.Uri
@@ -61,6 +62,7 @@ internal object CrashLogHandler {
         else writeToAppDownloads(context, report)
     }
 
+    @TargetApi(29)
     private fun writeToDownloads(context: Context, report: String) {
         val resolver = context.contentResolver
         val collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI
