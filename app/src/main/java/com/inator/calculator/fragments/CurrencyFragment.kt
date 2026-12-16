@@ -13,7 +13,6 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import com.google.android.material.R as MaterialR
 import com.inator.calculator.R
 import com.inator.calculator.adapters.SpinnerAdapter
 import com.inator.calculator.databinding.FragmentCurrencyBinding
@@ -123,7 +122,7 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
     // fehlgeschlagen ist (z. B. offline), einen roten Warnhinweis mit dem Stand der gecachten Kurse.
     private fun updateRateInfo() {
         if (lastFetchFailed) {
-            binding.rateInfo.setTextColor(resolveThemeColor(MaterialR.attr.colorError))
+            binding.rateInfo.setTextColor(resolveThemeColor(R.attr.rateInfoErrorColor))
             binding.rateInfo.text = lastKnownRateDate?.let {
                 getString(R.string.rate_stale_no_connection, it)
             } ?: getString(R.string.rate_unavailable_no_connection)
