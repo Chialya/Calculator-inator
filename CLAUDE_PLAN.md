@@ -20,6 +20,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - Build #198: Dokumentationsaktualisierung erfolgreich durch CI.
 - Build #199: veraltete Crash-Log-Kompatibilität entfernt; CI erfolgreich.
 - Build #200: Manrope als lokale variable TTF eingebunden; Google-Play-Services-Fontanbieter und Font-Zertifikate entfernt; CI erfolgreich.
+- Build #201: SIL-OFL-1.1-Lizenz zusätzlich in `app/src/main/assets/licenses/` aufgenommen; Debug-CI erfolgreich.
 - Android-17-Gerätetest für Insets, Rechner, Umrechner, Einstellungen und Tastatur erfolgreich.
 - Währungseingabe, Verlauf-Löschung und manuelle Kursaktualisierung erfolgreich getestet.
 - Kursabrufe erfolgen ausschließlich manuell; Offlinekurse bleiben lokal verfügbar.
