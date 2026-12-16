@@ -24,6 +24,7 @@ Branch: main
 - Build #208: Room-DAO-Tests korrigiert; Debug-CI erfolgreich und vom Nutzer bestätigt.
 - Build #209: Dokumentationsaktualisierung; Debug-CI erfolgreich.
 - Build #210: drei Offline-Kurscache-Regressionstests ergänzt; Debug-CI erfolgreich und vom Nutzer bestätigt.
+- Build #212: vollständiger `releaseRuntimeClasspath`-Baum erfasst; Debug-CI erfolgreich und vom Nutzer bestätigt. Keine proprietären oder nicht quelloffenen Laufzeitabhängigkeiten gefunden.
 
 ## Aktuell
 - Plattformbasis: minSdk 36 (Android 16), targetSdk 37 (Android 17).
@@ -34,10 +35,10 @@ Branch: main
 - Direkte Laufzeitabhängigkeiten wurden auf FOSS-Lizenzen geprüft; keine proprietäre Bibliothek in den Gradle-Laufzeitabhängigkeiten gefunden.
 - JUnit 4.13.2 (EPL-1.0) ist ausschließlich testImplementation und nicht Teil der Laufzeit.
 - Länderflaggen und App-Vektorgrafiken stammen aus dem GPL-3.0-lizenzierten Upstream-Projekt; kein separates Flaggenpaket eingebunden.
-- Transitive Laufzeitabhängigkeiten benötigen noch eine abschließende Lizenzprüfung.
+- Transitive Laufzeitabhängigkeiten aus Build #212 geprüft: AndroidX/Material, Kotlin/Coroutines, Room/SQLite, Retrofit/OkHttp/Okio, Gson, EvalEx sowie Annotation-Hilfsbibliotheken; alle ermittelten Artefakte unter Apache-2.0. Keine GMS-/Play-Services-, Firebase-, Werbe- oder Analytics-Abhängigkeiten im Laufzeitbaum.
 
 ## Nächster Schritt
-- Transitive Laufzeitabhängigkeiten vollständig erfassen und Lizenzen prüfen. Danach Release-Pfad und mitgelieferte Wechselkurse abschließen.
+- Transitive Laufzeitabhängigkeiten und deren Lizenzen sind geprüft (Build #212). Als Nächstes Release-Pfad und mitgelieferte Wechselkurse abschließen.
 
 ## Regeln
 - minSdk 36 (Android 16) beibehalten.

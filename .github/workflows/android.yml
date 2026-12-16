@@ -175,14 +175,6 @@ jobs:
     # das auch die Release-Tests/Lint mit abdeckt) - es entsteht dabei bewusst
     # keine Debug-APK. mode=debug: baut NUR die Debug-Variante. Beide Modi sind
     # exklusiv, nie wird in einem Lauf beides gebaut.
-    # Temporäre Bestandsaufnahme der tatsächlich aufgelösten Laufzeit-Abhängigkeiten
-    # für die F-Droid-Lizenzprüfung; wird im Job-Log ausgegeben.
-    - name: Laufzeit-Abhängigkeiten auflisten
-      shell: bash
-      run: |
-        set -euo pipefail
-        ./gradlew :app:dependencies --configuration releaseRuntimeClasspath
-
     - name: Build with Gradle
       shell: bash
       env:
