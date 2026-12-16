@@ -79,3 +79,5 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - Nach jedem Schritt einen Debug-Build auslösen und CI-Ergebnis prüfen; Releases nur manuell und nur nach ausdrücklicher Veröffentlichungsentscheidung.
 - Bibliotheksversionen vor jedem Schritt aktuell recherchieren und Kompatibilität prüfen.
 - Build-Erfolg oder Gerätetests erst als bestätigt markieren, wenn der Nutzer das Ergebnis geprüft hat.
+
+- #181 verursachte einen Laufzeitabsturz direkt nach App-Start. Verdächtige neue XML-Theme-Referenz `android:textColor="?attr/rateInfoErrorColor"` aus dem Fußzeilen-Container entfernt; die Farbe wird weiterhin unmittelbar nach dem Binden der View durch `updateRateInfo()` gesetzt. Build-/Gerätetest erforderlich.

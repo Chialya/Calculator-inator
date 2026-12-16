@@ -114,7 +114,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/rate_update_unknown"
-            android:textColor="?attr/rateInfoErrorColor"
             android:textSize="16sp" />
     </LinearLayout>
 
