@@ -45,12 +45,12 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :app:processDebugManifest
 > Task :app:mergeDebugJniLibFolders
 > Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:processDebugManifestForPackage
 > Task :app:stripDebugDebugSymbols NO-SOURCE
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:processDebugManifestForPackage
 > Task :app:javaPreCompileDebugUnitTest
 > Task :app:preDebugAndroidTestBuild SKIPPED
 > Task :app:extractProguardFiles
@@ -59,8 +59,7 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :app:kspDebugKotlin
 
 > Task :app:compileDebugKotlin FAILED
-e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/adapters/HistoryAdapter.kt:170:21 Cannot infer type for this parameter. Specify it explicitly.
-e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/adapters/HistoryAdapter.kt:175:31 Unresolved reference 'buttonRemove'.
+e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/fragments/CurrencyFragment.kt:137:48 Unresolved reference 'colorError'.
 
 [Incubating] Problems report is available at: file:///home/runner/work/Calculator-inator/Calculator-inator/build/reports/problems/problems-report.html
 
@@ -83,10 +82,10 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 33s
+BUILD FAILED in 43s
 34 actionable tasks: 34 executed
 
 ---
-Run: https://github.com/Chialya/Calculator-inator/actions/runs/49795947807
-Commit: f9cef6aaddb83fdbc0d975fb6bf1ef8f42c405e7
-Zeit: 2026-12-16T12:25:42Z
+Run: https://github.com/Chialya/Calculator-inator/actions/runs/49814619648
+Commit: 34f1186824f7ff6bcfe57e5f58f05badd56d7c6e
+Zeit: 2026-12-16T14:04:14Z
