@@ -83,21 +83,33 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
                     android.R.layout.simple_spinner_item,
                     it.rates
                 )
-                //Getting Last States
-                binding.currencySpinner1.setSelection(
-                    (binding.currencySpinner1.adapter as SpinnerAdapter).getPosition(
-                        currencyInputViewModel.getSavedSpinner1()!!
-                    )
+                // Gespeicherte Währungen können in neueren Frankfurter-Datensätzen fehlen.
+                // In diesem Fall auf EUR/USD zurückfallen, statt Position -1 zu setzen.
+                selectSavedCurrency(
+                    binding.currencySpinner1,
+                    currencyInputViewModel.getSavedSpinner1(),
+                    "EUR"
                 )
-                binding.currencySpinner2.setSelection(
-                    (binding.currencySpinner2.adapter as SpinnerAdapter).getPosition(
-                        currencyInputViewModel.getSavedSpinner2()!!
-                    )
+                selectSavedCurrency(
+                    binding.currencySpinner2,
+                    currencyInputViewModel.getSavedSpinner2(),
+                    "USD"
                 )
             }
         }
 
         setUpViews()
+    }
+
+    private fun selectSavedCurrency(
+        spinner: com.inator.calculator.views.SearchableSpinner,
+        savedCode: String?,
+        fallbackCode: String
+    ) {
+        val adapter = spinner.adapter as SpinnerAdapter
+        val savedPosition = savedCode?.let { adapter.getPosition(it) } ?: -1
+        val fallbackPosition = adapter.getPosition(fallbackCode).takeIf { it >= 0 } ?: 0
+        spinner.setSelection(savedPosition.takeIf { it >= 0 } ?: fallbackPosition)
     }
 
     // Loest ein Theme-Farbattribut sicher auf. "textColorSecondary" & Co. sind meist ein
