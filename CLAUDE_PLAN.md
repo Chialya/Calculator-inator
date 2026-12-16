@@ -9,15 +9,16 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - App-ID, Signatur und F-Droid-Veröffentlichung bleiben erhalten.
 
 ## Stand (16.12.2026)
-- Build #188 erfolgreich; der Nutzer hat die App auf dem Gerät getestet und als fehlerfrei bestätigt.
+- Build #188: vom Nutzer auf dem Gerät getestet und als fehlerfrei bestätigt.
+- Build #189: CI erfolgreich; vom Nutzer nicht manuell getestet.
 - Android-17-Gerätetest für Insets, Rechner, Umrechner, Einstellungen und Tastatur erfolgreich.
 - Währungseingabe, Verlauf-Löschung und manuelle Kursaktualisierung erfolgreich getestet.
 - Kursabrufe erfolgen ausschließlich manuell; Offlinekurse bleiben lokal verfügbar.
-- Crash-Protokoll ist integriert und hat den Fehler in der Kursfußzeile diagnostizierbar gemacht.
+- Crash-Protokoll ist integriert.
 - App-ID: de.dasuku.calculator_inator; Namespace: com.inator.calculator.
 
 ## Modernisierungsfahrplan
-1. Kotlin-Codeprüfung und Regressionstests für die Rechenlogik.
+1. Kotlin-Codeprüfung und Regressionstests für Übersetzung und Auswertung der Rechenlogik.
 2. Room-Datenbank und Verlauf abschließend prüfen.
 3. Bibliothekskompatibilität und minSdk-21-Verträglichkeit prüfen.
 4. Lizenz- und F-Droid-Verträglichkeit aller Laufzeitabhängigkeiten prüfen.
