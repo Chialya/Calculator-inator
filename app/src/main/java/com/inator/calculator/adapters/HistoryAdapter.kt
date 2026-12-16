@@ -1,6 +1,8 @@
 package com.inator.calculator.adapters
 
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -28,6 +30,9 @@ class HistoryAdapter(
 
     private var swippableHistoryItems: ArrayList<SwippableHistoryItem> =
         historyItems.mapTo(ArrayList()) { SwippableHistoryItem.fromHistory(it) }
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val pendingRemovalCallbacks = mutableMapOf<Int, Runnable>()
+    private val removalDelayMillis = 5_000L
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val vh: RecyclerView.ViewHolder = if (viewType == VIEW_CONTENT) {
@@ -103,17 +108,44 @@ class HistoryAdapter(
                 swiped = it.eid in swipedIds
             }
         }
+        val existingIds = list.mapTo(HashSet()) { it.eid }
+        pendingRemovalCallbacks.keys.toList().filterNot { it in existingIds }.forEach(::cancelPendingRemoval)
         notifyDataSetChanged()
+    }
+
+    private fun schedulePendingRemoval(id: Int) {
+        cancelPendingRemoval(id)
+        val callback = Runnable { deleteItemById(id) }
+        pendingRemovalCallbacks[id] = callback
+        mainHandler.postDelayed(callback, removalDelayMillis)
+    }
+
+    private fun cancelPendingRemoval(id: Int) {
+        pendingRemovalCallbacks.remove(id)?.let(mainHandler::removeCallbacks)
     }
 
     private fun deleteItem(position: Int) {
         if (position !in swippableHistoryItems.indices) return
-        val item = swippableHistoryItems.removeAt(position)
-        viewModel.deleteHistoryById(item.history.eid)
+        deleteItemById(swippableHistoryItems[position].history.eid)
+    }
+
+    private fun deleteItemById(id: Int) {
+        val position = swippableHistoryItems.indexOfFirst { it.history.eid == id }
+        cancelPendingRemoval(id)
+        if (position == -1) return
+        swippableHistoryItems.removeAt(position)
+        viewModel.deleteHistoryById(id)
         notifyItemRemoved(position)
         if (position < itemCount) {
             notifyItemRangeChanged(position, itemCount - position)
         }
+    }
+
+    fun commitPendingRemovals() {
+        val pendingIds = swippableHistoryItems
+            .filter { it.swiped }
+            .map { it.history.eid }
+        pendingIds.forEach(::deleteItemById)
     }
 
     inner class ContentViewHolder(val binding: ItemHistoryBinding) :
@@ -125,10 +157,10 @@ class HistoryAdapter(
             if (position == RecyclerView.NO_POSITION) return
 
             if (v == binding.viewUndoSwipe.buttonUndo) {
+                val id = swippableHistoryItems[position].history.eid
+                cancelPendingRemoval(id)
                 swippableHistoryItems[position].swiped = false
                 notifyItemChanged(position)
-            } else if (v == binding.viewUndoSwipe.buttonRemove) {
-                deleteItem(position)
             } else {
                 listener.onItemClicked(swippableHistoryItems[position].history)
             }
@@ -159,13 +191,11 @@ class HistoryAdapter(
 
     override fun onItemDismiss(position: Int) {
         if (position !in swippableHistoryItems.indices) return
-        // A second swipe also confirms deletion; the visible DELETE button is the explicit action.
-        if (swippableHistoryItems[position].swiped) {
-            deleteItem(position)
-            return
-        }
         if (getItemViewType(position) != VIEW_SECTION) {
-            swippableHistoryItems[position].swiped = true
+            val item = swippableHistoryItems[position]
+            if (item.swiped) return
+            item.swiped = true
+            schedulePendingRemoval(item.history.eid)
             notifyItemChanged(position)
         }
 

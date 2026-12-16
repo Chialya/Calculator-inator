@@ -143,6 +143,7 @@ class CalculatorFragment : Fragment() {
             }
 
             override fun onPanelClosed(view: View) {
+                historyFragment.commitPendingRemovals()
                 inputField.animateWeight(inputField.weight(), 1.0F)
                 historyContainer.animateWeight(historyContainer.weight(), 0.0F)
 

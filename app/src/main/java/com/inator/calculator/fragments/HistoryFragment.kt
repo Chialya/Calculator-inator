@@ -45,6 +45,10 @@ class HistoryFragment : Fragment(R.layout.fragment_history), HistoryItemClickLis
         }
     }
 
+    fun commitPendingRemovals() {
+        historyAdapter?.commitPendingRemovals()
+    }
+
     override fun onItemClicked(history: History) {
         viewModel.setClickedExpression(history)
     }
