@@ -1,6 +1,6 @@
 # Calculator-inator – Arbeitsstatus
 
-Stand: 16.12.2026 (nach Release-Fehler #220)
+Stand: 16.12.2026 (CI-Optimierung)
 Branch: main
 
 ## Abgeschlossen
@@ -34,6 +34,10 @@ Branch: main
 - Nächste Korrektur: optionale Lombok-Generated-Metadaten für R8 mit einer eng begrenzten `-dontwarn lombok.Generated`-Regel behandeln. EvalEx deklariert Lombok upstream als `provided`, also nicht als Laufzeitabhängigkeit.
 
 ## Aktuell
+- Android-SDK-Cache in der Debug-/Release-CI ergänzt: API-37-Plattform, Build-Tools 36, Platform-Tools und Lizenzen werden zwischen GitHub-Läufen wiederverwendet; SDK-Installation nur bei Cache-Miss.
+- Gradle-Cache war bereits aktiv und bleibt bestehen.
+- F-Droid-Workflow cached jetzt ebenfalls Android Build-Tools/Platform-Tools/Lizenzen. Build 34 scheiterte nicht an fdroidserver, sondern ausschließlich daran, dass `aapt` nicht im PATH lag; neuer Workflow ergänzt den Build-Tools-Pfad explizit.
+- F-Droid-APK-Analysecache (`fdroid/tmp`) war bereits vorhanden und bleibt bestehen. fdroidserver selbst wird auf frischen GitHub-Runnern weiterhin installiert; persistente Runner/Container würden dafür unverhältnismäßig mehr Wartung bedeuten.
 - Plattformbasis: minSdk 36 (Android 16), targetSdk 37 (Android 17).
 - JDK 21 für Gradle/CI und Robolectric; Java-Quell-/Bytecodeziel bleibt 17.
 - CrashLogHandler schreibt nur noch über MediaStore.Downloads.
@@ -46,8 +50,9 @@ Branch: main
 - Release-Pfad: Build #218/#219 bestätigen die Workflow-Korrektur. Build #220 scheiterte bei R8 an der optionalen EvalEx-Metadatenklasse `lombok.Generated`; es wurde keine APK erstellt und nichts veröffentlicht. Die gezielte ProGuard-Korrektur ist vorbereitet und benötigt einen neuen Debug-CI-Lauf.
 
 ## Nächster Schritt
-- Debug-CI für die R8-ProGuard-Korrektur prüfen.
-- Danach erneut manuellen Release-Lauf ausführen und erst bei erfolgreicher APK-Erstellung beide GitHub-Releases sowie F-Droid-Indexierung kontrollieren.
+- CI-Lauf für den korrigierten F-Droid-Workflow prüfen (Build-Tools-Cache und aapt-PATH).
+- Android-SDK-Cache beim nächsten gezielten Calculator-Build auf Cache-Hit kontrollieren.
+- Danach den offenen Release-Pfad separat weiterprüfen.
 
 ## Regeln
 - minSdk 36 (Android 16) beibehalten.
