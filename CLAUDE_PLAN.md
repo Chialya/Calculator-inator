@@ -19,6 +19,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - Build #197: Lifecycle 2.11.1 erfolgreich durch CI gebaut.
 - Build #198: Dokumentationsaktualisierung erfolgreich durch CI.
 - Build #199: veraltete Crash-Log-Kompatibilität entfernt; CI erfolgreich.
+- Build #200: Manrope als lokale variable TTF eingebunden; Google-Play-Services-Fontanbieter und Font-Zertifikate entfernt; CI erfolgreich.
 - Android-17-Gerätetest für Insets, Rechner, Umrechner, Einstellungen und Tastatur erfolgreich.
 - Währungseingabe, Verlauf-Löschung und manuelle Kursaktualisierung erfolgreich getestet.
 - Kursabrufe erfolgen ausschließlich manuell; Offlinekurse bleiben lokal verfügbar.
@@ -29,7 +30,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 1. Kotlin-Codeprüfung und Regressionstests für Übersetzung und Auswertung der Rechenlogik.
 2. Room-Datenbank und Verlauf abschließend prüfen. (Codeprüfung und Gerätetest abgeschlossen; DAO-Tests folgen in Schritt 5.)
 3. Bibliothekskompatibilität für Android 16/17 prüfen; keine Rücksicht auf ältere Android-Versionen. AppCompat 1.8.0, Core 1.19.1, Room 2.8.5 und Lifecycle 2.11.1 sind aktualisiert und per CI bestätigt. Coroutines 1.10.2 bleibt wegen Kotlin 2.2.10; Preference 1.2.1 und ConstraintLayout 2.2.2 sind stabil aktuell. Material Components 1.13.0 bleibt vorerst unverändert.
-4. Lizenz- und F-Droid-Verträglichkeit aller Laufzeitabhängigkeiten prüfen. Direkte Laufzeitbibliotheken sind nach bisheriger Prüfung FOSS (überwiegend Apache-2.0). Die Manrope-Schrift wird lokal unter SIL OFL 1.1 eingebunden; der Google-Play-Services-Fontanbieter wurde entfernt. Transitive Abhängigkeiten und mitgelieferte Ressourcen sind noch abschließend zu prüfen.
+4. Lizenz- und F-Droid-Verträglichkeit aller Laufzeitabhängigkeiten prüfen. Direkte Laufzeitbibliotheken sind nach bisheriger Prüfung FOSS (überwiegend Apache-2.0). Manrope wird lokal unter SIL OFL 1.1 eingebunden; Lizenztext liegt im Repository und wird zusätzlich in die APK-Assets aufgenommen. Transitive Abhängigkeiten und mitgelieferte Ressourcen sind noch abschließend zu prüfen.
 5. Unit-Tests, Lint und Offlinebetrieb vervollständigen; Room-DAO-Tests fehlen noch.
 6. Release-Pfad und mitgelieferte Wechselkurse abschließend prüfen.
 7. AGP/Gradle/Kotlin nur bei stabilen, kompatiblen Versionen aktualisieren.
@@ -40,5 +41,4 @@ Das eigene Repository veröffentlicht signierte APKs aus GitHub Releases und ers
 ## Vorgehen
 - Kleine, nachvollziehbare Schritte; pro Schritt ein Commit und ein Debug-CI-Lauf.
 - Keine Rückwärtskompatibilität unter Android 16 einführen.
-- Funktionierende UI und vom Nutzer bestätigte Eingabeabläufe nicht ohne konkreten Grund verändern.
 - Release ausschließlich nach ausdrücklicher Freigabe.

@@ -8,7 +8,8 @@
 - Ausschließlich _updated_at dokumentiert einen erfolgreichen manuellen Kursabruf; das Offline-Asset-Datum zählt nicht.
 
 ## Schriftart
-- Manrope wird lokal als variable TTF eingebunden; Lizenz SIL Open Font License 1.1, Lizenzdatei unter `licenses/Manrope-OFL.txt`.
+- Manrope wird als lokale variable TTF unter `app/src/main/res/font/manrope.ttf` eingebunden.
+- Lizenz: SIL Open Font License 1.1; Lizenztext liegt unter `licenses/Manrope-OFL.txt` und wird zusätzlich nach `app/src/main/assets/licenses/Manrope-OFL.txt` kopiert, damit er mit der Schrift in der APK ausgeliefert wird.
 - Kein Google-Play-Services-Fontanbieter und keine Font-Provider-Zertifikate.
 
 ## Crash-Protokoll
