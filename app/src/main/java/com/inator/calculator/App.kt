@@ -7,6 +7,8 @@ import androidx.preference.PreferenceManager
 class App : Application() {
     override fun onCreate() {
         super.onCreate()
+        CrashLogHandler.install(this)
+
         val preference = PreferenceManager.getDefaultSharedPreferences(this)
         AppCompatDelegate.setDefaultNightMode(
             when (preference.getString("app_theme", "0")) {
