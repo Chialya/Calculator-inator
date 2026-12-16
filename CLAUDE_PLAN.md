@@ -53,7 +53,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ 3.5 Debug-Build für `compileSdk 37` und `targetSdk 37` erfolgreich; Installation auf Android 17 bestätigt.
 
 ### 4. Kotlin und Architektur
-- ◐ 4.1 Kotlin-Codeprüfung läuft. Widget-Rücktaste abgesichert (`c214ccfa`); Parser-Unit-Tests ergänzt (`8dde20f`), CI-Auswertung folgt.
+- ◐ 4.1 Kotlin-Codeprüfung läuft. Widget-Rücktaste abgesichert (`c214ccfa`); Parser-Unit-Tests ergänzt (`8dde20f`); Singleton-Initialisierung des Kurs-Repositorys thread-sicher gemacht (`b86ede15`). CI-Auswertung folgt.
 - ☐ 4.2 Nur dort modernisieren, wo es Stabilität, Wartbarkeit oder Android-Kompatibilität verbessert; keine pauschale Neuschreibung.
 - ☐ 4.3 Coroutines, Lifecycle, Room/KSP und Netzwerkzugriff auf zueinander passende stabile Versionen aktualisieren. Coroutines-Update benötigt zunächst eine kompatible Kotlin/AGP-Entscheidung.
 - ☐ 4.4 Room-Datenbank und Verlauf nach jedem relevanten Update testen.
