@@ -34,9 +34,9 @@ Branch: main
 - Nächste Korrektur: optionale Lombok-Generated-Metadaten für R8 mit einer eng begrenzten `-dontwarn lombok.Generated`-Regel behandeln. EvalEx deklariert Lombok upstream als `provided`, also nicht als Laufzeitabhängigkeit.
 
 ## Aktuell
-- Android-SDK-Cache in der Debug-/Release-CI ergänzt: API-37-Plattform, Build-Tools 36, Platform-Tools und Lizenzen werden zwischen GitHub-Läufen wiederverwendet; SDK-Installation nur bei Cache-Miss.
+- Android-SDK-Cache in der Debug-/Release-CI ergänzt: nur die benötigte API-37-Preview-Plattform und Build-Tools 36.0.0 sowie Platform-Tools/Lizenzen werden gezielt verwaltet; SDK-Installation nur bei Cache-Miss. Cache-Pfade sind auf die benötigten SDK-Pakete begrenzt.
 - Gradle-Cache war bereits aktiv und bleibt bestehen.
-- F-Droid-Workflow cached jetzt ebenfalls Android Build-Tools/Platform-Tools/Lizenzen. Build 34 scheiterte nicht an fdroidserver, sondern ausschließlich daran, dass `aapt` nicht im PATH lag; neuer Workflow ergänzt den Build-Tools-Pfad explizit.
+- F-Droid-Workflow cached Android Build-Tools 36.0.0; Platform-Tools werden vom Setup-Action bereitgestellt. Build 34 scheiterte nach erfolgreicher fdroidserver-Installation, weil `aapt` nicht im PATH lag; der Pfad wird jetzt explizit ergänzt. Build 36/37 zeigten zusätzlich, dass `setup-android` ohne explizite Paketliste das veraltete SDK-Paket `tools` anfordert. Korrektur: nur `platform-tools` explizit anfordern; Build 38 prüft diese Fassung.
 - F-Droid-APK-Analysecache (`fdroid/tmp`) war bereits vorhanden und bleibt bestehen. fdroidserver selbst wird auf frischen GitHub-Runnern weiterhin installiert; persistente Runner/Container würden dafür unverhältnismäßig mehr Wartung bedeuten.
 - Plattformbasis: minSdk 36 (Android 16), targetSdk 37 (Android 17).
 - JDK 21 für Gradle/CI und Robolectric; Java-Quell-/Bytecodeziel bleibt 17.
