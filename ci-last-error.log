@@ -17,123 +17,62 @@ It will be removed in version 10.0 of the Android Gradle plugin.
 Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
 
 > Task :app:preBuild UP-TO-DATE
-> Task :app:preReleaseBuild UP-TO-DATE
-> Task :app:mergeReleaseJniLibFolders
-> Task :app:mergeReleaseNativeLibs NO-SOURCE
-> Task :app:stripReleaseDebugSymbols NO-SOURCE
-> Task :app:extractReleaseNativeSymbolTables NO-SOURCE
-> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:checkReleaseDuplicateClasses
-> Task :app:dataBindingMergeDependencyArtifactsRelease
-> Task :app:generateReleaseResources
-> Task :app:packageReleaseResources
-> Task :app:processReleaseNavigationResources
-> Task :app:mergeReleaseResources
-> Task :app:generateReleaseBuildConfig
-> Task :app:javaPreCompileRelease
-> Task :app:parseReleaseLocalResources
-> Task :app:mergeReleaseArtProfile
-> Task :app:dataBindingGenBaseClassesRelease
-> Task :app:generateReleaseRFile
-> Task :app:checkReleaseAarMetadata
-> Task :app:mapReleaseSourceSetPaths
-> Task :app:compileReleaseNavigationResources
-> Task :app:createReleaseCompatibleScreenManifests
-> Task :app:extractDeepLinksRelease
-> Task :app:processReleaseMainManifest
-> Task :app:processReleaseManifest
-> Task :app:extractProguardFiles
-> Task :app:mergeReleaseStartupProfile
-> Task :app:processReleaseManifestForPackage
-> Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:mergeReleaseAssets
-> Task :app:compressReleaseAssets
-> Task :app:extractReleaseVersionControlInfo
-> Task :app:collectReleaseDependencies
-> Task :app:sdkReleaseDependencyData
-> Task :app:validateSigningRelease
-> Task :app:writeReleaseAppMetadata
-> Task :app:writeReleaseSigningConfigVersions
 > Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :app:dataBindingMergeDependencyArtifactsDebug
 > Task :app:generateDebugResources
-> Task :app:processReleaseResources
 > Task :app:packageDebugResources
 > Task :app:processDebugNavigationResources
+> Task :app:mergeDebugResources
 > Task :app:generateDebugBuildConfig
+> Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:javaPreCompileDebug
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
 > Task :app:parseDebugLocalResources
-> Task :app:checkDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
-> Task :app:compileDebugNavigationResources
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:dataBindingGenBaseClassesDebug
 > Task :app:generateDebugRFile
+> Task :app:checkDebugDuplicateClasses
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeLibDexDebug
+> Task :app:mapDebugSourceSetPaths
+> Task :app:checkDebugAarMetadata
+> Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
-> Task :app:mergeDebugResources
 > Task :app:processDebugMainManifest
-> Task :app:dataBindingGenBaseClassesDebug
 > Task :app:processDebugManifest
+> Task :app:mergeDebugJniLibFolders
 > Task :app:processDebugManifestForPackage
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
 > Task :app:javaPreCompileDebugUnitTest
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :app:mergeDebugAssets
 > Task :app:mergeDebugUnitTestManifest
 > Task :app:processDebugUnitTestManifest
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:extractProguardFiles
 > Task :app:processDebugResources
 > Task :app:packageDebugUnitTestForUnitTest
+> Task :app:mergeExtDexDebug
 > Task :app:kspDebugKotlin
-> Task :app:kspReleaseKotlin
 
-> Task :app:compileDebugKotlin
-w: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/prefs/dialogs/MaterialListPreferenceDialog.kt:56:34 'fun bundleOf(vararg pairs: Pair<String, Any?>): Bundle' is deprecated. This method does not provide type safety at compile time. Use the platform `Bundle` class directly instead.
-w: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/views/CustomEditText.kt:44:61 'field scaledDensity: Float' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/views/SearchableSpinnerDialog.kt:61:36 'fun getSerializable(p0: String?): Serializable?' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/views/SearchableSpinnerDialog.kt:62:72 'fun <T : Parcelable!> getParcelable(p0: String?): T?' is deprecated. Deprecated in Java.
-
-> Task :app:compileReleaseKotlin
-w: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/prefs/dialogs/MaterialListPreferenceDialog.kt:56:34 'fun bundleOf(vararg pairs: Pair<String, Any?>): Bundle' is deprecated. This method does not provide type safety at compile time. Use the platform `Bundle` class directly instead.
-w: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/views/CustomEditText.kt:44:61 'field scaledDensity: Float' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/views/SearchableSpinnerDialog.kt:61:36 'fun getSerializable(p0: String?): Serializable?' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/views/SearchableSpinnerDialog.kt:62:72 'fun <T : Parcelable!> getParcelable(p0: String?): T?' is deprecated. Deprecated in Java.
-
-> Task :app:compileReleaseJavaWithJavac
-> Task :app:mergeReleaseGeneratedProguardFiles
-> Task :app:compressReleaseJavaRes
-> Task :app:mergeReleaseJavaResource
-> Task :app:expandReleaseArtProfileWildcards
-> Task :app:generateReleaseLintVitalReportModel
-> Task :app:compileDebugJavaWithJavac
-> Task :app:bundleDebugClassesToCompileJar
-> Task :app:bundleDebugClassesToRuntimeJar
-> Task :app:kspDebugUnitTestKotlin
-> Task :app:compressDebugJavaRes
-> Task :app:generateReleaseLintReportModel
-
-> Task :app:compileDebugUnitTestKotlin
-w: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/test/java/com/inator/calculator/repository/DataOfflineCacheTest.kt:66:72 Java type mismatch: inferred type is 'Date?', but 'Date' was expected.
-
-> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
-> Task :app:compressDebugUnitTestJavaRes
-> Task :app:extractDebugUnitTestJavaRes
-> Task :app:generateDebugUnitTestConfig
-> Task :app:minifyReleaseWithR8
-ERROR: Missing classes detected while running R8. Please add the missing classes or apply additional keep rules that are generated in /home/runner/work/Calculator-inator/Calculator-inator/app/build/outputs/mapping/release/missing_rules.txt.
-ERROR: R8: Missing class lombok.Generated (referenced from: boolean com.ezylang.evalex.functions.FunctionParameterDefinition$FunctionParameterDefinitionBuilder.isLazy and 103 other contexts)
-
-> Task :app:lintVitalAnalyzeRelease
-> Task :app:minifyReleaseWithR8 FAILED
-> Task :app:lintAnalyzeRelease
-> Task :app:testDebugUnitTest
+> Task :app:compileDebugKotlin FAILED
+e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/fragments/CalculatorFragment.kt:438:28 Unresolved reference 'iconTint'.
+e: file:///home/runner/work/Calculator-inator/Calculator-inator/app/src/main/java/com/inator/calculator/fragments/CalculatorFragment.kt:449:28 Unresolved reference 'iconTint'.
 
 [Incubating] Problems report is available at: file:///home/runner/work/Calculator-inator/Calculator-inator/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':app:minifyReleaseWithR8' (registered by plugin 'com.android.internal.application').
-> A failure occurred while executing com.android.build.gradle.internal.tasks.R8Task$R8Runnable
-   > Compilation failed to complete
+Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
@@ -147,10 +86,10 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 1m 59s
-80 actionable tasks: 80 executed
+BUILD FAILED in 42s
+37 actionable tasks: 37 executed
 
 ---
-Run: https://github.com/Chialya/Calculator-inator/actions/runs/49914015868
-Commit: cb8e8682446b53d4a19cd86c768d6dbaba416709
-Zeit: 2026-12-16T21:55:08Z
+Run: https://github.com/Chialya/Calculator-inator/actions/runs/49928875564
+Commit: 7379ee3f51f077b8224d59d8eeca6886ea066b91
+Zeit: 2026-12-16T23:12:43Z
