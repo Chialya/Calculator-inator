@@ -54,7 +54,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ 3.5 Debug-Build für `compileSdk 37` und `targetSdk 37` erfolgreich; Installation auf Android 17 bestätigt.
 
 ### 4. Kotlin und Architektur
-- ◐ 4.1 Kotlin-Codeprüfung läuft. Widget-Rücktaste mit Debug-Build #114 erfolgreich abgesichert; Parser-Unit-Tests mit Debug-Build #122 erfolgreich; Singleton-Initialisierung von Kurs- und Preference-Repository thread-sicher gemacht (`b86ede15`, `b6364dd`); Kurs-Repository #126 und Preference-Repository samt Fallback alter AED/AFN-Auswahlen #144 erfolgreich gebaut.
+- ◐ 4.1 Kotlin-Codeprüfung läuft. Widget-Rücktaste #114 und Parser-Unit-Tests #122 erfolgreich; Kurs-, Preference- und Converter-Repository nutzen jetzt thread-sichere Singleton-Initialisierung mit `applicationContext` (`b86ede15`, `b6364dd`, aktueller Commit). Dezimaltrennzeichen im Währungsrechner werden mit #152 geprüft.
 - ☐ 4.2 Nur dort modernisieren, wo es Stabilität, Wartbarkeit oder Android-Kompatibilität verbessert; keine pauschale Neuschreibung.
 - ☑ 4.3 Coroutines auf 1.10.2 aktualisiert (`c5b484e2`); diese Linie basiert auf Kotlin 2.1.0 und ist mit dem integrierten KGP 2.2.10 kompatibel. Debug-Build #133 und Coroutines-Build #134 erfolgreich. Coroutines 1.11.0 bleibt bis zu einer passenden stabilen Kotlin/AGP-Kombination zurückgestellt. Lifecycle bleibt vorerst 2.6.1, da minSdk 21 bei neueren AndroidX-Artefakten nicht gesichert ist.
 - ☐ 4.4 Room-Datenbank und Verlauf nach jedem relevanten Update testen.

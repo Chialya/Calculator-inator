@@ -49,3 +49,7 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen und Prüfergebnisse, ohne CI/
 - Singleton-Initialisierung ist ebenfalls mit `@Volatile`, Double-Checked Locking und `applicationContext` abgesichert (Commit `b6364dd`). Neue Installationen erhalten EUR und USD als Standardwährungen, da Frankfurter v1 diese beiden Kurse liefert; die alten Defaults AED/AFN waren im aktuellen Frankfurter-Datensatz nicht enthalten.
 - `CurrencyFragment.selectSavedCurrency()` prüft, ob gespeicherte Währungscodes noch im aktuellen Frankfurter-Datensatz vorhanden sind. Fehlende/alte Codes wie AED/AFN werden für die Spinner-Anzeige auf EUR bzw. USD zurückgeführt (Commit `f859270`).
 - Dezimale Währungseingaben akzeptieren Komma und Punkt. `String.toDecimalValue()` normalisiert Komma intern auf Punkt; `Double.formatCurrencyAmount()` formatiert Ergebnisse mit der Gerätesprache (in Deutschland Komma). Dadurch werden Eingaben wie `12,34` und `12.34` sofort berechnet, während die Ausgabe lokal formatiert bleibt. Tests liegen in `CurrencyDecimalInputTest`.
+
+
+## ConverterRepository
+- `ConverterRepository` verwendet eine `@Volatile`-Singleton-Referenz mit Double-Checked Locking und speichert nur `applicationContext.resources`, keine Activity-Referenz. So wird die Initialisierung bei parallelen Zugriffen abgesichert.

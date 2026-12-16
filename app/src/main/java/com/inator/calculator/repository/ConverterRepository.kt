@@ -5,21 +5,18 @@ import androidx.lifecycle.LiveData
 import com.inator.calculator.R
 import com.ezylang.evalex.Expression
 
-class ConverterRepository(context: Context) {
+class ConverterRepository private constructor(context: Context) {
 
-    private var mResources = context.resources
+    private val resources = context.applicationContext.resources
 
     companion object {
-
+        @Volatile
         private var instance: ConverterRepository? = null
 
         fun getInstance(context: Context): ConverterRepository {
-            if (instance == null) {
-                synchronized(ConverterRepository::class) {
-                    instance = ConverterRepository(context)
-                }
+            return instance ?: synchronized(ConverterRepository::class) {
+                instance ?: ConverterRepository(context.applicationContext).also { instance = it }
             }
-            return instance!!
         }
     }
 
@@ -37,7 +34,7 @@ class ConverterRepository(context: Context) {
             "Angle" -> R.array.angle_rates
             else -> R.array.length_rates
         }
-        val values = mResources.getStringArray(resValues)
+        val values = resources.getStringArray(resValues)
 
         //Converting String Array to Double Array
         return values.map { it.evaluate() }
@@ -50,7 +47,7 @@ class ConverterRepository(context: Context) {
     ): String {
         val doubleInput: Double = input.value!!.toDouble()
         val toMain: Double =
-            when (mResources.getStringArray(R.array.temperature_units)[fromSpinnerPosition.value!!]) {
+            when (resources.getStringArray(R.array.temperature_units)[fromSpinnerPosition.value!!]) {
                 //Our Main Unit is Celsius here, we first convert given input to main unit hence toMain and then we'll convert it from main to other unit
                 "Celsius" -> {
                     doubleInput
@@ -63,7 +60,7 @@ class ConverterRepository(context: Context) {
                 }
                 else -> 0.0
             }
-        return when (mResources.getStringArray(R.array.temperature_units)[toSpinnerPosition.value!!]) {
+        return when (resources.getStringArray(R.array.temperature_units)[toSpinnerPosition.value!!]) {
             "Celsius" -> {
                 toMain
             }
