@@ -13,6 +13,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - Build #189: CI erfolgreich; vom Nutzer nicht manuell getestet.
 - Build #190: CI erfolgreich und vom Nutzer getestet; EvalEx-Auswertung durch Regressionstests abgedeckt.
 - Build #191: CI erfolgreich und vom Nutzer getestet; offene Verlauf-Löschungen werden beim Zerstören der History-View zuverlässig abgeschlossen.
+- Build #193: CI erfolgreich und vom Nutzer auf Android 17 getestet; minSdk 36 (Android 16) bestätigt.
 - Android-17-Gerätetest für Insets, Rechner, Umrechner, Einstellungen und Tastatur erfolgreich.
 - Währungseingabe, Verlauf-Löschung und manuelle Kursaktualisierung erfolgreich getestet.
 - Kursabrufe erfolgen ausschließlich manuell; Offlinekurse bleiben lokal verfügbar.
