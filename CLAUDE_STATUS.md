@@ -51,5 +51,5 @@ Branch: main
 
 ## Regeln
 - minSdk 36 (Android 16) beibehalten.
-- Kleine Änderungen, nach jedem Code-Commit Debug-CI.
+- CI nur bei konkretem Prüfbedarf; kein Build allein wegen eines Commits. Dokumentationsänderungen ohne Build. Debug-CI nur, wenn sie die Codeänderung sinnvoll validiert; Release-spezifische Änderungen über den passenden manuellen Release-Prüfweg.
 - Kein Release ohne ausdrückliche Freigabe.

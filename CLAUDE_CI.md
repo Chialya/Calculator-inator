@@ -6,6 +6,14 @@ Ergänzung zu `CLAUDE.md` (Index). Details zu Workflow, Signatur und Release-Weg
 DSK-Schlüssel über Secrets, Alias `synocourier` – derselbe gemeinsame Schlüssel wie bei Shade und Synocourier. CI entschlüsselt `DSK_SIGNING` (Base64-`.jks`) in einen temporären Pfad, prüft ihn per `keytool` und übergibt ihn über die Umgebungsvariablen `ANDROID_KEYSTORE_PATH`/`ANDROID_KEYSTORE_PASSWORD`/`ANDROID_KEY_ALIAS`/`ANDROID_KEY_PASSWORD` an Gradle. `signingConfigs.release` signiert damit, sofern `ANDROID_KEYSTORE_PATH` gesetzt ist und die Datei existiert; sonst (lokaler Build) Fallback auf `secure.properties` im Wurzelordner, falls vorhanden. Secrets nie auslesen oder ausgeben. Repository-Secrets: `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, `DSK_SIGNING`, `FDROID_REPO_TOKEN`. Hinweis: hier liegt `ANDROID_KEY_ALIAS` selbst als Secret vor, bei Shade/Synocourier steht der Alias fest im Workflow – technisch unterschiedlich umgesetzt, läuft aber auf denselben Alias/Schlüssel hinaus.
 **Debug- und Release-Builds werden mit demselben dauerhaften DSK-Schlüssel signiert.** Der CI-Schritt „DSK-Signierschlüssel vorbereiten“ läuft deshalb in beiden Modi. Wichtig: Ohne diesen Schritt würde jeder GitHub-Runner einen eigenen temporären Android-Debug-Key verwenden; APKs verschiedener Läufe könnten dann nicht übereinander installiert werden.
 
+## Wann CI wirklich nötig ist
+- Ein Commit löst nicht automatisch einen Build aus. Der Debug-Trigger wird nur gesetzt, wenn ein konkreter Test-/Buildlauf einen relevanten Prüfwert liefert.
+- Dokumentationsänderungen: kein Build.
+- Codeänderungen: Debug-Build nur, wenn die vorhandenen Tests oder der Debug-Build die betroffene Änderung sinnvoll abdecken. Nicht jede Codeänderung rechtfertigt einen vollständigen Lauf.
+- Build-/Workflow-Konfiguration: den gezielten passenden Prüfweg wählen; keinen zusätzlichen Debug-Lauf aus Gewohnheit starten.
+- Release-spezifische Änderungen: nicht automatisch zusätzlich Debug bauen. Nach den erforderlichen Vorprüfungen den manuellen Release-Lauf verwenden, wenn genau dieser den relevanten Pfad prüft.
+- Vor dem Commit prüfen, ob der Committext versehentlich die exakte Debug-Triggerzeile als eigene Zeile enthält. Diese Zeile nur verwenden, wenn der Debug-Lauf ausdrücklich beabsichtigt ist.
+
 ## CI (`.github/workflows/android.yml`)
 - Push auf `main` oder manueller „Run workflow“-Lauf (`workflow_dispatch`), `ubuntu-latest`, `actions/checkout@v7`, `setup-java@v6`.
 - Ein eigener, erster Job `determine-mode` (ohne Checkout) bestimmt pro Lauf genau einen von drei Modi, Job-Output `mode`:
