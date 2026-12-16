@@ -32,7 +32,7 @@ Branch: main
 - Build #217: manueller Release-Test fehlgeschlagen: nicht vorhandener Gradle-Testtask; Fehlerlog-Branchwechsel zusätzlich durch geändertes Main-Asset blockiert.
 - Build #218 und #219: Debug-CI nach Korrektur des Release-Workflows erfolgreich.
 - Build #220: manueller Release-Test erreichte `:app:minifyReleaseWithR8`, scheiterte aber an der fehlenden optionalen Klasse `lombok.Generated` aus EvalEx. Unit-Tests und Release-Lint liefen durch; keine APK erstellt, nichts veröffentlicht.
-- Nächste Korrektur: optionale Lombok-Generated-Metadaten für R8 mit einer eng begrenzten `-dontwarn lombok.Generated`-Regel behandeln. EvalEx deklariert Lombok upstream als `provided`, also nicht als Laufzeitabhängigkeit.
+- ProGuard-Korrektur `-dontwarn lombok.Generated` ist im Commit `bafec315` enthalten. Build #230 bestätigt den Debug-Build mit dieser Regel; der Release-R8-Pfad muss noch durch einen manuellen Release-Test geprüft werden.
 
 ## Aktuell
 - Android-SDK-Cache in der Debug-/Release-CI ergänzt: nur die benötigte API-37-Preview-Plattform und Build-Tools 36.0.0 sowie Platform-Tools/Lizenzen werden gezielt verwaltet; SDK-Installation nur bei Cache-Miss. Cache-Pfade sind auf die benötigten SDK-Pakete begrenzt. Build #230 hat den Cache-Miss-Pfad erfolgreich ausgeführt und den Cache gespeichert.
@@ -48,7 +48,7 @@ Branch: main
 - JUnit 4.13.2 (EPL-1.0) ist ausschließlich testImplementation und nicht Teil der Laufzeit.
 - Länderflaggen und App-Vektorgrafiken stammen aus dem GPL-3.0-lizenzierten Upstream-Projekt; kein separates Flaggenpaket eingebunden.
 - Transitive Laufzeitabhängigkeiten aus Build #212 geprüft: AndroidX/Material, Kotlin/Coroutines, Room/SQLite, Retrofit/OkHttp/Okio, Gson, EvalEx sowie Annotation-Hilfsbibliotheken; alle ermittelten Artefakte unter Apache-2.0. Keine GMS-/Play-Services-, Firebase-, Werbe- oder Analytics-Abhängigkeiten im Laufzeitbaum.
-- Release-Pfad: Build #218/#219 bestätigen die Workflow-Korrektur. Build #220 scheiterte bei R8 an der optionalen EvalEx-Metadatenklasse `lombok.Generated`; es wurde keine APK erstellt und nichts veröffentlicht. Die gezielte ProGuard-Korrektur ist vorbereitet und benötigt einen neuen Debug-CI-Lauf.
+- Release-Pfad: Build #218/#219 bestätigen die Workflow-Korrektur. Build #220 scheiterte bei R8 an der optionalen EvalEx-Metadatenklasse `lombok.Generated`; es wurde keine APK erstellt und nichts veröffentlicht. Die gezielte ProGuard-Korrektur ist committed und Build #230 bestätigt den Debug-Build. R8 im Release muss noch manuell validiert werden.
 
 ## Nächster Schritt
 - Beim nächsten F-Droid-Lauf prüfen, dass der Build-Tools-Cache wiederhergestellt wird (Cache-Hit).
