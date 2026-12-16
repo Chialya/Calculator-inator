@@ -47,7 +47,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 
 ### 3. Android 17 als bevorzugtes Ziel
 - ☑ 3.1 Stabile AGP-Version mit API-37-Unterstützung ausgewählt: AGP 9.5.3.
-- ◐ 3.2 `compileSdk 37` gesetzt. Erster CI-Versuch scheiterte vor Gradle, da API 37 nur im Preview-Kanal gefunden wird; CI-Installation auf `--channel=3`, den Preview-Paketnamen `platforms;android-37.0` und Lizenzannahme ohne `pipefail` korrigiert. Erneuter Debug-Build zur Build-/Lint-Prüfung ausgelöst.
+- ◐ 3.2 `compileSdk 37` gesetzt. SDK-Installation für API 37 funktioniert. Build 90 scheiterte danach bei der Auflösung des KSP-Plugins, da `pluginManagement` Maven Central nicht eingebunden hatte; `settings.gradle` wurde um Google, Maven Central und Gradle Plugin Portal ergänzt. Erneuter Debug-Build zur Build-/Lint-Prüfung ausgelöst.
 - ☐ 3.3 `targetSdk 37` setzen und alle damit verbundenen Verhaltensänderungen prüfen.
 - ☐ 3.4 Android-17-spezifische Änderungen, Berechtigungen, Widgets, Insets und System-Back-Verhalten testen.
 - ☐ 3.5 Debug-Build und Gerätetest auf Android 17.
