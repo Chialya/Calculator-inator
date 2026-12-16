@@ -27,6 +27,7 @@ Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah
 - Build #210: drei Offline-Kurscache-Regressionstests ergänzt; Debug-CI erfolgreich und vom Nutzer bestätigt.
 - Build #213: temporären Diagnose-Schritt nach erfolgreicher Lizenzprüfung wieder aus dem CI-Workflow entfernt; Debug-CI erfolgreich und vom Nutzer bestätigt.
 - Build #214: Dokumentation zu Build #213; Debug-CI erfolgreich und vom Nutzer bestätigt.
+- Build #215: Dokumentation zu Build #214; Debug-CI erfolgreich und vom Nutzer bestätigt.
 - Android-17-Gerätetest für Insets, Rechner, Umrechner, Einstellungen und Tastatur erfolgreich.
 - Währungseingabe, Verlauf-Löschung und manuelle Kursaktualisierung erfolgreich getestet.
 - Kursabrufe erfolgen ausschließlich manuell; Offlinekurse bleiben lokal verfügbar.
