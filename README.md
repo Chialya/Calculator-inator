@@ -1,7 +1,7 @@
 # Calculator-inator
 
-[![Latest Release](https://img.shields.io/github/v/release/prathameshmm02/Calculator-inator.svg?logo=github)](https://github.com/prathameshmm02/Calculator-inator/releases/latest)
-[![Android CI](https://github.com/prathameshmm02/Calculator-inator/actions/workflows/android.yml/badge.svg)](https://github.com/prathameshmm02/Calculator-inator/actions/workflows/android.yml)
+[![Latest Release](https://img.shields.io/github/v/release/Chialya/Calculator-inator.svg?logo=github)](https://github.com/Chialya/Calculator-inator/releases/latest)
+[![Android CI](https://github.com/Chialya/Calculator-inator/actions/workflows/android.yml/badge.svg)](https://github.com/Chialya/Calculator-inator/actions/workflows/android.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 Calculator & Converter for Android inspired from Google's Calculator App
@@ -16,9 +16,9 @@ Live Currency Converter.
 
 [<img src="https://f-droid.org/badge/get-it-on.png"
       alt="Get it on F-Droid"
-      height="80">](https://f-droid.org/packages/com.inator.calculator/)
+      height="80">](https://f-droid.org/packages/de.dasuku.calculator_inator/)
 
-or get it from the [GitHub Releases](https://github.com/prathameshmm02/Calculator-inator/releases).
+or get it from the [GitHub Releases](https://github.com/Chialya/Calculator-inator/releases).
 
 ## Screenshots:
 <p align="center">
