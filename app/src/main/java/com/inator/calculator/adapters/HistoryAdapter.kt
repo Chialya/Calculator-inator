@@ -172,7 +172,6 @@ class HistoryAdapter(
                 answer.setOnClickListener(this@ContentViewHolder)
                 expression.setOnClickListener(this@ContentViewHolder)
                 viewUndoSwipe.buttonUndo.setOnClickListener(this@ContentViewHolder)
-                viewUndoSwipe.buttonRemove.setOnClickListener(this@ContentViewHolder)
             }
         }
 
