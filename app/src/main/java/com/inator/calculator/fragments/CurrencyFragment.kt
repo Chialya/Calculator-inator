@@ -161,7 +161,7 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
 
         // Punkt und Komma werden als lokales Dezimalzeichen interpretiert.
         // Ein zweites Dezimalzeichen wird direkt bei der Eingabe verworfen.
-        fun configureDecimalInput(editText: com.google.android.material.textfield.TextInputEditText) {
+        fun createDecimalInputFilter(): InputFilter {
             val decimalSeparator = DecimalFormatSymbols.getInstance(Locale.getDefault()).decimalSeparator
             val decimalFilter = InputFilter { source, start, end, dest, dstart, dend ->
                 val original = source.subSequence(start, end).toString()
@@ -170,10 +170,10 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
                 val candidate = dest.substring(0, dstart) + replacement + dest.substring(dend)
                 if (candidate.count { it == decimalSeparator } > 1) "" else if (replacement != original) replacement else null
             }
-            editText.filters = editText.filters + decimalFilter
+            return decimalFilter
         }
-        configureDecimalInput(binding.input1)
-        configureDecimalInput(binding.input2)
+        val decimalFilter1 = createDecimalInputFilter()
+        val decimalFilter2 = createDecimalInputFilter()
 
         // Freier Hintergrund löst den Fokus und schließt die Tastatur.
         binding.root.setOnClickListener {
@@ -272,9 +272,15 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
         fun configureInputFormatting(
             editText: com.google.android.material.textfield.TextInputEditText,
             watcher: TextWatcher,
+            decimalFilter: InputFilter,
             updateValue: (String) -> Unit
         ) {
             editText.setOnFocusChangeListener { _, hasFocus ->
+                editText.filters = if (hasFocus) {
+                    editText.filters + decimalFilter
+                } else {
+                    editText.filters.filterNot { it === decimalFilter }.toTypedArray()
+                }
                 val current = editText.text?.toString().orEmpty()
                 val groupingSeparator =
                     java.text.DecimalFormatSymbols.getInstance().groupingSeparator.toString()
@@ -294,8 +300,8 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
                 }
             }
         }
-        configureInputFormatting(binding.input1, textWatcher1, currencyInputViewModel::setInput1)
-        configureInputFormatting(binding.input2, textWatcher2, currencyInputViewModel::setInput2)
+        configureInputFormatting(binding.input1, textWatcher1, decimalFilter1, currencyInputViewModel::setInput1)
+        configureInputFormatting(binding.input2, textWatcher2, decimalFilter2, currencyInputViewModel::setInput2)
 
         currencyInputViewModel.getOutputDirect().observe(
             viewLifecycleOwner
