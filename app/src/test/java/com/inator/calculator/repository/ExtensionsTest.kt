@@ -64,4 +64,10 @@ class ExtensionsTest {
         assertEquals("12345678901234567890.25", BigDecimal("12345678901234567890.25").toSimpleString())
         assertEquals("5", BigDecimal("5.0").toSimpleString())
     }
+
+    @Test
+    fun scientificDisplayIsEvaluable() {
+        assertEquals("1.23*10^(-4)", "1.23×10⁻⁴".toExpression())
+        assertEquals("2*10^(12)*3", "2×10¹²×3".toExpression())
+    }
 }

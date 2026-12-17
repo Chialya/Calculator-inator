@@ -1,5 +1,9 @@
 package com.inator.calculator.fragments
 
+import com.inator.calculator.util.LineFitter
+import com.inator.calculator.util.NumberDisplay
+import com.inator.calculator.util.displayPrecision
+import com.inator.calculator.util.toSpanned
 import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
@@ -114,6 +118,8 @@ class ConverterFragment : Fragment(R.layout.fragment_converter) {
         // vollständig aus (fillViewport) und nimmt leere Taps entgegen.
         binding.root.findViewById<View>(R.id.converterContent)?.setOnClickListener { clearInputFocus() }
 
+        LineFitter.attach(binding.editText1, fixedHeight = false)
+        LineFitter.attach(binding.editText2, fixedHeight = false)
         binding.editText1.addTextChangedListener(textWatcher1)
         binding.editText2.addTextChangedListener(textWatcher2)
         binding.unit1.onItemSelectedListener = object : OnItemSelectedListener {
@@ -145,14 +151,14 @@ class ConverterFragment : Fragment(R.layout.fragment_converter) {
         converterInputViewModel.getOutputDirect().observe(viewLifecycleOwner) {
             binding.editText2.apply {
                 removeTextChangedListener(textWatcher2)
-                setText(it)
+                setText(formatResult(it))
                 addTextChangedListener(textWatcher2)
             }
         }
         converterInputViewModel.getOutputReverse().observe(viewLifecycleOwner) {
             binding.editText1.apply {
                 removeTextChangedListener(textWatcher1)
-                setText(it)
+                setText(formatResult(it))
                 addTextChangedListener(textWatcher1)
             }
         }
@@ -206,4 +212,10 @@ class ConverterFragment : Fragment(R.layout.fragment_converter) {
         super.onDestroyView()
         _binding = null
     }
+
+    /** Umrechnungsergebnis gemäß Anzeigegenauigkeit (Rundung bzw. × 10ⁿ). */
+    private fun formatResult(value: String): CharSequence =
+        value.toBigDecimalOrNull()
+            ?.let { NumberDisplay.format(it, displayPrecision(requireContext())).toSpanned() }
+            ?: value
 }

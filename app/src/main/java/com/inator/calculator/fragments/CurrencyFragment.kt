@@ -1,5 +1,6 @@
 package com.inator.calculator.fragments
 
+import com.inator.calculator.util.LineFitter
 import android.content.Context
 import android.os.Bundle
 import android.text.Editable
@@ -277,6 +278,8 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
             }
 
         }
+        LineFitter.attach(binding.input1, fixedHeight = false)
+        LineFitter.attach(binding.input2, fixedHeight = false)
         binding.input1.addTextChangedListener(textWatcher1)
         binding.input2.addTextChangedListener(textWatcher2)
 

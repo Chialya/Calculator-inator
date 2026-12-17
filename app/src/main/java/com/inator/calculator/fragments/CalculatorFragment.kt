@@ -1,5 +1,13 @@
 ﻿package com.inator.calculator.fragments
 
+import com.inator.calculator.util.toSpanned
+import com.inator.calculator.util.displayPrecision
+import com.inator.calculator.util.NumberDisplay
+import com.inator.calculator.util.LineFitter
+import com.inator.calculator.util.DisplayNumber
+import android.widget.Toast
+import android.content.ClipboardManager
+import android.content.ClipData
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.res.ColorStateList
@@ -174,14 +182,16 @@ class CalculatorFragment : Fragment() {
         historyViewModel.clickedHistory.observe(viewLifecycleOwner) {
             draggablePanel.smoothPanelClose(300)
             input.setText(it.expr)
-            output.text = it.answer
+            output.text = it.answer.toBigDecimalOrNull()
+                ?.let { value -> NumberDisplay.format(value, displayPrecision(requireContext())).toSpanned() }
+                ?: it.answer
         }
         calcViewModel.inputLiveData.observe(viewLifecycleOwner) {
-            input.setText(it)
+            input.setText(withOverline(it))
             calcViewModel.calculateOutput()
         }
         calcViewModel.outputLiveData.observe(viewLifecycleOwner) {
-            output.text = it
+            output.text = withOverline(it)
         }
         calcViewModel.cursorLiveData.observe(viewLifecycleOwner) {
             input.setSelection(it)
@@ -365,9 +375,22 @@ class CalculatorFragment : Fragment() {
             }
             setOnLongClickListener {
                 calcViewModel.setCursor(selectionStart)
+                // Gekürzt angezeigtes Ergebnis: vollen Wert kopieren.
+                calcViewModel.exactValueFor(text.toString())?.let { exact ->
+                    copyToClipboard(exact)
+                    return@setOnLongClickListener true
+                }
                 return@setOnLongClickListener false
             }
         }
+        output.setOnLongClickListener {
+            val exact = calcViewModel.lastOutputExact
+            if (output.text.isNullOrEmpty() || exact == null) return@setOnLongClickListener false
+            copyToClipboard(exact)
+            true
+        }
+        LineFitter.attach(input, fixedHeight = true)
+        LineFitter.attach(output, fixedHeight = true)
 
         /* Visual Stuff  */
         slidingPaneLayout.addPanelSlideListener(object : SlidingPaneLayout.PanelSlideListener {
@@ -484,6 +507,15 @@ class CalculatorFragment : Fragment() {
             binding.inverseButton.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
             binding.inverseButton.setTextColor(advancedText)
         }
+    }
+
+    private fun withOverline(text: String): CharSequence =
+        calcViewModel.overlineFor(text)?.let { DisplayNumber(text, it).toSpanned() } ?: text
+
+    private fun copyToClipboard(value: String) {
+        val clipboard = requireContext().getSystemService(ClipboardManager::class.java) ?: return
+        clipboard.setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), value))
+        Toast.makeText(requireContext(), R.string.result_copied, Toast.LENGTH_SHORT).show()
     }
 
     override fun onResume() {

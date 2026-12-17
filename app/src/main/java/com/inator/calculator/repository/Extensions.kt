@@ -13,8 +13,19 @@ fun convertUnitValue(input: String, fromRate: Double, toRate: Double): String? {
     return result.takeIf { it.isFinite() }?.toString()
 }
 
+private val scientificRegex = Regex("×10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)")
+
+/** Wandelt die Anzeige "1.23×10⁻⁴" in einen auswertbaren Ausdruck um. */
+private fun String.replaceScientific(): String = replace(scientificRegex) { match ->
+    val exponent = match.groupValues[1].map {
+        if (it == '⁻') '-' else '0' + "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(it)
+    }.joinToString("")
+    "*10^($exponent)"
+}
+
 fun String.toExpression(isRadiansMode: Boolean = true): String {
-    return replace('×', '*')
+    return replaceScientific()
+        .replace('×', '*')
         .replace('÷', '/')
         .replace("π", "PI")
         .replace("sin⁻¹", if (isRadiansMode) "ASINR" else "ASIN")

@@ -24,6 +24,11 @@
 - Standardwerte: Maßeinheiten `0.0` (XML; ViewModel-Ausgaben ohne Startwert); Währung `0,00`/`0.00` je nach Locale.
 - Pixel 7 nutzt im Querformat `layout-sw400dp-land` – Layout-IDs in allen Varianten gleich halten.
 
+## Lange Zahlen
+- `util/NumberDisplay.kt`: Ergebnisse gemäß Einstellung `display_precision` (Kurz = 2 Nachkommastellen, Normal = 10 sig. Stellen, Standard; Maximal = 68). Reihenfolge: Periode 2× mit Überstrich → Rundung → × 10ⁿ. Periode nur erkannt, wenn das Ergebnis die volle EvalEx-Genauigkeit (68) ausschöpft; Umrechner (Double) daher nur Rundung/× 10ⁿ.
+- Rechner: nach „=“ steht die gekürzte Anzeige in der Eingabe; das ViewModel merkt sich den exakten Wert und rechnet damit weiter. `toExpression` versteht „×10ⁿ“. Langes Drücken kopiert den exakten Wert.
+- `util/TextFit.kt` `LineFitter`: Schrift in Stufen für 1/2/3 Zeilen, kleiner nicht, danach vertikal scrollen. Rechner: Feldhöhe aus Layout; Umrechner/Währung: Bezug = 1 Zeile in voller Größe.
+
 ## Crash-Protokoll
 - `CrashLogHandler` (in `App.onCreate`): ein Bericht via MediaStore.Downloads nach `Downloads/Calculator-inator`, max. 12.000 Zeichen (Zeit, Version, Gerät, API, Stacktrace). Keine Nutzerdaten. Danach Original-Handler.
 

@@ -14,6 +14,9 @@ import com.inator.calculator.databinding.ItemHistoryBinding
 import com.inator.calculator.databinding.ItemSectionBinding
 import com.inator.calculator.helper.SwipeItemTouchHelper
 import com.inator.calculator.model.History
+import com.inator.calculator.util.NumberDisplay
+import com.inator.calculator.util.displayPrecision
+import com.inator.calculator.util.toSpanned
 import com.inator.calculator.viewmodel.HistoryViewModel
 
 class HistoryAdapter(
@@ -63,7 +66,9 @@ class HistoryAdapter(
             holder.binding.run {
                 dateHeader.isVisible = false
                 expression.text = history.expr
-                answer.text = history.answer
+                answer.text = history.answer.toBigDecimalOrNull()
+                    ?.let { NumberDisplay.format(it, displayPrecision(context)).toSpanned() }
+                    ?: history.answer
                 viewMain.visibility =
                     if (swippableHistoryItems[position].swiped) View.GONE else View.VISIBLE
 

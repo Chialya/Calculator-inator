@@ -16,6 +16,13 @@
             android:summary="%s"
             android:title="@string/title_theme"
             app:defaultValue="0" />
+        <ListPreference
+            android:entries="@array/display_precision_entries"
+            android:entryValues="@array/display_precision_values"
+            android:key="display_precision"
+            android:summary="%s"
+            android:title="@string/title_display_precision"
+            app:defaultValue="normal" />
     </PreferenceCategory>
     <PreferenceCategory android:title="@string/title_about">
         <Preference
