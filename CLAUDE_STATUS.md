@@ -1,6 +1,6 @@
 # Calculator-inator – Arbeitsstatus
 
-Stand: 17.12.2026 (Rechner-Design ergänzt)
+Stand: 17.12.2026 (Hochformat-Tastenfeld angepasst)
 Branch: main
 
 ## Abgeschlossen
@@ -39,13 +39,14 @@ Branch: main
 - Rechner-Design Material 3/Legacy wird app-weit umgesetzt: Legacy erzwingt Dark Mode und verwendet für allgemeine App-Hintergründe `#1b1b1e`; die vorherige Material-3-Theme-Auswahl bleibt erhalten.
 - Material 3 verwendet ausschließlich die vorhandenen Material-3-Theme- und Dynamic-Color-Attribute. Keine manuell festgelegten Symbol-, Unterstrich- oder Oberflächenfarben im Material-3-Modus.
 - Legacy-Rechnerpalette: allgemeine Rechneroberfläche `#1b1b1e`; der untere Tastenblock behält seine Sonderfarbe `#44474f`; mittleres Feld der erweiterten Operationen `#acc7ff` mit Text `#17427f`; Ziffern/Ergebnis und nicht ausgewählte obere Symbole `#fefefe`; Rechenzeichen, ausgewähltes oberes Symbol samt Unterstrich und History-Griff `#acc7ff`.
-- Der erweiterte Tastenblock bleibt gleich groß und wird um 3 Prozentpunkte nach oben verschoben. Seine untere Begrenzung wird ebenfalls um 3 Prozentpunkte verschoben; das untere Tastenfeld erhält dadurch 3 Prozentpunkte mehr Höhe.
+- Hochformat-Tastenfeld an das Entwickler-Original angepasst: Trennlinie in `fragment_calculator.xml` und `layout-sw400dp-port/fragment_calculator.xml` von 56 % auf 56,65 % verschoben; Zielhöhe im Referenz-Screenshot ca. 544 px. Ziffern-/Operator-Schriftgrößen bleiben unverändert.
 - Umrechner: Eingabefelder dezent schmaler (36sp-Zahlen unverändert), Legacy-Boxen leicht abgerundet.
 - Legacy-Umrechner: blaue Chip-/Feldkonturen, ausgewählter Chip blau mit schwarzer Schrift, Text weiß; Material 3 unverändert.
 - Währungsrechner: Aktualisieren bleibt blau; Datum/Uhrzeit grün bei aktuellen und rot bei veralteten Kursdaten.
 - Winkel-Crash korrigiert: `π`-Ausdrücke durch numerische Konstanten ersetzt; sichere Zahlen-/Faktorprüfung und Regressionstests ergänzt.
 - Debug-Build und Gerätetest für diese Änderungen stehen aus.
 ## Nächster Schritt
+- Debug-Build der Tastenfeld-Anpassung abwarten und anschließend die Höhe auf dem Gerät visuell prüfen.
 - Beim nächsten F-Droid-Lauf prüfen, dass der Build-Tools-Cache wiederhergestellt wird (Cache-Hit).
 - Beim nächsten Calculator-Build prüfen, dass der Android-SDK-Cache wiederhergestellt wird (Cache-Hit).
 - Den offenen Release-Pfad separat weiterprüfen.
@@ -60,3 +61,7 @@ Branch: main
 - Umrechner- und Währungs-Eingabeboxen in allen Layoutvarianten dezent schmaler; Legacy-Rundung/Umrandung und Chipfarben ergänzt.
 - Währungs-Aktualisieren blau belassen; Datums-/Zeitstatus grün bzw. rot.
 - Winkel-Umrechnung gegen Absturz abgesichert und mit Regressionstests versehen.
+
+## Änderung (17.12.2026 – Tastenfeld)
+- Hochformat-Trennlinie in beiden Layoutvarianten von 56 % auf 56,65 % gesetzt, um das untere Tastenfeld an die im Entwickler-Screenshot gemessenen ca. 544 px anzunähern.
+- Ziffern- und Operator-Schriftgrößen nicht verändert; `DefaultButton` verwendet weiterhin `@dimen/font_size` = 24sp.
