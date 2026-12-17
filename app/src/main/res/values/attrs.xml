@@ -3,5 +3,6 @@
     <attr name="historyTextColor" format="color" />
     <attr name="historyHighlightColor" format="color" />
     <attr name="historySwipeColor" format="color" />
+    <attr name="historySwipeIconColor" format="color" />
     <attr name="calcSpinnerStyle" format="reference" />
 </resources>

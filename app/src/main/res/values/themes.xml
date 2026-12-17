@@ -7,7 +7,8 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="historyTextColor">?attr/colorOnSurface</item>
         <item name="historyHighlightColor">?attr/colorSurfaceContainerHighest</item>
-        <item name="historySwipeColor">?attr/colorPrimaryContainer</item>
+        <item name="historySwipeColor">?attr/colorError</item>
+        <item name="historySwipeIconColor">?attr/colorOnError</item>
         <item name="calcSpinnerStyle">@style/Widget.Calculator.Spinner</item>
     </style>
 
@@ -49,7 +50,6 @@
         <!-- Bisherige feste Legacy-Werte, damit Legacy optisch unverändert bleibt. -->
         <item name="historyTextColor">#FFFFFF</item>
         <item name="historyHighlightColor">#55000000</item>
-        <item name="historySwipeColor">#005AC5</item>
         <item name="calcSpinnerStyle">@android:style/Widget.Material.Spinner</item>
         <!-- Menü-Popups heben sich mit dem Legacy-Tastenblockton vom Hintergrund ab. -->
         <item name="popupMenuBackground">@drawable/bg_legacy_popup</item>

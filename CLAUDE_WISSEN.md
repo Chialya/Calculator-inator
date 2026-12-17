@@ -14,7 +14,7 @@
 - Zwei Modi, Form identisch, nur Farben verschieden. Theme-Auswahl (Light/Dark) nur in Material 3.
 - **Grundsatz:** Form zentral in `styles.xml`/`dimens.xml`, Farben nur über Theme-Attribute (`?colorPrimary`, `?colorOnSurface` …). Legacy = eigenes Theme `Theme.Calculator.Legacy` in `values/themes.xml`. Keine festen Farben im Kotlin-Code (Ausnahme: Seite 1, s. u.).
 - **Material 3:** nur Dynamic Color (`Base.Theme.Calculator`, parent `Theme.Material3.DynamicColors.DayNight`), Light/Dark über `values-night`. Keine statischen Paletten mehr.
-- Eigene Theme-Attribute (`attrs.xml`) für Stellen, an denen Legacy feste Werte behält: `historyTextColor`, `historyHighlightColor`, `historySwipeColor`, `calcSpinnerStyle`. M3-Wert = Theme-Farbe, Legacy-Wert = alter Festwert.
+- Eigene Theme-Attribute (`attrs.xml`) für Stellen, an denen Legacy feste Werte behält: `historyTextColor`, `historyHighlightColor`, `calcSpinnerStyle`. Wischen zum Löschen: `historySwipeColor`/`historySwipeIconColor` = Error/OnError in beiden Designs, mit Mülleimer. M3-Wert = Theme-Farbe, Legacy-Wert = alter Festwert.
 - Widget und Splash folgen immer M3 (Profilfarben), unabhängig vom App-Design.
 - **Legacy:** erzwingt Dark Mode; Farben: Fläche `#1b1b1e`, Text `#fefefe`, Primary/Outline `#acc7ff`, OnPrimary `#17427f`.
 - Seite 2/3: Eingabefelder `Widget.Calculator.TextInputLayout.OutlinedBox` (Ecken `field_corner_radius` 16 dp, Fokus 3 dp). Chips `Widget.Material3.Chip.Assist.Inator` (aktiv: Primary/OnPrimary, sonst OnSurface, Rand Outline). Einheiten-Auswahl `item_unit_spinner` = Höhe/Schrift wie `item_spinner`.
