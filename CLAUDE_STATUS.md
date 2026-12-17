@@ -45,7 +45,7 @@ Branch: main
 - Legacy-Umrechner: blaue Chip-/Feldkonturen, ausgewählter Chip blau mit schwarzer Schrift, Text weiß; Material 3 unverändert.
 - Währungsrechner: Aktualisieren bleibt blau; Datum/Uhrzeit grün bei aktuellen und rot bei veralteten Kursdaten.
 - Winkel-Crash korrigiert: `π`-Ausdrücke durch numerische Konstanten ersetzt; sichere Zahlen-/Faktorprüfung und Regressionstests ergänzt.
-- Debug-Build für die Korrektur der Maßeinheiten-Eingabefelder steht aus.
+- Querformat-Crash (Pixel 7, Android 17, Build #285): `CalculatorFragment.applyCalculatorDesign()` greift auf `calculatorDragHandle` zu. Das Querformat-Layout enthält dieselbe Griff-View ohne ID; dadurch liefert `findViewById` `null`. Korrektur: ID im Querformat-Layout ergänzen.
 ## Nächster Schritt
 - Debug-Build der Layoutangleichung prüfen; anschließend Maßeinheiten-Seite auf dem Gerät in Hoch- und Querformat testen.
 - Beim nächsten F-Droid-Lauf prüfen, dass der Build-Tools-Cache wiederhergestellt wird (Cache-Hit).
@@ -67,6 +67,10 @@ Branch: main
 - Beide Eingabefelder erhalten eigene IDs und werden direkt über ihre `TextInputLayout`-Views gestaltet; die bisherige Suche über `editText.parent` entfällt.
 - Rundung 16 dp, Seitenabstände 16 dp und Abstand zum Auswahlfeld 2 dp entsprechen dem Währungsrechner.
 - Hoch- und Querformat sind angepasst; Material 3 bleibt unverändert und verwendet weiterhin dynamische Systemfarben.
+
+## Korrektur (17.12.2026 – Rechner-Querformat)
+- Das Querformat-Layout enthielt den History-Griff ohne `calculatorDragHandle`-ID. Beim Anwenden des Legacy-Designs war die View deshalb `null` und `setBackgroundTintList()` löste einen Absturz aus.
+- Die bestehende Griff-View erhält dieselbe ID wie im Hochformat; Layout und Abmessungen bleiben ansonsten unverändert.
 
 ## Änderung (17.12.2026 – Tastenfeld)
 - Hochformat-Trennlinie in beiden Layoutvarianten von 56 % auf 56,65 % gesetzt, um das untere Tastenfeld an die im Entwickler-Screenshot gemessenen ca. 544 px anzunähern.
