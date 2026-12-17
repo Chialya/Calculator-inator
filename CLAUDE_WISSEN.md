@@ -1,32 +1,32 @@
-# Calculator-inator – Projektwissen
+# Projektwissen
 
 ## Architektur
-- Fork von prathameshmm02/Calculator-inator, GPL-3.0-only.
-- Paket com.inator.calculator; App-ID de.dasuku.calculator_inator.
-- MainActivity verwendet ViewPager2 mit Rechner, Einheitenumrechner und Währungsumrechner.
-- Währungsdaten liegen lokal in SharedPreferences; Frankfurter v1 wird nur manuell aufgerufen.
-- Ausschließlich _updated_at dokumentiert einen erfolgreichen manuellen Kursabruf; das Offline-Asset-Datum zählt nicht.
+- Paket `com.inator.calculator`, App-ID `de.dasuku.calculator_inator` (Debug: `.debug`). Unterstrich, da Bindestrich unzulässig.
+- `MainActivity` mit ViewPager2: Rechner, Maßeinheiten, Währungen. Settings = eigene `SettingsActivity`.
+- JDK 21 für Gradle/CI/Robolectric 4.18.1; Java-Ziel 17.
 
-## Schriftart
-- Manrope wird als lokale variable TTF unter `app/src/main/res/font/manrope.ttf` eingebunden.
-- Lizenz: SIL Open Font License 1.1; Lizenztext liegt unter `licenses/Manrope-OFL.txt` und wird zusätzlich nach `app/src/main/assets/licenses/Manrope-OFL.txt` kopiert, damit er mit der Schrift in der APK ausgeliefert wird.
-- Kein Google-Play-Services-Fontanbieter und keine Font-Provider-Zertifikate.
+## Währungen
+- Frankfurter v1 (`api.frankfurter.dev/v1/latest`), kein Schlüssel. v1 trotz „deprecated“, da Format fast unverändert.
+- Abruf nur manuell; Kurse in SharedPreferences, offline weiter nutzbar. Nur `_updated_at` belegt erfolgreichen Abruf (Asset-Datum zählt nicht).
+- Asset `initial_exchange_rates.json` nur bei leerem Cache; Release lädt aktuelle Kurse in den Release-Source-Set, Debug bleibt offline.
+
+## Design
+- Zwei Modi, Form identisch, nur Farben verschieden. Theme-Auswahl (Light/Dark) nur in Material 3.
+- **Material 3:** ausschließlich Theme-/Dynamic-Color-Attribute, keine festen Farben. Eingabefelder: `shapeAppearanceCornerSmall` (8 dp), Fokusrahmen 3 dp.
+- **Legacy:** erzwingt Dark Mode; zuvor gewählte M3-Theme-Einstellung bleibt gespeichert. Farben werden zur Laufzeit in den Fragments gesetzt:
+  - Hintergrund `#1b1b1e`, Text/Ziffern `#fefefe`, Akzent (Operatoren, aktives Tab-Symbol + Unterstrich, History-Griff, Chips, Feldrand `colorOutline`) `#acc7ff`.
+  - Erweiterte Operationen: Feld `#acc7ff`, Text `#17427f`. Unterer Tastenblock `#44474f`.
+  - Aktiver Chip blau gefüllt, schwarze Schrift. Eingabefeld-Ecken 16 dp.
+- Beide: „Aktualisieren“ blau; Kursdatum grün (aktuell) / rot (veraltet). Hochformat-Trennlinie Tastenfeld 56,65 %.
+- Schrift: Poppins lokal (`res/font/poppins.ttf`), Lizenz `assets/licenses/Poppins-OFL.txt`. Kein Fontprovider.
+- Standardwerte: Maßeinheiten `0.0`; Währung `0,00`/`0.00` je nach Locale der Währung.
+- Pixel 7 nutzt im Querformat `layout-sw400dp-land` – Layout-IDs in allen Varianten gleich halten.
 
 ## Crash-Protokoll
-- App.onCreate() installiert CrashLogHandler als Thread.UncaughtExceptionHandler.
-- Bei unbehandeltem Absturz wird ein einzelner Bericht geschrieben; danach wird Androids vorheriger Handler aufgerufen.
-- Der Bericht wird ausschließlich über MediaStore.Downloads im Ordner Downloads/Calculator-inator gespeichert; eine vorhandene Datei gleichen Namens wird ersetzt.
-- Inhalt: Zeitstempel, App-Version/Buildnummer, Hersteller/Modell, Android-Version/API, Threadname und Stacktrace, maximal 12.000 Zeichen.
-- Keine Logcat-Daueraufzeichnung, Eingabewerte, Verlaufseinträge oder SharedPreferences.
-- Schreibfehler dürfen den ursprünglichen Absturzhandler nicht blockieren.
+- `CrashLogHandler` (in `App.onCreate`): ein Bericht via MediaStore.Downloads nach `Downloads/Calculator-inator`, max. 12.000 Zeichen (Zeit, Version, Gerät, API, Stacktrace). Keine Nutzerdaten. Danach Original-Handler.
 
-## Technische Randbedingungen
-- minSdk 36 (Android 16), compileSdk 37, targetSdk 37.
-- JDK 21 für Gradle/CI und Robolectric; Java-Quell-/Bytecodeziel bleibt 17.
+## Tests
+- Room: In-Memory-DB je Test. `HistoryDao.insert` liefert `Unit`, ID nicht im Entity → aus Abfrage lesen.
 
-## Room-DAO-Tests
-- Lokale JVM-Tests verwenden Robolectric 4.18.1 mit SDK 37 und `androidx.arch.core:core-testing` 2.2.0.
-- Robolectric 4.18.1 benötigt für Android API 36/37 Java 21; CI und Gradle-Java-Toolchain verwenden deshalb JDK 21. Die App bleibt bei minSdk 36 / targetSdk 37.
-- Die Datenbank wird pro Test als In-Memory-Room-Datenbank angelegt und danach geschlossen.
-- `HistoryDao.insert` liefert `Unit`; die automatisch generierte ID wird nicht in das übergebene Entity-Objekt zurückgeschrieben. Tests lesen sie deshalb aus dem von Room beobachteten Datenbankergebnis.
-- Getestet werden Insert/Auto-ID, LiveData-Reihenfolge, Löschen eines Eintrags und vollständiges Leeren.
+## Lizenz/F-Droid
+- Flaggen und Vektorgrafiken aus GPL-3.0-Upstream. Offizielles F-Droid-Hauptrepo bräuchte reproduzierbaren Build-Eintrag.

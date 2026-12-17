@@ -1,17 +1,14 @@
-# Calculator-inator – Claude-Einstieg (Index)
+# Calculator-inator – Claude-Index
 
-Dieses Repo nutzt mehrere kurze `CLAUDE_*.md`-Dateien statt einer großen. Nur gezielt lesen.
+Fork von prathameshmm02/Calculator-inator (GPL-3.0), modernisiert für Android 16/17, Veröffentlichung über eigenes F-Droid-Repo.
 
-- `CLAUDE_REGELN.md` – feste Rahmenbedingungen. **Immer zuerst lesen.**
-- `CLAUDE_PLAN.md` – Ziel und Modernisierungsfahrplan. Bei jedem inhaltlichen Auftrag lesen.
-- `CLAUDE_STATUS.md` – aktueller Arbeitsstand und erledigte Schritte.
-- `CLAUDE_CI.md` – CI, Signatur, Veröffentlichung/F-Droid. Nur bei CI-/Release-Themen.
-- `CLAUDE_WISSEN.md` – technisches Projektwissen. Bei Bedarf lesen.
+## Dateien (nur gezielt lesen)
+- `CLAUDE_REGELN.md` – feste Regeln. **Immer lesen.**
+- `CLAUDE_STATUS.md` – Ziel, aktueller Stand, offene Punkte. Bei inhaltlichen Aufträgen.
+- `CLAUDE_WISSEN.md` – Technik, Entscheidungen, Design-Spezifikation. Bei Bedarf.
+- `CLAUDE_CI.md` – CI, Signatur, Release/F-Droid. Nur bei CI-/Release-Themen.
 
-## Start jeder Session
-1. `CLAUDE_REGELN.md` lesen.
-2. `CLAUDE_PLAN.md` bei jedem inhaltlichen Auftrag ergänzen.
-3. Nur weitere relevante Dateien öffnen.
-4. Aktuellen Stand von `main` und die betroffenen Quelldateien prüfen.
-
-Änderungen nur nach Freigabe des Nutzers. Jede Änderung committen und pushen; danach die betroffenen Dokumentationsdateien kurz aktualisieren.
+## Doku-Pflege
+- Historie steht in der Commit-Historie (`git log`), nicht in den MD-Dateien.
+- Veraltetes ersetzen, nichts anhängen. Keine Build-Listen, keine datierten Änderungsblöcke.
+- Nach jeder Änderung nur die betroffene Zeile in der passenden Datei anpassen.
