@@ -64,7 +64,7 @@ class MainActivity : AppCompatActivity() {
         if (legacy) {
             binding.tabLayout.setTabIconTint(tint)
             binding.tabLayout.setSelectedTabIndicatorColor(Color.parseColor("#acc7ff"))
-            binding.tabLayout.setBackgroundColor(Color.parseColor("#44474f"))
+            binding.tabLayout.setBackgroundColor(Color.parseColor("#1b1b1e"))
         } else {
             binding.tabLayout.setBackgroundColor(Color.TRANSPARENT)
         }

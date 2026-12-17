@@ -408,10 +408,11 @@ class CalculatorFragment : Fragment() {
 
         val legacyWhite = Color.parseColor("#fefefe")
         val legacyBlue = Color.parseColor("#acc7ff")
-        val legacyBackground = Color.parseColor("#44474f")
+        val legacyBackground = Color.parseColor("#1b1b1e")
         val legacyAdvancedText = Color.parseColor("#17427f")
 
-        binding.simpleCalcRoot.setBackgroundColor(legacyBackground)
+        binding.root.setBackgroundColor(legacyBackground)
+        binding.simpleCalcRoot.setBackgroundColor(Color.parseColor("#44474f"))
         binding.advCalcRoot.backgroundTintList = null
         binding.advCalcRoot.setBackgroundColor(legacyBlue)
         binding.draggablePanel.setBackgroundColor(legacyBackground)

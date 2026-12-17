@@ -1,8 +1,8 @@
 # Calculator-inator – Ziel, Status und Modernisierungsplan
 
-## Stand (17.12.2026, Rechner-Design – Umsetzung in Arbeit)
+## Stand (17.12.2026, Legacy-Design und Umrechner-Korrekturen)
 - Material 3 behält vollständig die Theme-/Dynamic-Color-Standardwerte; Light/Dark und die vom System bereitgestellte Farbgebung werden nicht durch feste App-Farben überschrieben.
-- Legacy erzwingt app-weit Dark Mode. Alle App-Hintergründe verwenden `#44474f`; auf der Rechnerseite bleiben nur das mittlere Feld der erweiterten Operationen (`#acc7ff`) und die ausdrücklich festgelegten Tastenfarben abweichend. Die Theme-Auswahl wird in Legacy ausgeblendet; die zuvor gewählte Material-3-Theme-Einstellung bleibt gespeichert und wird beim Zurückwechseln wiederhergestellt.
+- Legacy erzwingt app-weit Dark Mode. Allgemeine App-Hintergründe verwenden `#1b1b1e`; ausdrücklich gestaltete Rechnerbereiche behalten ihre Sonderfarben; auf der Rechnerseite bleiben nur das mittlere Feld der erweiterten Operationen (`#acc7ff`) und die ausdrücklich festgelegten Tastenfarben abweichend. Die Theme-Auswahl wird in Legacy ausgeblendet; die zuvor gewählte Material-3-Theme-Einstellung bleibt gespeichert und wird beim Zurückwechseln wiederhergestellt.
 - Im Legacy-Modus sind die drei oberen Symbole unselektiert `#fefefe`, ausgewählt einschließlich Unterstrich `#acc7ff`. Im Material-3-Modus kommen Symbol- und Unterstrichfarben aus den Material-3-Theme-Attributen.
 - Der erweiterte Tastenblock bleibt unverändert groß und wird um 3 Prozentpunkte nach oben verschoben; seine untere Begrenzung wandert ebenfalls um 3 Prozentpunkte nach oben. Das untere Tastenfeld erhält dadurch 3 Prozentpunkte mehr Höhe.
 
@@ -62,3 +62,9 @@ Das eigene Repository veröffentlicht signierte APKs aus GitHub Releases und ers
 - Kleine, nachvollziehbare Schritte; pro Schritt ein Commit und ein Debug-CI-Lauf.
 - Keine Rückwärtskompatibilität unter Android 16 einführen.
 - Release ausschließlich nach ausdrücklicher Freigabe.
+
+## Umrechner-Korrekturen (17.12.2026)
+- Legacy verwendet für allgemeine App-Flächen `#1b1b1e`; die ausdrücklich gestalteten Rechner-Tastenbereiche behalten ihre bisherigen Sonderfarben. Material 3 bleibt dynamisch und unverändert.
+- Umrechner und Währungsrechner: Eingabeboxen dezent schmaler, Schriftgröße unverändert; Legacy-Ecken leicht abgerundet. Legacy-Chips und Eingabefeldumrandungen blau (`#acc7ff`), ausgewählter Chip blau gefüllt mit schwarzer Schrift, übrige Texte weiß (`#fefefe`).
+- Währungsrechner: „Aktualisieren“ bleibt blau; Kursdatum/-uhrzeit wird bei aktuellem Stand grün und bei veralteten/fehlenden Daten rot markiert.
+- Winkel-Faktoren verwenden numerische Radiant-Konstanten statt des nicht auswertbaren Unicode-`π`-Tokens. Die Umrechnungsfunktion prüft Eingaben, Faktoren und Ergebnis; Komma-Dezimalwerte werden akzeptiert. Regressionstests ergänzt.
