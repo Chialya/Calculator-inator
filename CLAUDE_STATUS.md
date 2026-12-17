@@ -14,6 +14,6 @@ Technisch modernisieren (Kotlin, Android 16/17), funktional/optisch nah am Origi
 - Design Seite 2/3 zentralisiert, M3 überall auf Profilfarben (Verlauf, Dropdown, Widget, Splash): Debug-Build + Gerätetest in allen 3 Modi ausstehend.
 - Seite 1: nur prüfen, ob Form in allen 3 Modi gleich ist; Legacy dort nicht verändern.
 - Release-Pfad: manueller Release-Test nach R8-Fix (`-dontwarn lombok.Generated`) steht aus.
-- Cache-Hit prüfen: Android-SDK-Cache (Calculator) und Build-Tools-Cache (F-Droid-Repo).
+- Cache-Hit prüfen: Android-SDK-Cache (Pfad war leer, korrigiert, Schlüssel v2) und Build-Tools-Cache (F-Droid-Repo).
 - F-Droid: Rückschreiben von `CurrentVersion` erst beim nächsten echten Release bestätigt.
 - Wunsch: Kurse beim Release mitliefern ist umgesetzt (Release-Source-Set); End-to-End-Test steht aus.

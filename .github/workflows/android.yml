@@ -92,6 +92,11 @@ jobs:
     # Der Runner ist fluechtig. Nur die tatsaechlich benoetigte API-37-Plattform
     # und Build-Tools 36.0.0 cachen, nicht den kompletten vorinstallierten SDK-Bestand.
     # Der Cache-Schluessel bindet API 37 Preview und Build-Tools 36 fest.
+    # ${{ env.ANDROID_HOME }} kennt nur Workflow-Variablen, nicht die des Runners.
+    # Ohne diesen Schritt war der Cache-Pfad leer (/platforms/...) und griff nie.
+    - name: ANDROID_HOME fuer Cache-Pfade bereitstellen
+      run: echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+
     - name: Android-SDK-Cache
       id: android-sdk-cache
       uses: actions/cache@v4
@@ -101,7 +106,7 @@ jobs:
           ${{ env.ANDROID_HOME }}/build-tools/36.0.0
           ${{ env.ANDROID_HOME }}/platform-tools
           ${{ env.ANDROID_HOME }}/licenses
-        key: ${{ runner.os }}-android-sdk-api37-preview-bt36-v1
+        key: ${{ runner.os }}-android-sdk-api37-preview-bt36-v2
 
     # Nur bei Cache-Miss SDK-Komponenten und Lizenzen laden.
     - name: Android-17-SDK installieren
