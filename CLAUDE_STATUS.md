@@ -47,7 +47,7 @@ Branch: main
 - Winkel-Crash korrigiert: `π`-Ausdrücke durch numerische Konstanten ersetzt; sichere Zahlen-/Faktorprüfung und Regressionstests ergänzt.
 - Querformat-Crash (Pixel 7, Android 17, Build #285): `CalculatorFragment.applyCalculatorDesign()` greift auf `calculatorDragHandle` zu. Das Querformat-Layout enthält dieselbe Griff-View ohne ID; dadurch liefert `findViewById` `null`. Korrektur: ID im Querformat-Layout ergänzen.
 ## Nächster Schritt
-- Debug-Build der Layoutangleichung prüfen; anschließend Maßeinheiten-Seite auf dem Gerät in Hoch- und Querformat testen.
+- Build #287 scheiterte beim Ressourcen-Linking: `layout-land/fragment_converter.xml` referenzierte nicht vorhandene IDs `textInputLayout3/4`, obwohl die Felder `textInputLayout1/2` heißen. Die Constraints wurden auf die tatsächlich vorhandenen IDs korrigiert. Build #290 prüft die Korrektur zusammen mit dem Querformat-Crash-Fix.
 - Beim nächsten F-Droid-Lauf prüfen, dass der Build-Tools-Cache wiederhergestellt wird (Cache-Hit).
 - Beim nächsten Calculator-Build prüfen, dass der Android-SDK-Cache wiederhergestellt wird (Cache-Hit).
 - Den offenen Release-Pfad separat weiterprüfen.
@@ -67,6 +67,9 @@ Branch: main
 - Beide Eingabefelder erhalten eigene IDs und werden direkt über ihre `TextInputLayout`-Views gestaltet; die bisherige Suche über `editText.parent` entfällt.
 - Rundung 16 dp, Seitenabstände 16 dp und Abstand zum Auswahlfeld 2 dp entsprechen dem Währungsrechner.
 - Hoch- und Querformat sind angepasst; Material 3 bleibt unverändert und verwendet weiterhin dynamische Systemfarben.
+
+## Korrektur (17.12.2026 – Maßeinheiten-Querformat)
+- Die Constraints im Querformat-Layout referenzierten versehentlich `textInputLayout3/4`; vorhanden sind `textInputLayout1/2`. Alle Verweise wurden auf die vorhandenen IDs korrigiert.
 
 ## Korrektur (17.12.2026 – Rechner-Querformat)
 - Das Querformat-Layout enthielt den History-Griff ohne `calculatorDragHandle`-ID. Beim Anwenden des Legacy-Designs war die View deshalb `null` und `setBackgroundTintList()` löste einen Absturz aus.
