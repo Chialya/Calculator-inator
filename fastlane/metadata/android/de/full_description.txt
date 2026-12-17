@@ -1,3 +1,21 @@
-<i>Calculator-inator</i> ist ein Taschenrechner und Umrechner für Android, der von Google's Calculator App inspiriert wurde.
+<i>Calculator-inator</i> ist ein freier Taschenrechner mit Einheiten- und Währungsumrechner für Android 16 und neuer. Die App ist eine modernisierte Weiterentwicklung des ursprünglichen Calculator-inator.
 
-Die App bietet u. a. folgende <b>Features:</b> Einfacher & erweiterter Taschenrechner mit logarithmischen und trigonometrischen Funktionen; Umrechnungen von Längen-, Flächen-, Massen-Werten, Geschwindigkeit, Daten, Volumen, Zeit, Temperatur, Winkelmaßen; Live Währungs-Umrechner.
+<b>Rechner</b>
+<ul>
+<li>Einfacher und wissenschaftlicher Modus: Potenzen, Wurzeln, Fakultät, Logarithmen, Winkelfunktionen (Grad/Bogenmaß), π und e</li>
+<li>Ergebnis schon während der Eingabe, Verlauf nach Datum, Löschen per Wischen</li>
+<li>Lange Zahlen gut lesbar: Perioden mit Überstrich, wissenschaftliche Schreibweise (× 10ⁿ), einstellbare Anzeigegenauigkeit (kurz, normal, maximal)</li>
+<li>Widget für den Startbildschirm</li>
+</ul>
+
+<b>Einheitenumrechner</b>
+Länge, Fläche, Masse, Geschwindigkeit, Druck, Daten, Volumen, Zeit, Temperatur und Winkel.
+
+<b>Währungsrechner</b>
+Wechselkurse über die quelloffene Frankfurter-API (Daten der Europäischen Zentralbank). Kurse werden nur auf Tippen auf „Aktualisieren“ geladen und bleiben offline verfügbar.
+
+<b>Design</b>
+Wahlweise klassisches Legacy-Design oder Material 3 mit dynamischen Farben, hell und dunkel.
+
+<b>Datenschutz</b>
+Keine Werbung, kein Tracking, keine Google-Dienste.
