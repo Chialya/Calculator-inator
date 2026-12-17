@@ -1,3 +1,36 @@
+[Fatal Error] fragment_converter.xml:184:48: Attribute "android:text" was already specified for element "com.google.android.material.textfield.TextInputEditText".
+ERROR: /home/runner/work/Calculator-inator/Calculator-inator/app/src/main/res/layout/fragment_converter.xml:184:48: Resource and asset merger: Attribute "android:text" was already specified for element "com.google.android.material.textfield.TextInputEditText".
+    org.xml.sax.SAXParseException; systemId: file:/home/runner/work/Calculator-inator/Calculator-inator/app/src/main/res/layout/fragment_converter.xml; lineNumber: 184; columnNumber: 48; Attribute "android:text" was already specified for element "com.google.android.material.textfield.TextInputEditText".
+    	at java.xml/com.sun.org.apache.xerces.internal.parsers.DOMParser.parse(DOMParser.java:262)
+    	at java.xml/com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderImpl.parse(DocumentBuilderImpl.java:342)
+    	at java.xml/javax.xml.parsers.DocumentBuilder.parse(DocumentBuilder.java:206)
+    	at android.databinding.tool.store.LayoutFileParser.stripFile(LayoutFileParser.java:469)
+    	at android.databinding.tool.store.LayoutFileParser.parseXml(LayoutFileParser.java:97)
+    	at android.databinding.tool.LayoutXmlProcessor.processSingleFile(LayoutXmlProcessor.java:161)
+    	at com.android.build.gradle.tasks.MergeResources$maybeCreateLayoutProcessor$1.processSingleFile(MergeResources.kt:512)
+    	at com.android.ide.common.resources.MergedResourceWriter.end(MergedResourceWriter.java:257)
+    	at com.android.ide.common.resources.DataMerger.mergeData(DataMerger.java:299)
+    	at com.android.ide.common.resources.ResourceMerger.mergeData(ResourceMerger.java:391)
+    	at com.android.build.gradle.tasks.MergeResources$doFullTaskAction$1$1$2.invoke(MergeResources.kt:264)
+    	at com.android.build.gradle.internal.tasks.Blocks.recordSpan(Blocks.java:51)
+    	at com.android.build.gradle.tasks.MergeResources.doFullTaskAction(MergeResources.kt:263)
+    	at com.android.build.gradle.tasks.MergeResources.doTaskAction(MergeResources.kt:311)
+    	at com.android.build.gradle.internal.tasks.NewIncrementalTask$taskAction$$inlined$recordTaskAction$1.invoke(BaseTask.kt:75)
+    	at com.android.build.gradle.internal.tasks.Blocks.recordSpan(Blocks.java:51)
+    	at com.android.build.gradle.internal.tasks.NewIncrementalTask.taskAction(NewIncrementalTask.kt:64)
+    	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+    	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+    	at org.gradle.api.internal.project.taskfactory.IncrementalTaskAction.doExecute(IncrementalTaskAction.java:45)
+    	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+    	at org.gradle.api.internal.project.taskfactory.IncrementalTaskAction.execute(IncrementalTaskAction.java:26)
+    	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+    	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:259)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
     	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
     	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
     	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
@@ -118,39 +151,6 @@
     	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
     	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
     	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
-    	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:111)
-    	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:146)
-    	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:131)
-    	at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
-    	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
-    	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
-    	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-    	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-    	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-    	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-    	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-    	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-    	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-    	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
-    	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$11(DefaultBuildLifecycleController.java:323)
-    	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:304)
-    	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$9(StateTransitionController.java:215)
-    	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:45)
-    	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:215)
-    	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:314)
-    	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
-    	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:300)
-    	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
-    	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:298)
-    	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:294)
-    	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:286)
-    	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:130)
-    	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:182)
-    	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:199)
-    	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
-    	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:199)
-    	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
-    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
     	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
     	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
     	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
@@ -168,7 +168,7 @@ FAILURE: Build completed with 2 failures.
 -----------
 * What went wrong:
 Execution failed for task ':app:packageDebugResources' (registered by plugin 'com.android.internal.application').
-> /home/runner/work/Calculator-inator/Calculator-inator/app/src/main/res/layout/fragment_converter.xml:155:48: Error: Attribute "android:text" was already specified for element "com.google.android.material.textfield.TextInputEditText".
+> /home/runner/work/Calculator-inator/Calculator-inator/app/src/main/res/layout/fragment_converter.xml:184:48: Error: Attribute "android:text" was already specified for element "com.google.android.material.textfield.TextInputEditText".
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
@@ -181,7 +181,7 @@ Execution failed for task ':app:packageDebugResources' (registered by plugin 'co
 -----------
 * What went wrong:
 Execution failed for task ':app:mergeDebugResources' (registered by plugin 'com.android.internal.application').
-> /home/runner/work/Calculator-inator/Calculator-inator/app/src/main/res/layout/fragment_converter.xml:155:48: Error: Attribute "android:text" was already specified for element "com.google.android.material.textfield.TextInputEditText".
+> /home/runner/work/Calculator-inator/Calculator-inator/app/src/main/res/layout/fragment_converter.xml:184:48: Error: Attribute "android:text" was already specified for element "com.google.android.material.textfield.TextInputEditText".
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
@@ -200,6 +200,6 @@ BUILD FAILED in 13s
 4 actionable tasks: 4 executed
 
 ---
-Run: https://github.com/Chialya/Calculator-inator/actions/runs/50008221605
-Commit: 330dcf649c867dc582ba8009c944eb400e86b093
-Zeit: 2026-12-17T08:16:03Z
+Run: https://github.com/Chialya/Calculator-inator/actions/runs/50008408750
+Commit: e3452481afe539a188368ee3c8f3a44ebba96f70
+Zeit: 2026-12-17T08:17:07Z
