@@ -18,7 +18,7 @@
 ## Fehlerlogs lesen
 - Bei Fehlschlag: letzte 200 Zeilen von `build.log` → `ci-last-error.log` auf Branch `ci-logs` (vor Branchwechsel `git reset --hard` + `git clean -fd`).
 - Nur Gradle-Fehler landen dort; frühere Schritte → Nutzer schickt Screenshot. Unveränderte Datei ≠ Beleg für fertigen Lauf.
-- Kein Werkzeug für Actions-Status/-Auslösung im Chat; Issues im Repo deaktiviert.
+- Claude Code (mit `gh api`) kann Debug-Läufe auf beliebigen Branches starten (`POST actions/workflows/android.yml/dispatches`, `inputs[mode]=debug`) und Logs lesen (`actions/jobs/{id}/logs`). Claude Chat kann das nicht → `ci-logs`. Issues deaktiviert.
 
 ## Veröffentlichung
 - `publish-release`: GitHub-Release hier und in `Chialya/FDroid-Repository`, dann `repository_dispatch` `calculator-inator-apk-ready`.
