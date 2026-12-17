@@ -11,7 +11,7 @@
 - Asset `initial_exchange_rates.json` nur bei leerem Cache; Release lädt aktuelle Kurse in den Release-Source-Set, Debug bleibt offline.
 
 ## Design
-- Zwei Modi, Form identisch, nur Farben verschieden. Theme-Auswahl (Light/Dark) nur in Material 3.
+- Zwei Modi, Form identisch, nur Farben verschieden. Standard nach Installation: Design Legacy, Theme Systemstandard (nur in M3 sichtbar).
 - **Grundsatz:** Form zentral in `styles.xml`/`dimens.xml`, Farben nur über Theme-Attribute (`?colorPrimary`, `?colorOnSurface` …). Legacy = eigenes Theme `Theme.Calculator.Legacy` in `values/themes.xml`. Keine festen Farben im Kotlin-Code (Ausnahme: Seite 1, s. u.).
 - **Material 3:** nur Dynamic Color (`Base.Theme.Calculator`, parent `Theme.Material3.DynamicColors.DayNight`), Light/Dark über `values-night`. Keine statischen Paletten mehr.
 - Eigene Theme-Attribute (`attrs.xml`) für Stellen, an denen Legacy feste Werte behält: `historyTextColor`, `historyHighlightColor`, `calcSpinnerStyle`. Wischen zum Löschen: `historySwipeColor`/`historySwipeIconColor` = Error/OnError in beiden Designs, mit Mülleimer. M3-Wert = Theme-Farbe, Legacy-Wert = alter Festwert.

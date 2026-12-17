@@ -8,7 +8,7 @@
             android:key="calculator_design"
             android:summary="%s"
             android:title="@string/title_calculator_design"
-            app:defaultValue="material3" />
+            app:defaultValue="legacy" />
         <ListPreference
             android:entries="@array/themes_entries"
             android:entryValues="@array/themes_alias"

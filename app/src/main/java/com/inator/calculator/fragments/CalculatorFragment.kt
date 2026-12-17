@@ -424,7 +424,7 @@ class CalculatorFragment : Fragment() {
 
     private fun applyCalculatorDesign() {
         val legacy = PreferenceManager.getDefaultSharedPreferences(requireContext())
-            .getString("calculator_design", "material3") == "legacy"
+            .getString("calculator_design", "legacy") == "legacy"
 
         if (!legacy) {
             // Material 3 views retain their XML/theme defaults so dynamic colors
@@ -493,7 +493,7 @@ class CalculatorFragment : Fragment() {
 
     private fun updateInverseButtonStyle(
         legacy: Boolean = PreferenceManager.getDefaultSharedPreferences(requireContext())
-            .getString("calculator_design", "material3") == "legacy",
+            .getString("calculator_design", "legacy") == "legacy",
         advancedText: Int = Color.parseColor("#17427f"),
         onPrimary: Int = Color.parseColor("#17427f"),
         primary: Int = Color.parseColor("#acc7ff")
