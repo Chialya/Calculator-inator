@@ -39,7 +39,7 @@ Branch: main
 - Material 3 verwendet ausschließlich die vorhandenen Material-3-Theme- und Dynamic-Color-Attribute. Keine manuell festgelegten Symbol-, Unterstrich- oder Oberflächenfarben im Material-3-Modus.
 - Legacy-Rechnerpalette: allgemeine Rechneroberfläche `#1b1b1e`; der untere Tastenblock behält seine Sonderfarbe `#44474f`; mittleres Feld der erweiterten Operationen `#acc7ff` mit Text `#17427f`; Ziffern/Ergebnis und nicht ausgewählte obere Symbole `#fefefe`; Rechenzeichen, ausgewähltes oberes Symbol samt Unterstrich und History-Griff `#acc7ff`.
 - Der erweiterte Tastenblock bleibt gleich groß und wird um 3 Prozentpunkte nach oben verschoben. Seine untere Begrenzung wird ebenfalls um 3 Prozentpunkte verschoben; das untere Tastenfeld erhält dadurch 3 Prozentpunkte mehr Höhe.
-- - Umrechner: Eingabefelder dezent schmaler (36sp-Zahlen unverändert), Legacy-Boxen leicht abgerundet.
+- Umrechner: Eingabefelder dezent schmaler (36sp-Zahlen unverändert), Legacy-Boxen leicht abgerundet.
 - Legacy-Umrechner: blaue Chip-/Feldkonturen, ausgewählter Chip blau mit schwarzer Schrift, Text weiß; Material 3 unverändert.
 - Währungsrechner: Aktualisieren bleibt blau; Datum/Uhrzeit grün bei aktuellen und rot bei veralteten Kursdaten.
 - Winkel-Crash korrigiert: `π`-Ausdrücke durch numerische Konstanten ersetzt; sichere Zahlen-/Faktorprüfung und Regressionstests ergänzt.
