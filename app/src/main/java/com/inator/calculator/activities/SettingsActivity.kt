@@ -8,6 +8,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import com.inator.calculator.BuildConfig
 import com.inator.calculator.R
 import com.inator.calculator.databinding.ActivitySettingsBinding
 import com.inator.calculator.prefs.dialogs.MaterialListPreferenceDialogFragment
@@ -57,6 +58,10 @@ class SettingsActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        recreateIfDesignChanged()
+    }
+
+    fun recreateIfDesignChanged() {
         if (isLegacyDesign(this) != legacyThemeApplied) recreate()
     }
 
@@ -65,6 +70,8 @@ class SettingsActivity : AppCompatActivity() {
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
 
             setPreferencesFromResource(R.xml.root_preferences, rootKey)
+
+            findPreference<Preference>("about_version")?.summary = BuildConfig.VERSION_NAME
 
             val appTheme: ListPreference? = findPreference("app_theme")
             val calculatorDesign: ListPreference? = findPreference("calculator_design")
@@ -79,6 +86,9 @@ class SettingsActivity : AppCompatActivity() {
                     updateThemePreferenceVisibility(newValue)
                     requireActivity().window.decorView.post {
                         applyAppTheme(requireContext())
+                        // Night-Mode ändert sich nicht immer (z. B. M3 Dark -> Legacy),
+                        // daher das Design-Theme selbst neu anwenden.
+                        (activity as? SettingsActivity)?.recreateIfDesignChanged()
                     }
                     true
                 }

@@ -3,6 +3,13 @@
 
     <PreferenceCategory android:title="@string/title_appearance">
         <ListPreference
+            android:entries="@array/calculator_design_entries"
+            android:entryValues="@array/calculator_design_values"
+            android:key="calculator_design"
+            android:summary="%s"
+            android:title="@string/title_calculator_design"
+            app:defaultValue="legacy" />
+        <ListPreference
             android:entries="@array/themes_entries"
             android:entryValues="@array/themes_alias"
             android:key="app_theme"
@@ -10,19 +17,31 @@
             android:title="@string/title_theme"
             app:defaultValue="0" />
         <ListPreference
-            android:entries="@array/calculator_design_entries"
-            android:entryValues="@array/calculator_design_values"
-            android:key="calculator_design"
+            android:entries="@array/display_precision_entries"
+            android:entryValues="@array/display_precision_values"
+            android:key="display_precision"
             android:summary="%s"
-            android:title="@string/title_calculator_design"
-            app:defaultValue="material3" />
+            android:title="@string/title_display_precision"
+            app:defaultValue="normal" />
     </PreferenceCategory>
     <PreferenceCategory android:title="@string/title_about">
-
-        <Preference android:title="@string/message_currency">
+        <Preference
+            android:key="about_version"
+            android:selectable="false"
+            android:title="@string/about_version" />
+        <Preference
+            android:summary="@string/about_source_summary"
+            android:title="@string/about_source">
             <intent
                 android:action="android.intent.action.VIEW"
-                android:data="https://www.frankfurter.dev/" />
+                android:data="https://github.com/Chialya/Calculator-inator" />
+        </Preference>
+        <Preference
+            android:summary="@string/about_license_summary"
+            android:title="@string/about_license">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="https://github.com/Chialya/Calculator-inator/blob/main/LICENSE" />
         </Preference>
     </PreferenceCategory>
 

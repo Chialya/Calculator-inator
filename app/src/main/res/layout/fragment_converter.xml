@@ -115,6 +115,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:orientation="vertical"
+        android:fillViewport="true"
         android:paddingTop="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -122,13 +123,14 @@
         app:layout_constraintTop_toBottomOf="@+id/chipGroup">
 
         <LinearLayout
+            android:id="@+id/converterContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
             <Spinner
                 android:id="@+id/unit1"
-                style="@android:style/Widget.Material.Spinner"
+                style="?attr/calcSpinnerStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
@@ -157,7 +159,7 @@
 
             <Spinner
                 android:id="@+id/unit2"
-                style="@android:style/Widget.Material.Spinner"
+                style="?attr/calcSpinnerStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"

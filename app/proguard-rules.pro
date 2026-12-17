@@ -23,3 +23,13 @@
 # EvalEx declares Lombok as a provided (compile-time-only) dependency.
 # Its @lombok.Generated metadata is optional at runtime and must not block R8.
 -dontwarn lombok.Generated
+
+# EvalEx liest Funktions-/Operator-Metadaten zur Laufzeit per Reflection aus
+# (u. a. wiederholbare @FunctionParameter-Annotationen). R8 darf diese Klassen und
+# Annotationen nicht umbenennen, sonst AssertionError "missing value() method".
+-keepattributes RuntimeVisibleAnnotations,RuntimeVisibleParameterAnnotations,AnnotationDefault,Signature,InnerClasses,EnclosingMethod
+-keep class com.ezylang.evalex.** { *; }
+-keep @interface com.ezylang.evalex.** { *; }
+
+# Gson-Modelle (Kurs-Cache, API-Antwort): Feldnamen erhalten.
+-keepclassmembers class com.inator.calculator.model.** { <fields>; }

@@ -1,19 +1,20 @@
 package com.inator.calculator.helper
 
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.view.View
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.color.MaterialColors
+import com.inator.calculator.R
 import com.inator.calculator.adapters.HistoryAdapter
 
 
 class SwipeItemTouchHelper(adapter: SwipeHelperAdapter) :
     ItemTouchHelper.SimpleCallback(0, 0) {
 
-    var bgColorCode: Int = Color.rgb(0, 90, 197)
     private val mAdapter: SwipeHelperAdapter
 
 
@@ -66,7 +67,8 @@ class SwipeItemTouchHelper(adapter: SwipeHelperAdapter) :
         if (actionState == ItemTouchHelper.ACTION_STATE_SWIPE) {
             val itemView: View = viewHolder.itemView
             val background: Drawable = ColorDrawable()
-            (background as ColorDrawable).color = bgColorCode
+            (background as ColorDrawable).color =
+                MaterialColors.getColor(itemView, R.attr.historySwipeColor)
             if (dX > 0) { // swipe right
                 background.setBounds(
                     itemView.left,
@@ -83,8 +85,24 @@ class SwipeItemTouchHelper(adapter: SwipeHelperAdapter) :
                 )
             }
             background.draw(c)
+            drawDeleteIcon(c, itemView, dX)
         }
         super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive)
+    }
+
+    // Mülleimer auf der freigelegten Seite, damit die Löschfunktion erkennbar ist.
+    private fun drawDeleteIcon(c: Canvas, itemView: View, dX: Float) {
+        val icon = ContextCompat.getDrawable(itemView.context, R.drawable.ic_delete_history)
+            ?.mutate() ?: return
+        icon.setTint(MaterialColors.getColor(itemView, R.attr.historySwipeIconColor))
+        val size = (24 * itemView.resources.displayMetrics.density).toInt()
+        val margin = (20 * itemView.resources.displayMetrics.density).toInt()
+        val top = itemView.top + (itemView.height - size) / 2
+        val left = if (dX > 0) itemView.left + margin else itemView.right - margin - size
+        val revealed = if (dX > 0) dX else -dX
+        if (revealed < margin + size) return
+        icon.setBounds(left, top, left + size, top + size)
+        icon.draw(c)
     }
 
     override fun onSelectedChanged(viewHolder: RecyclerView.ViewHolder?, actionState: Int) {

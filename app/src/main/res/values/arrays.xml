@@ -19,4 +19,14 @@
         <item>material3</item>
         <item>legacy</item>
     </string-array>
+    <string-array name="display_precision_entries">
+        <item>@string/display_precision_short</item>
+        <item>@string/display_precision_normal</item>
+        <item>@string/display_precision_max</item>
+    </string-array>
+    <string-array name="display_precision_values" translatable="false">
+        <item>short</item>
+        <item>normal</item>
+        <item>max</item>
+    </string-array>
 </resources>

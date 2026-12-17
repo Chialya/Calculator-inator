@@ -15,7 +15,7 @@
 
     <com.inator.calculator.views.SearchableSpinner
         android:id="@+id/currencySpinner1"
-        style="@android:style/Widget.Material.Spinner"
+        style="?attr/calcSpinnerStyle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
@@ -51,7 +51,7 @@
 
     <com.inator.calculator.views.SearchableSpinner
         android:id="@+id/currencySpinner2"
-        style="@android:style/Widget.Material.Spinner"
+        style="?attr/calcSpinnerStyle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"

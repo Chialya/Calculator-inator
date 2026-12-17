@@ -1,28 +1,21 @@
-# Calculator-inator – Regeln & Entscheidungen
+# Regeln
 
-Ergänzung zu `CLAUDE.md` (Index). Feste Rahmenbedingungen und getroffene Entscheidungen, die sich nicht laufend ändern. Status/Fortschritt siehe `CLAUDE_STATUS.md`, Technik siehe `CLAUDE_WISSEN.md`, CI/Release siehe `CLAUDE_CI.md`.
+## Arbeitsweise
+- Kommunikation: Deutsch, knapp, einfache Sprache. Dem Nutzer präzise sagen, wenn er selbst etwas tun muss.
+- Jede Änderung nur nach Freigabe des Nutzers. Kleine Schritte, je ein Commit + Push.
+- Eindeutige Fehler (Tippfehler, tote Links, nachweislich falsche Werte, toter Code) direkt bereinigen, auch in Nachbar-Repos. Bei Geschmacks-/Architekturfragen erst fragen.
+- Andere Claude-Instanzen oder der Nutzer ändern das Repo evtl. ohne Doku-Update: im Zweifel `git log` und echte Dateien prüfen.
+- Dokumentierte Entscheidungen sind nicht endgültig; bei Unsicherheit nachfragen.
+- Bibliotheksversionen vor jedem Schritt per Suche prüfen, nie aus dem Gedächtnis.
+- Erfolg erst melden, wenn Nutzer grünen CI-Lauf oder Gerätetest bestätigt.
 
-## Feste Rahmenbedingungen
-- **Android-Basis (Nutzerentscheidung 16.12.2026):** Mindestversion Android 16 (API 36), Zielversion Android 17 (API 37). Android 15/API 35 und älter werden nicht unterstützt. Keine Kompatibilitätsschichten, Desugaring-Maßnahmen oder Abhängigkeiten für ältere Android-Versionen hinzufügen. Veraltete Altlasten konsequent entfernen.
-- Repo `Chialya/Calculator-inator`, Branch `main`. Veröffentlichung zusätzlich über `Chialya/FDroid-Repository` (Branch `main` = Workflows/Metadaten, Branch `gh-pages` = ausgelieferter Index/Repo-Inhalt).
-- Kleine, nachvollziehbare Schritte und Commits. CI nur ausführen, wenn ein konkreter Prüfbedarf besteht und der Lauf die Änderung sinnvoll validiert. Kein Build allein wegen eines Commits oder einer Dokumentationsarbeit. Dokumentationsänderungen benötigen keinen Build. Codeänderungen erhalten einen Debug-Build, wenn Tests/Build die betroffenen Funktionen oder Integrationen tatsächlich prüfen; reine Text-/Ressourcenänderungen oder Änderungen ohne aussagekräftige Debug-Prüfung nicht automatisch. Workflow-/Build-Konfigurationsänderungen nur mit dem dafür passenden Prüfweg validieren. Release-Korrekturen nicht pauschal zusätzlich per Debug bauen; Release-Lauf nur manuell nach erfolgreicher Vorbereitung. Jeder Änderungsschritt nur nach Freigabe des Nutzers; danach `CLAUDE_STATUS.md` aktuell halten.
-- Chat kann nichts bauen oder testen: Erfolg erst melden, wenn der Nutzer den grünen CI-Lauf oder den Gerätetest bestätigt hat. CI-Fehler selbst lassen sich über den Branch `ci-logs` auslesen (siehe `CLAUDE_CI.md`) – funktioniert aber nur, wenn der Fehler im Gradle-Build selbst auftritt; schlägt ein früherer Schritt fehl, muss der Nutzer die Fehlermeldung per Screenshot liefern. Für einen reinen Push-Commit (kein PR) gibt es zudem kein Werkzeug, das den Actions-Laufstatus direkt abfragt – Releases/`ci-logs` sind der einzige indirekte Weg, sonst muss der Nutzer den Actions-Tab selbst prüfen.
-- Versionsnummern von Bibliotheken vor dem jeweiligen Schritt per Suche prüfen, nicht aus dem Gedächtnis setzen.
-- Kommunikation: Deutsch, knapp, Alltagssprache, einfach erklären. Dem Nutzer immer präzise sagen, wenn er selbst etwas tun soll. MD-Dateien kurz halten, Veraltetes ersetzen statt anhängen.
-- **Wichtig (15.12.2026):** Zwischen Chat-Sitzungen können auch andere Claude-Instanzen (z. B. Claude Code) oder der Nutzer selbst direkt am Repo arbeiten, ohne diese Dateien zu aktualisieren. Bei Zweifeln am aktuellen Stand: Commit-Historie und die tatsächlichen Dateien im Repo prüfen, nicht blind auf diese Dateien verlassen.
-- **Wichtig (15.12.2026):** Entscheidungen hier sind nicht in Stein gemeißelt – der Nutzer hat die App-ID einen Tag nach der ersten Entscheidung noch einmal geändert. Bei Unsicherheit lieber kurz nachfragen statt eine hier dokumentierte Entscheidung als endgültig zu behandeln.
-- **Wichtig (15.12.2026):** Eine Änderung an diesem Repo kann Folgewirkungen in `Chialya/FDroid-Repository` haben (fest verdrahtete Paket-IDs/Metadatendateinamen im dortigen `publish-fdroid.yml`, veröffentlichte APKs auf `gh-pages`). Bei App-ID-, Namens- oder Versionsänderungen immer auch dieses Repo mitprüfen, nicht nur Calculator-inator selbst.
-- **Werkzeug-Hinweis (15.12.2026, aktualisiert):** Es gibt kein Werkzeug im Chat, um einen `workflow_dispatch`-Lauf direkt auszulösen. Ein Release ist bewusst **ausschließlich** über den manuellen „Run workflow“-Lauf im Actions-Tab (Dropdown „release“) auslösbar, nie über eine Commit-Nachricht – der Nutzer muss das also selbst im Actions-Tab anstoßen. Ein Debug-Build lässt sich dagegen per Commit auslösen, aber nur über eine **eigene, exakte Zeile** `Build-Mode: debug` in der Commit-Nachricht (kein Teiltreffer im Fließtext, siehe nächster Punkt).
-- **Wichtig – aus Fehler gelernt (15.12.2026):** Eine Commit-Nachricht, die diesen Trigger-Mechanismus selbst *erklärt*, darf die Zeichenfolge `Build-Mode: debug` **niemals als eigene, alleinstehende Zeile** enthalten – sonst wird sie selbst als Auslöser gewertet. Genau das ist am 15.12.2026 mit dem alten `[publish-release]`-Textmuster passiert: ein erklärender Commit hat sich selbst ausgelöst und ungewollt einen Release veröffentlicht (Build 50). Die Marke muss im Fließtext immer in Anführungszeichen oder umschrieben werden, nie als eigene Zeile, außer ein Debug-Build soll tatsächlich ausgelöst werden.
-- **Stehender Auftrag (15.12.2026, Nutzer):** Eindeutig als Fehler erkannte Probleme (Tippfehler, tote Links, Werte die nachweislich nicht stimmen, totes/wirkungsloses Code) werden generell direkt bereinigt, auch wenn sie außerhalb des gerade besprochenen Repos liegen (z. B. Shade/Synocourier) und auch ohne expliziten Einzelauftrag – solange es sich um ein klar erkennbares, eindeutiges Versehen handelt und nicht um eine Geschmacks- oder Architekturfrage. Bei Unsicherheit, ob etwas wirklich eindeutig falsch ist, trotzdem erst nachfragen.
+## Plattform
+- minSdk 36 (Android 16), compile/targetSdk 37. Keine Kompatibilitätsschichten/Desugaring für ältere Versionen; Altlasten entfernen.
 
-## Entscheidungen
-- **Build-/Test-JDK:** JDK 21 für Gradle/CI und Robolectric-Tests (Robolectric 4.18.1 benötigt JDK 21 für Android API 36/37). Java-Quell- und Bytecodeziel bleibt Java 17; Android-Plattform bleibt minSdk 36 / targetSdk 37.
-- Kursdienst: **Frankfurter v1** (`api.frankfurter.dev/v1/latest`, ohne Schlüssel, kostenlos, Open Source). v1 statt v2 gewählt, weil v1 fast dasselbe Antwortformat wie bisher liefert und daher kaum Codeänderungen braucht; laut Doku „deprecated zugunsten v2“, bleibt aber unbegrenzt verfügbar.
-- Offline-Betrieb: Kurse werden lokal in SharedPreferences gespeichert und beim Start/Refresh weiterverwendet, auch wenn ein Abruf fehlschlägt.
-- Quellenhinweis: kleiner Text unter dem Ergebnisfeld, normal „Rates: Frankfurter · updated <Datum>“, bei fehlgeschlagenem Abruf rot „No connection – showing last known rates from <Datum>“.
-- Wunsch des Nutzers (noch nicht umgesetzt, Schritt B6): Kurse sollen möglichst schon beim Release-Build mitgeliefert werden.
-- **App-ID (E2):** `com.inator.calculator` → `de.dasuku.calculator_inator` (Debug automatisch `.debug`-Suffix). Unterstrich statt Bindestrich, da Android-App-IDs keine Bindestriche erlauben. Namensraum passend zu Shade/Synocourier (`de.dasuku.*`). Quellcode-Package bleibt bewusst `com.inator.calculator`.
-- **Release-Weg (E3):** GitHub Release in diesem Repo und im gemeinsamen Repo `Chialya/FDroid-Repository` (wie bei Shade/Synocourier), inkl. automatischem Anstoß der F-Droid-Indexierung. Nie automatisch bei jedem Push.
-- **Versionsbezeichnung:** `versionName`/Release-Titel zeigen „Build ## (Datum Uhrzeit)“ statt einer statischen Nummer.
-- **CI-Effizienz / CI-Trigger (A9):** Normaler Push löst keinen Build aus. Debug-Build per eigener Commit-Zeile `Build-Mode: debug`; Release ausschließlich per manuellem „Run workflow“-Lauf. Debug und Release schließen sich in jedem Lauf gegenseitig aus. Details siehe `CLAUDE_CI.md`.
+## CI (Details `CLAUDE_CI.md`)
+- Normaler Push baut nichts. Debug-Build nur per eigener Commit-Zeile `Build-Mode: debug`, und nur wenn er die Änderung sinnvoll prüft. Doku-Änderungen: nie bauen.
+- Diese Marke in erklärendem Text **nie als eigene Zeile** schreiben (löste am 15.12.2026 ungewollt einen Release aus).
+- Release nur per manuellem „Run workflow“ (Dropdown „release“) durch den Nutzer, nur nach ausdrücklicher Freigabe.
+
+## Nachbar-Repo
+- `Chialya/FDroid-Repository` (main = Workflows/Metadaten, gh-pages = Index). Bei App-ID-, Namens- oder Versionsänderungen dort mitprüfen (`publish-fdroid.yml`, Metadaten-Dateiname).

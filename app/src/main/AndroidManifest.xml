@@ -41,9 +41,6 @@
                 android:resource="@xml/calc_widget_info" />
         </receiver>
 
-        <meta-data
-            android:name="preloaded_fonts"
-            android:resource="@array/preloaded_fonts" />
     </application>
 
 </manifest>

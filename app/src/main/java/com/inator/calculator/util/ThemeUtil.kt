@@ -6,7 +6,7 @@ import androidx.preference.PreferenceManager
 
 fun isLegacyDesign(context: Context): Boolean =
     PreferenceManager.getDefaultSharedPreferences(context)
-        .getString("calculator_design", "material3") == "legacy"
+        .getString("calculator_design", "legacy") == "legacy"
 
 fun applyAppTheme(context: Context) {
     val preferences = PreferenceManager.getDefaultSharedPreferences(context)

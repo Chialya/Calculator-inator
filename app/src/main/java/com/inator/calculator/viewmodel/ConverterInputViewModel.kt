@@ -19,12 +19,14 @@ class ConverterInputViewModel(application: Application) : AndroidViewModel(appli
         MutableLiveData("Length")
     }
 
+    // Ohne Startwert, damit die XML-Vorgabe 0.0 nicht durch "" überschrieben wird.
     private val outputDirect: MutableLiveData<String> by lazy {
-        MutableLiveData("")
+        MutableLiveData()
     }
 
+    // Ohne Startwert, damit die XML-Vorgabe 0.0 nicht durch "" überschrieben wird.
     private val outputReverse: MutableLiveData<String> by lazy {
-        MutableLiveData("")
+        MutableLiveData()
     }
 
     private val currentInput1: MutableLiveData<String> by lazy {

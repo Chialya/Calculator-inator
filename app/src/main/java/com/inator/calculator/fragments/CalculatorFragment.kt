@@ -1,5 +1,14 @@
 ﻿package com.inator.calculator.fragments
 
+import androidx.core.widget.doAfterTextChanged
+import com.inator.calculator.util.toSpanned
+import com.inator.calculator.util.displayPrecision
+import com.inator.calculator.util.NumberDisplay
+import com.inator.calculator.util.LineFitter
+import com.inator.calculator.util.DisplayNumber
+import android.widget.Toast
+import android.content.ClipboardManager
+import android.content.ClipData
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.res.ColorStateList
@@ -141,6 +150,10 @@ class CalculatorFragment : Fragment() {
                     }
                     disableViewPagerSwipe()
 
+                    // onPanelOpened kann mehrfach kommen (z. B. nach Wischen im Verlauf).
+                    // Ohne vorheriges Entfernen würde der Papierkorb-Provider doppelt
+                    // registriert und bliebe nach dem Schließen sichtbar.
+                    removeMenuProvider(menuProvider)
                     addMenuProvider(menuProvider, viewLifecycleOwner)
                 }
             }
@@ -170,17 +183,21 @@ class CalculatorFragment : Fragment() {
         historyViewModel.clickedHistory.observe(viewLifecycleOwner) {
             draggablePanel.smoothPanelClose(300)
             input.setText(it.expr)
-            output.text = it.answer
+            output.text = it.answer.toBigDecimalOrNull()
+                ?.let { value -> NumberDisplay.format(value, displayPrecision(requireContext())).toSpanned() }
+                ?: it.answer
         }
         calcViewModel.inputLiveData.observe(viewLifecycleOwner) {
-            input.setText(it)
+            updatingFromViewModel = true
+            input.setText(withOverline(it))
+            updatingFromViewModel = false
             calcViewModel.calculateOutput()
         }
         calcViewModel.outputLiveData.observe(viewLifecycleOwner) {
-            output.text = it
+            output.text = withOverline(it)
         }
         calcViewModel.cursorLiveData.observe(viewLifecycleOwner) {
-            input.setSelection(it)
+            input.setSelection(it.coerceIn(0, input.length()))
         }
 
         calcViewModel.isInverseLiveData.observe(viewLifecycleOwner) {
@@ -361,9 +378,29 @@ class CalculatorFragment : Fragment() {
             }
             setOnLongClickListener {
                 calcViewModel.setCursor(selectionStart)
+                // Gekürzt angezeigtes Ergebnis: vollen Wert kopieren.
+                calcViewModel.exactValueFor(text.toString())?.let { exact ->
+                    copyToClipboard(exact)
+                    return@setOnLongClickListener true
+                }
                 return@setOnLongClickListener false
             }
         }
+        output.setOnLongClickListener {
+            val exact = calcViewModel.lastOutputExact
+            if (output.text.isNullOrEmpty() || exact == null) return@setOnLongClickListener false
+            copyToClipboard(exact)
+            true
+        }
+        // Direkte Änderungen im Feld (Einfügen, Verlauf) ins ViewModel übernehmen,
+        // sonst zeigt dessen Cursor ins Leere (Absturz beim nächsten Tastendruck).
+        input.doAfterTextChanged { text ->
+            if (!updatingFromViewModel) {
+                calcViewModel.syncFromEditor(text?.toString().orEmpty(), input.selectionEnd)
+            }
+        }
+        LineFitter.attach(input, fixedHeight = true)
+        LineFitter.attach(output, fixedHeight = true)
 
         /* Visual Stuff  */
         slidingPaneLayout.addPanelSlideListener(object : SlidingPaneLayout.PanelSlideListener {
@@ -397,7 +434,7 @@ class CalculatorFragment : Fragment() {
 
     private fun applyCalculatorDesign() {
         val legacy = PreferenceManager.getDefaultSharedPreferences(requireContext())
-            .getString("calculator_design", "material3") == "legacy"
+            .getString("calculator_design", "legacy") == "legacy"
 
         if (!legacy) {
             // Material 3 views retain their XML/theme defaults so dynamic colors
@@ -466,7 +503,7 @@ class CalculatorFragment : Fragment() {
 
     private fun updateInverseButtonStyle(
         legacy: Boolean = PreferenceManager.getDefaultSharedPreferences(requireContext())
-            .getString("calculator_design", "material3") == "legacy",
+            .getString("calculator_design", "legacy") == "legacy",
         advancedText: Int = Color.parseColor("#17427f"),
         onPrimary: Int = Color.parseColor("#17427f"),
         primary: Int = Color.parseColor("#acc7ff")
@@ -480,6 +517,17 @@ class CalculatorFragment : Fragment() {
             binding.inverseButton.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
             binding.inverseButton.setTextColor(advancedText)
         }
+    }
+
+    private var updatingFromViewModel = false
+
+    private fun withOverline(text: String): CharSequence =
+        calcViewModel.overlineFor(text)?.let { DisplayNumber(text, it).toSpanned() } ?: text
+
+    private fun copyToClipboard(value: String) {
+        val clipboard = requireContext().getSystemService(ClipboardManager::class.java) ?: return
+        clipboard.setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), value))
+        Toast.makeText(requireContext(), R.string.result_copied, Toast.LENGTH_SHORT).show()
     }
 
     override fun onResume() {

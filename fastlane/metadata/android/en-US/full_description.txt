@@ -1,3 +1,21 @@
-<i>Calculator-inator</i> is a Calculator & Converter for Android inspired from Google's Calculator App.
+<i>Calculator-inator</i> is a free calculator and unit/currency converter for Android 16 and newer. It is a modernised fork of the original Calculator-inator.
 
-<b>The app features:</b> Basic & Advanced Calculator with logarithmic and trigonometric functions. Length, Area, Mass, Speed, Pressure, Data, Volume, Time, Temperature, Angle Live Currency Converter.
+<b>Calculator</b>
+<ul>
+<li>Basic and scientific mode: powers, roots, factorial, logarithms, trigonometric functions (degrees/radians), π and e</li>
+<li>Live result while typing, history grouped by date, swipe to delete</li>
+<li>Readable long numbers: repeating decimals with an overline, scientific notation (× 10ⁿ), adjustable display precision (short, normal, maximum)</li>
+<li>Home screen widget</li>
+</ul>
+
+<b>Unit converter</b>
+Length, area, mass, speed, pressure, data, volume, time, temperature and angle.
+
+<b>Currency converter</b>
+Exchange rates from the open-source Frankfurter API (European Central Bank data). Rates are only fetched when you tap "Update" and stay available offline.
+
+<b>Design</b>
+Choose between the classic Legacy look and Material 3 with dynamic colours, light and dark mode.
+
+<b>Privacy</b>
+No ads, no tracking, no Google services.

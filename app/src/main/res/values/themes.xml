@@ -1,37 +1,19 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Theme.Calculator" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/color_light_primary</item>
-        <item name="colorOnPrimary">@color/color_light_onPrimary</item>
-        <item name="colorPrimaryContainer">@color/color_light_primaryContainer</item>
-        <item name="colorOnPrimaryContainer">@color/color_light_onPrimaryContainer</item>
-        <item name="colorSecondary">@color/color_light_secondary</item>
-        <item name="colorOnSecondary">@color/color_light_onSecondary</item>
-        <item name="colorSecondaryContainer">@color/color_light_secondaryContainer</item>
-        <item name="colorOnSecondaryContainer">@color/color_light_onSecondaryContainer</item>
-        <item name="colorTertiary">@color/color_light_tertiary</item>
-        <item name="colorOnTertiary">@color/color_light_onTertiary</item>
-        <item name="colorTertiaryContainer">@color/color_light_tertiaryContainer</item>
-        <item name="colorOnTertiaryContainer">@color/color_light_onTertiaryContainer</item>
-        <item name="colorError">@color/color_light_error</item>
-        <item name="colorErrorContainer">@color/color_light_errorContainer</item>
-        <item name="colorOnError">@color/color_light_onError</item>
-        <item name="colorOnErrorContainer">@color/color_light_onErrorContainer</item>
-        <item name="android:colorBackground">@color/color_light_background</item>
-        <item name="colorOnBackground">@color/color_light_onBackground</item>
-        <item name="colorSurface">@color/color_light_surface</item>
-        <item name="colorOnSurface">@color/color_light_onSurface</item>
-        <item name="colorSurfaceVariant">@color/color_light_surfaceVariant</item>
-        <item name="colorOnSurfaceVariant">@color/color_light_onSurfaceVariant</item>
-        <item name="colorOutline">@color/color_light_outline</item>
-        <item name="colorOnSurfaceInverse">@color/color_light_inverseOnSurface</item>
-        <item name="colorSurfaceInverse">@color/color_light_inverseSurface</item>
-        <item name="colorPrimaryInverse">@color/color_light_primaryInverse</item>
-
-        <item name="android:windowBackground">?colorSurface</item>
-        <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+    <!-- Material 3: ausschließlich Dynamic Color (Profilfarben), Light/Dark über values-night. -->
+    <style name="Base.Theme.Calculator" parent="Theme.Material3.DynamicColors.DayNight">
         <item name="fontFamily">@font/poppins</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="historyTextColor">?attr/colorOnSurface</item>
+        <item name="historyHighlightColor">?attr/colorSurfaceContainerHighest</item>
+        <item name="historySwipeColor">?attr/colorError</item>
+        <item name="historySwipeIconColor">?attr/colorOnError</item>
+        <item name="calcSpinnerStyle">@style/Widget.Calculator.Spinner</item>
+    </style>
+
+    <style name="Theme.Calculator" parent="Base.Theme.Calculator">
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <!-- Fixed dark appearance used only while the calculator design is Legacy. -->
@@ -65,15 +47,20 @@
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:navigationBarColor">#1b1b1e</item>
         <item name="android:windowLightNavigationBar">false</item>
+        <!-- Bisherige feste Legacy-Werte, damit Legacy optisch unverändert bleibt. -->
+        <item name="historyTextColor">#FFFFFF</item>
+        <item name="historyHighlightColor">#55000000</item>
+        <item name="calcSpinnerStyle">@android:style/Widget.Material.Spinner</item>
+        <!-- Menü-Popups heben sich mit dem Legacy-Tastenblockton vom Hintergrund ab. -->
+        <item name="popupMenuBackground">@drawable/bg_legacy_popup</item>
     </style>
 
-    <style name="ThemeOverlay.Calculator.AppWidgetContainer" parent="">
-        <item name="appWidgetBackgroundColor">@color/light_blue_600</item>
-        <item name="appWidgetTextColor">@color/light_blue_50</item>
+    <!-- Widget folgt immer Material 3 (Profilfarben, Light/Dark). -->
+    <style name="ThemeOverlay.Calculator.AppWidgetContainer" parent="ThemeOverlay.Material3.DynamicColors.DayNight">
         <item name="fontFamily">@font/poppins</item>
     </style>
 
     <style name="HistoryLayout" parent="">
-        <item name="android:background">@color/color_light_surface</item>
+        <item name="android:background">?attr/colorSurface</item>
     </style>
 </resources>

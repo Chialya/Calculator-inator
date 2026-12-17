@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_round_corners_small"
-    android:backgroundTint="#353535"
+    android:backgroundTint="?attr/colorSurfaceContainer"
     android:baselineAligned="true"
     android:orientation="horizontal"
     android:theme="@style/ThemeOverlay.Calculator.AppWidgetContainer"
@@ -15,14 +15,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_round_corners_small"
-        android:backgroundTint="#404040"
+        android:backgroundTint="?attr/colorSurfaceContainerHighest"
         android:gravity="end"
         android:paddingStart="0dp"
         android:paddingTop="30dp"
         android:paddingEnd="10dp"
         android:paddingBottom="30dp"
         android:textSize="20sp"
-        android:textColor="@android:color/white" />
+        android:textColor="?attr/colorOnSurface" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -49,7 +49,7 @@
                     android:layout_weight="1"
                     android:text="@string/seven"
                     android:textSize="18sp"
-                    android:textColor="@android:color/white" />
+                    android:textColor="?attr/colorOnSurface" />
 
                 <Button
                     android:id="@+id/widget_button_8"
@@ -59,7 +59,7 @@
                     android:layout_weight="1"
                     android:text="@string/eight"
                     android:textSize="18sp"
-                    android:textColor="@android:color/white" />
+                    android:textColor="?attr/colorOnSurface" />
 
                 <Button
                     android:id="@+id/widget_button_9"
@@ -69,7 +69,7 @@
                     android:layout_weight="1"
                     android:text="@string/nine"
                     android:textSize="18sp"
-                    android:textColor="@android:color/white" />
+                    android:textColor="?attr/colorOnSurface" />
 
             </LinearLayout>
 
@@ -87,7 +87,7 @@
                     android:layout_weight="1"
                     android:text="@string/four"
                     android:textSize="18sp"
-                    android:textColor="@android:color/white" />
+                    android:textColor="?attr/colorOnSurface" />
 
                 <Button
                     android:id="@+id/widget_button_5"
@@ -97,7 +97,7 @@
                     android:layout_weight="1"
                     android:text="@string/five"
                     android:textSize="18sp"
-                    android:textColor="@android:color/white" />
+                    android:textColor="?attr/colorOnSurface" />
 
                 <Button
                     android:id="@+id/widget_button_6"
@@ -107,7 +107,7 @@
                     android:layout_weight="1"
                     android:text="@string/six"
                     android:textSize="18sp"
-                    android:textColor="@android:color/white" />
+                    android:textColor="?attr/colorOnSurface" />
 
             </LinearLayout>
 
@@ -125,7 +125,7 @@
                     android:layout_weight="1"
                     android:text="@string/one"
                     android:textSize="18sp"
-                    android:textColor="@android:color/white" />
+                    android:textColor="?attr/colorOnSurface" />
 
                 <Button
                     android:id="@+id/widget_button_2"
@@ -135,7 +135,7 @@
                     android:layout_weight="1"
                     android:text="@string/two"
                     android:textSize="18sp"
-                    android:textColor="@android:color/white" />
+                    android:textColor="?attr/colorOnSurface" />
 
                 <Button
                     android:id="@+id/widget_button_3"
@@ -145,7 +145,7 @@
                     android:layout_weight="1"
                     android:text="@string/three"
                     android:textSize="18sp"
-                    android:textColor="@android:color/white" />
+                    android:textColor="?attr/colorOnSurface" />
 
             </LinearLayout>
 
@@ -163,7 +163,7 @@
                     android:layout_weight="1"
                     android:text="@string/point"
                     android:textSize="18sp"
-                    android:textColor="@android:color/white" />
+                    android:textColor="?attr/colorOnSurface" />
 
                 <Button
                     android:id="@+id/widget_button_0"
@@ -173,7 +173,7 @@
                     android:layout_weight="1"
                     android:text="@string/zero"
                     android:textSize="18sp"
-                    android:textColor="@android:color/white" />
+                    android:textColor="?attr/colorOnSurface" />
 
                 <Button
                     android:id="@+id/equal_button_widget"
@@ -183,7 +183,7 @@
                     android:layout_weight="1"
                     android:text="@string/equal"
                     android:textSize="18sp"
-                    android:textColor="@android:color/white" />
+                    android:textColor="?attr/colorOnSurface" />
 
             </LinearLayout>
         </LinearLayout>
@@ -193,7 +193,7 @@
             android:layout_height="match_parent"
             android:layout_weight="3"
             android:background="@drawable/bg_round_corners_small"
-            android:backgroundTint="#303030"
+            android:backgroundTint="?attr/colorSurfaceContainerHigh"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -207,7 +207,7 @@
                 android:layout_weight="1"
                 android:text="@string/backspace"
                 android:textSize="18sp"
-                    android:textColor="@android:color/white" />
+                    android:textColor="?attr/colorOnSurface" />
 
             <Button
                 android:id="@+id/divide_button_widget"
@@ -217,7 +217,7 @@
                 android:layout_weight="1"
                 android:text="@string/divide"
                 android:textSize="18sp"
-                    android:textColor="@android:color/white" />
+                    android:textColor="?attr/colorOnSurface" />
 
             <Button
                 android:id="@+id/mul_button_widget"
@@ -227,7 +227,7 @@
                 android:layout_weight="1"
                 android:text="@string/multiply"
                 android:textSize="18sp"
-                    android:textColor="@android:color/white" />
+                    android:textColor="?attr/colorOnSurface" />
 
             <Button
                 android:id="@+id/sub_button_widget"
@@ -237,7 +237,7 @@
                 android:layout_weight="1"
                 android:text="@string/subtract"
                 android:textSize="18sp"
-                    android:textColor="@android:color/white" />
+                    android:textColor="?attr/colorOnSurface" />
 
             <Button
                 android:id="@+id/add_button_widget"
@@ -247,7 +247,7 @@
                 android:layout_weight="1"
                 android:text="@string/add"
                 android:textSize="18sp"
-                    android:textColor="@android:color/white" />
+                    android:textColor="?attr/colorOnSurface" />
 
         </LinearLayout>
     </LinearLayout>

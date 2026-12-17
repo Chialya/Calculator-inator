@@ -44,19 +44,18 @@ jobs:
       - name: Modus bestimmen
         id: mode
         shell: bash
+        # Commit-Text über env statt direkt ins Skript, damit er nicht als Code ausgeführt werden kann.
+        env:
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
           set -euo pipefail
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             MODE="${{ inputs.mode }}"
           elif [ "${{ github.event_name }}" = "push" ]; then
-            MSG=$(cat <<'EOF'
-          ${{ github.event.head_commit.message }}
-          EOF
-          )
             # ^...$ verankert pro Zeile (grep arbeitet zeilenweise) - es zaehlt
             # nur eine Zeile, die GENAU (abgesehen von Leerraum) "Build-Mode: debug"
             # lautet, niemals ein Teiltreffer irgendwo im Fliesstext.
-            if printf '%s\n' "$MSG" | grep -Eqi '^[[:space:]]*Build-Mode:[[:space:]]*debug[[:space:]]*$'; then
+            if printf '%s\n' "$COMMIT_MSG" | grep -Eqi '^[[:space:]]*Build-Mode:[[:space:]]*debug[[:space:]]*$'; then
               MODE="debug"
             else
               MODE="none"
@@ -89,23 +88,8 @@ jobs:
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
-    # Der Runner ist fluechtig. Nur die tatsaechlich benoetigte API-37-Plattform
-    # und Build-Tools 36.0.0 cachen, nicht den kompletten vorinstallierten SDK-Bestand.
-    # Der Cache-Schluessel bindet API 37 Preview und Build-Tools 36 fest.
-    - name: Android-SDK-Cache
-      id: android-sdk-cache
-      uses: actions/cache@v4
-      with:
-        path: |
-          ${{ env.ANDROID_HOME }}/platforms/android-37.0
-          ${{ env.ANDROID_HOME }}/build-tools/36.0.0
-          ${{ env.ANDROID_HOME }}/platform-tools
-          ${{ env.ANDROID_HOME }}/licenses
-        key: ${{ runner.os }}-android-sdk-api37-preview-bt36-v1
-
-    # Nur bei Cache-Miss SDK-Komponenten und Lizenzen laden.
+    # Installation dauert nur ~8 s; ein SDK-Cache brachte keinen Gewinn (Restore ~7 s, Save ~30 s).
     - name: Android-17-SDK installieren
-      if: steps.android-sdk-cache.outputs.cache-hit != 'true'
       shell: bash
       run: |
         set -eu
