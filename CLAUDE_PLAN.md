@@ -1,10 +1,11 @@
 # Calculator-inator – Ziel, Status und Modernisierungsplan
 
 ## Stand (17.12.2026, Rechner-Design)
-- Design-Auswahl „Material 3“/„Legacy“ in Einstellungen ergänzt. Sie gilt ausschließlich für die Rechner-Seite; App-Theme, Verlauf, Umrechner und Währungsseite bleiben unverändert.
-- Legacy orientiert sich am Original-Screenshot `fastlane/metadata/android/en-US/images/phoneScreenshots/03.png`: Anzeige dunkel, erweiterter Tastenblock hellblau (5×3), Ziffernblock dunkelgrau mit separater Rechenzeichen-Spalte. Hochformat-Layouts entsprechend angeordnet; Querformat behält seine vorhandene Anordnung.
-- Farbpalette im Legacy-Dark-Mode: Anzeige `#1b1b1e`, Ziffernblock `#44474f`, Ziffern/Ergebnis und nicht ausgewählte Tab-Symbole `#fefefe`, Rechenzeichen sowie ausgewähltes Tab-Symbol und History-Griff `#acc7ff`, erweiterter Block `#acc7ff`/`#17427f`. Im Legacy-Light-Mode bleibt das Ergebnisfeld auf Material-3-Surface-Hintergrund und -Textfarbe. Der Ziffernblock wurde im Hochformat um 3 Prozentpunkte nach oben erweitert; der erweiterte Tastenblock erhält eine explizit eckige Fläche. Korrekturbuild ausstehend.
-
+- Design-Auswahl „Material 3“/„Legacy“ in Einstellungen; sie gilt ausschließlich für die Rechner-Seite. App-Theme, Verlauf, Umrechner und Währungsseite bleiben unverändert.
+- Material 3 behält Light-/Dark-Auswahl. Im Legacy-Design wird diese Auswahl ausgeblendet; der Rechner verwendet unabhängig vom App-Theme ausschließlich die dunkle Legacy-Palette.
+- Legacy-Farben: Anzeige und oberer Symbolhintergrund `#1b1b1e`, Ziffernblock `#44474f`, Ziffern/Ergebnis und nicht ausgewählte obere Symbole `#fefefe`, Rechenzeichen sowie ausgewähltes Symbol und History-Griff `#acc7ff`, erweiterter Block `#acc7ff` mit Text `#17427f`.
+- Der erweiterte Tastenblock ist in beiden Designs eckig. Seine ursprüngliche Höhe ist wiederhergestellt und der Block gegenüber der vorherigen Position um 3 Prozentpunkte nach oben verschoben; der untere Ziffernblock beginnt weiterhin bei 59 % der Höhe.
+- Designfarben und Tab-Symbole werden beim Zurückkehren aus den Einstellungen vollständig anhand der aktuellen Designauswahl neu angewendet.
 ## Ziel
 Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah am bisherigen Calculator-inator.
 - Kotlin als Hauptsprache.
