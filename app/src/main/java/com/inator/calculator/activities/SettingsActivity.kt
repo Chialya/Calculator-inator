@@ -8,6 +8,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import com.inator.calculator.BuildConfig
 import com.inator.calculator.R
 import com.inator.calculator.databinding.ActivitySettingsBinding
 import com.inator.calculator.prefs.dialogs.MaterialListPreferenceDialogFragment
@@ -69,6 +70,8 @@ class SettingsActivity : AppCompatActivity() {
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
 
             setPreferencesFromResource(R.xml.root_preferences, rootKey)
+
+            findPreference<Preference>("about_version")?.summary = BuildConfig.VERSION_NAME
 
             val appTheme: ListPreference? = findPreference("app_theme")
             val calculatorDesign: ListPreference? = findPreference("calculator_design")
