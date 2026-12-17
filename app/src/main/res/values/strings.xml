@@ -52,10 +52,6 @@
     <string name="about_source_summary">GitHub: Chialya/Calculator-inator</string>
     <string name="about_license">License</string>
     <string name="about_license_summary">GNU GPL v3.0</string>
-    <string name="about_original">Original app</string>
-    <string name="about_original_summary">Calculator-inator by prathameshmm02</string>
-    <string name="about_font">Font</string>
-    <string name="about_font_summary">Poppins · SIL Open Font License 1.1</string>
     <string name="message_no_history">No History</string>
     <string name="cancel">Cancel</string>
     <string name="undo">UNDO</string>

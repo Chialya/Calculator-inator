@@ -36,27 +36,6 @@
                 android:action="android.intent.action.VIEW"
                 android:data="https://github.com/Chialya/Calculator-inator/blob/main/LICENSE" />
         </Preference>
-        <Preference
-            android:summary="@string/about_original_summary"
-            android:title="@string/about_original">
-            <intent
-                android:action="android.intent.action.VIEW"
-                android:data="https://github.com/prathameshmm02/Calculator-inator" />
-        </Preference>
-        <Preference
-            android:summary="@string/about_font_summary"
-            android:title="@string/about_font">
-            <intent
-                android:action="android.intent.action.VIEW"
-                android:data="https://github.com/itfoundry/Poppins" />
-        </Preference>
-        <Preference
-            android:summary="frankfurter.dev"
-            android:title="@string/message_currency">
-            <intent
-                android:action="android.intent.action.VIEW"
-                android:data="https://www.frankfurter.dev/" />
-        </Preference>
     </PreferenceCategory>
 
 </PreferenceScreen>
