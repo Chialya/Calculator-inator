@@ -43,6 +43,7 @@
         <item name="colorSecondary">#acc7ff</item>
         <item name="colorOnSecondary">#17427f</item>
         <item name="colorTertiary">#acc7ff</item>
+        <item name="colorOutline">#acc7ff</item>
         <item name="colorOnTertiary">#17427f</item>
         <item name="colorSurface">#1b1b1e</item>
         <item name="colorSurfaceVariant">#1b1b1e</item>

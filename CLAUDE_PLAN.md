@@ -1,7 +1,7 @@
 # Calculator-inator – Ziel, Status und Modernisierungsplan
 
-## Stand (17.12.2026, Maßeinheiten-Layout an Währungsrechner angeglichen)
-- Auf der Legacy-Maßeinheiten-Seite entsprechen die beiden Eingabefelder jetzt in Farbe, Umrandung und 16-dp-Rundung dem unveränderten Währungsrechner. Material 3 bleibt dynamisch und unberührt.
+## Stand (17.12.2026, Legacy-Feldfarben und Währungsauswahl korrigiert)
+- Legacy: Eingabefelder beider Umrechnungsseiten erhalten 16-dp-Rundung und weiße Eingabetexte. `colorOutline` ist explizit auf `#acc7ff` gesetzt, damit auch die tatsächliche Standard-Umrandung hellblau statt der geerbten Material-Farbe erscheint. Die Währungsauswahl verwendet explizit `android:textColorPrimary` (Legacy: `#fefefe`). Material 3 bleibt dynamisch und unberührt.
 - Hochformat: Auswahlfelder erhalten dieselben Seitenabstände (20 dp), Eingabefelder dieselbe Breite/Seitenabstände (16 dp) sowie dieselben engen vertikalen Abstände wie auf der Währungsseite.
 - Querformat: Auswahlfelder sind horizontal auf die Breite und Spaltenausrichtung der Eingabefelder abgestimmt.
 - Material 3 behält vollständig die Theme-/Dynamic-Color-Standardwerte; Light/Dark und die vom System bereitgestellte Farbgebung werden nicht durch feste App-Farben überschrieben.

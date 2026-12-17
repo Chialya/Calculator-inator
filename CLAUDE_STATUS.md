@@ -1,6 +1,6 @@
 # Calculator-inator – Arbeitsstatus
 
-Stand: 17.12.2026 (Eingabefelder im Legacy-Design korrigiert)
+Stand: 17.12.2026 (Legacy-Umrandung und Währungsauswahl korrigiert)
 Branch: main
 
 ## Abgeschlossen
@@ -35,6 +35,7 @@ Branch: main
 - ProGuard-Korrektur `-dontwarn lombok.Generated` ist im Commit `bafec315` enthalten. Build #230 bestätigt den Debug-Build mit dieser Regel; der Release-R8-Pfad muss noch durch einen manuellen Release-Test geprüft werden.
 
 ## Aktuell
+- Screenshots aus `Chialya/tempfile/calculator/lagacy` und `calculator/material3` ausgewertet. Legacy zeigte trotz bisheriger Laufzeit-Overrides weiterhin die geerbte beige Feldumrandung; `colorOutline` wird deshalb ausschließlich im Legacy-Theme auf `#acc7ff` festgelegt. Die Währungs-Spinnertexte verwenden nun explizit `android:textColorPrimary`, damit sie in Legacy weiß und in Material 3 weiterhin dynamisch sind.
 - Rechner-Schrift auf Poppins zurückgestellt: lokale TTF-Ressource statt Manrope; SIL-OFL-1.1-Lizenz liegt unter `app/src/main/assets/licenses/Poppins-OFL.txt`. Alle Theme-Varianten einschließlich Android 12+ verwenden dieselbe lokale Schrift.
 - Rechner-Design Material 3/Legacy wird app-weit umgesetzt: Legacy erzwingt Dark Mode und verwendet für allgemeine App-Hintergründe `#1b1b1e`; die vorherige Material-3-Theme-Auswahl bleibt erhalten.
 - Material 3 verwendet ausschließlich die vorhandenen Material-3-Theme- und Dynamic-Color-Attribute. Keine manuell festgelegten Symbol-, Unterstrich- oder Oberflächenfarben im Material-3-Modus.
