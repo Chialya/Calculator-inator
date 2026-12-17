@@ -38,7 +38,7 @@ Branch: main
 - Rechner-Design-Auswahl Material 3/Legacy überarbeitet: Material 3 behält Light-/Dark-Modus; im Legacy-Design wird die Theme-Auswahl ausgeblendet und die Rechnerseite nutzt immer die dunkle Legacy-Palette. Die App-weite Theme-Einstellung bleibt für Material 3 und die übrigen Seiten erhalten.
 - Legacy-Farben: Ergebnisanzeige und Hintergrund der drei oberen Symbole `#1b1b1e`; Ziffernblock `#44474f`; Ziffern, Ergebnis und nicht ausgewählte obere Symbole `#fefefe`; ausgewähltes Symbol, Rechenzeichen und History-Griff `#acc7ff`; erweiterte Tasten `#acc7ff` mit Text `#17427f`.
 - Erweiterter Tastenblock in Material 3 und Legacy eckig. Ursprüngliche Blockhöhe wiederhergestellt und der Block um 3 Prozentpunkte nach oben verschoben; untere Ziffernfläche beginnt weiterhin bei 59 %.
-- Beim Zurückkehren aus den Einstellungen werden Rechnerfarben, Tab-Symbolfarben und Tab-Hintergrund anhand der aktuellen Designauswahl neu angewendet. Debug-Build nach diesen Korrekturen ausstehend.
+- Beim Zurückkehren aus den Einstellungen werden Rechnerfarben, Tab-Symbolfarben und Tab-Hintergrund anhand der aktuellen Designauswahl neu angewendet. Debug-Build nach diesen Korrekturen durch den nachfolgenden Status-Commit ausgelöst.
 - Manrope-Schriftgewichte: normal 500, Medium 600, Bold 700. Android 12+ (values-v31) verwendet jetzt ebenfalls `@font/manrope_family`; Nutzerprüfung des resultierenden Builds ausstehend.
 - Android-SDK-Cache in der Debug-/Release-CI: API-37-Preview-Plattform und Build-Tools 36.0.0 werden gezielt gecacht und nur bei Cache-Miss installiert. Build #230 bestätigte den Cache-Miss-Pfad.
 - Gradle-Cache bleibt aktiv.
