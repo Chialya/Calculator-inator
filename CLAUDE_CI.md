@@ -22,5 +22,6 @@
 
 ## Veröffentlichung
 - `publish-release`: GitHub-Release hier und in `Chialya/FDroid-Repository`, dann `repository_dispatch` `calculator-inator-apk-ready`.
-- Metadaten: `FDroid-Repository/fdroid/metadata/de.dasuku.calculator_inator.yml`.
+- Metadaten: `FDroid-Repository/fdroid/metadata/de.dasuku.calculator_inator.yml` (nur Technik). Texte + Screenshots holt der FDroid-Workflow bei jedem Lauf aus `main` dieses Repos (`fastlane/metadata/android/`).
+- Releases nur aus `main` bauen.
 - `versionName`/Release-Titel: „Build ## (Datum Uhrzeit)“.
