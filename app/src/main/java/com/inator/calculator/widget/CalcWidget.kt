@@ -6,7 +6,6 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color
 import android.os.Build
 import android.widget.RemoteViews
 import com.inator.calculator.R
@@ -60,7 +59,6 @@ class CalcWidget : AppWidgetProvider() {
             setUpIntent(context, remoteViews, "DIVIDE", R.id.divide_button_widget)
             setUpIntent(context, remoteViews, "BACKSPACE", R.id.clear_button_widget)
             setUpIntent(context, remoteViews, "EQUAL", R.id.equal_button_widget)
-            applyWidgetTextColors(remoteViews)
             appWidgetManager.updateAppWidget(widgetId, remoteViews)
         }
     }
@@ -95,38 +93,11 @@ class CalcWidget : AppWidgetProvider() {
                 } else {
                     remoteViews.setTextViewText(R.id.clear_button_widget, "⌫")
                 }
-                applyWidgetTextColors(remoteViews)
                 appWidgetManager.updateAppWidget(widgetId, remoteViews)
             }
             setInput(input, context)
         }
         super.onReceive(context, intent)
-    }
-
-    private fun applyWidgetTextColors(remoteViews: RemoteViews) {
-        val textViewIds = intArrayOf(
-            R.id.output_widget,
-            R.id.widget_button_0,
-            R.id.widget_button_1,
-            R.id.widget_button_2,
-            R.id.widget_button_3,
-            R.id.widget_button_4,
-            R.id.widget_button_5,
-            R.id.widget_button_6,
-            R.id.widget_button_7,
-            R.id.widget_button_8,
-            R.id.widget_button_9,
-            R.id.widget_button_point,
-            R.id.equal_button_widget,
-            R.id.clear_button_widget,
-            R.id.divide_button_widget,
-            R.id.mul_button_widget,
-            R.id.sub_button_widget,
-            R.id.add_button_widget
-        )
-        textViewIds.forEach { viewId ->
-            remoteViews.setTextColor(viewId, Color.WHITE)
-        }
     }
 
     private fun setUpIntent(context: Context?, remoteViews: RemoteViews, action: String?, id: Int) {

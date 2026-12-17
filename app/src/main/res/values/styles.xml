@@ -32,7 +32,7 @@
         <item name="iconTint">?colorSurface</item>
     </style>
 
-    <style name="splash_screen" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <style name="splash_screen" parent="Theme.Material3.DynamicColors.DayNight.NoActionBar">
         <item name="android:windowBackground">@drawable/splash</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
     </style>
@@ -56,6 +56,12 @@
     <style name="Widget.Calculator.TextInputLayout.OutlinedBox" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="shapeAppearance">@style/ShapeAppearance.Calculator.Field</item>
         <item name="boxStrokeWidthFocused">3dp</item>
+    </style>
+
+    <!-- Material-3-Aufklappmenü: Flächenton und Ecken aus dem Theme. -->
+    <style name="Widget.Calculator.Spinner" parent="@android:style/Widget.Material.Spinner">
+        <item name="android:popupBackground">@drawable/bg_spinner_popup</item>
+        <item name="android:popupElevation">3dp</item>
     </style>
 
     <style name="ShapeAppearance.Calculator.Field" parent="">

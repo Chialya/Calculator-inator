@@ -113,7 +113,7 @@
 
     <Spinner
         android:id="@+id/unit1"
-                style="@android:style/Widget.Material.Spinner"
+                style="?attr/calcSpinnerStyle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
@@ -126,7 +126,7 @@
 
     <Spinner
         android:id="@+id/unit2"
-                style="@android:style/Widget.Material.Spinner"
+                style="?attr/calcSpinnerStyle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"

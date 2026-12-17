@@ -2,13 +2,13 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="?attr/actionBarSize"
-    android:background="@color/grey"
+    android:background="?attr/historyHighlightColor"
     android:orientation="vertical">
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1px"
-        android:background="@color/grey" />
+        android:background="?attr/historyHighlightColor" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -27,7 +27,7 @@
             android:layout_weight="1"
             android:text="@string/removed"
             android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-            android:textColor="@color/text_color" />
+            android:textColor="?attr/historyTextColor" />
 
         <View
             android:layout_width="@dimen/spacing_large"
@@ -41,13 +41,13 @@
             android:paddingLeft="@dimen/spacing_medium"
             android:paddingRight="@dimen/spacing_medium"
             android:text="@string/undo"
-            android:textColor="@color/text_color" />
+            android:textColor="?attr/historyTextColor" />
 
     </LinearLayout>
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1px"
-        android:background="@color/grey" />
+        android:background="?attr/historyHighlightColor" />
 
 </LinearLayout>

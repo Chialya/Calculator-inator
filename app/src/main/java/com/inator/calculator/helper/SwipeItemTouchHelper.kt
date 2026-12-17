@@ -1,19 +1,19 @@
 package com.inator.calculator.helper
 
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.view.View
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.color.MaterialColors
+import com.inator.calculator.R
 import com.inator.calculator.adapters.HistoryAdapter
 
 
 class SwipeItemTouchHelper(adapter: SwipeHelperAdapter) :
     ItemTouchHelper.SimpleCallback(0, 0) {
 
-    var bgColorCode: Int = Color.rgb(0, 90, 197)
     private val mAdapter: SwipeHelperAdapter
 
 
@@ -66,7 +66,8 @@ class SwipeItemTouchHelper(adapter: SwipeHelperAdapter) :
         if (actionState == ItemTouchHelper.ACTION_STATE_SWIPE) {
             val itemView: View = viewHolder.itemView
             val background: Drawable = ColorDrawable()
-            (background as ColorDrawable).color = bgColorCode
+            (background as ColorDrawable).color =
+                MaterialColors.getColor(itemView, R.attr.historySwipeColor)
             if (dX > 0) { // swipe right
                 background.setBounds(
                     itemView.left,

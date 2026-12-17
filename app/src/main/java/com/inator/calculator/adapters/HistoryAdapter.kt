@@ -6,9 +6,9 @@ import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.color.MaterialColors
 import com.inator.calculator.R
 import com.inator.calculator.databinding.ItemHistoryBinding
 import com.inator.calculator.databinding.ItemSectionBinding
@@ -176,7 +176,7 @@ class HistoryAdapter(
         }
 
         override fun onItemSelected() {
-            itemView.setBackgroundColor(ContextCompat.getColor(context, R.color.grey))
+            itemView.setBackgroundColor(MaterialColors.getColor(itemView, R.attr.historyHighlightColor))
         }
 
         override fun onItemClear() {
