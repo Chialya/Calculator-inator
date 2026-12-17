@@ -11,8 +11,8 @@ Technisch modernisieren (Kotlin, Android 16/17), funktional/optisch nah am Origi
 - Design Material 3 / Legacy app-weit (Spezifikation `CLAUDE_WISSEN.md`).
 
 ## Offen
-- Design: Fehlerliste vom Nutzer abarbeiten (siehe Thread).
-- Feld-/Abstandskorrekturen Umrechner im nächsten Debug-Lauf prüfen.
+- Design Seite 2/3 zentralisiert (Legacy-Kotlin-Code entfernt): Debug-Build + Gerätetest in beiden Modi ausstehend.
+- Seite 1: nur prüfen, ob Form in allen 3 Modi gleich ist; Legacy dort nicht verändern.
 - Release-Pfad: manueller Release-Test nach R8-Fix (`-dontwarn lombok.Generated`) steht aus.
 - Cache-Hit prüfen: Android-SDK-Cache (Calculator) und Build-Tools-Cache (F-Droid-Repo).
 - F-Droid: Rückschreiben von `CurrentVersion` erst beim nächsten echten Release bestätigt.

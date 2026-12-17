@@ -2,15 +2,12 @@ package com.inator.calculator.fragments
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.content.res.ColorStateList
-import android.graphics.Color
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.AdapterView
-import android.widget.ScrollView
 import android.widget.AdapterView.OnItemSelectedListener
 import android.widget.ArrayAdapter
 import androidx.fragment.app.Fragment
@@ -20,8 +17,6 @@ import com.inator.calculator.databinding.FragmentConverterBinding
 import com.inator.calculator.extensions.handleStartingDecimal
 import com.inator.calculator.extensions.isValidNumber
 import com.inator.calculator.viewmodel.ConverterInputViewModel
-import com.inator.calculator.util.isLegacyDesign
-import com.google.android.material.chip.Chip
 import com.google.android.material.textfield.TextInputLayout
 
 class ConverterFragment : Fragment(R.layout.fragment_converter) {
@@ -35,43 +30,7 @@ class ConverterFragment : Fragment(R.layout.fragment_converter) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         _binding = FragmentConverterBinding.bind(view)
-        applyLegacyDesign()
         setUpViews()
-    }
-
-    private fun applyLegacyDesign() {
-        if (!isLegacyDesign(requireContext())) return
-
-        val blue = Color.parseColor("#acc7ff")
-        val white = Color.parseColor("#fefefe")
-        binding.root.setBackgroundColor(Color.parseColor("#1b1b1e"))
-
-        val checked = intArrayOf(android.R.attr.state_checked)
-        val unchecked = intArrayOf()
-        val chipBackground = ColorStateList(arrayOf(checked, unchecked), intArrayOf(blue, Color.TRANSPARENT))
-        val chipText = ColorStateList(arrayOf(checked, unchecked), intArrayOf(Color.BLACK, white))
-        val chipIcon = ColorStateList(arrayOf(checked, unchecked), intArrayOf(Color.BLACK, white))
-        val chipStroke = ColorStateList.valueOf(blue)
-        listOf(
-            R.id.length, R.id.area, R.id.mass, R.id.speed, R.id.pressure,
-            R.id.angle, R.id.data, R.id.volume, R.id.time, R.id.temperature
-        ).forEach { id ->
-            binding.root.findViewById<Chip>(id)?.apply {
-                chipBackgroundColor = chipBackground
-                setTextColor(chipText)
-                chipIconTint = chipIcon
-                chipStrokeColor = chipStroke
-                chipStrokeWidth = resources.displayMetrics.density
-            }
-        }
-
-        binding.editText1.setTextColor(white)
-        binding.editText2.setTextColor(white)
-        val radius = 16f * resources.displayMetrics.density
-        listOf(binding.textInputLayout1, binding.textInputLayout2).forEach { field ->
-            field.setBoxStrokeColorStateList(chipStroke)
-            field.setBoxCornerRadii(radius, radius, radius, radius)
-        }
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -151,12 +110,9 @@ class ConverterFragment : Fragment(R.layout.fragment_converter) {
                 ?.hideSoftInputFromWindow(binding.root.windowToken, 0)
         }
         binding.root.setOnClickListener { clearInputFocus() }
-        // Im Hochformat liegt der ScrollView über der unteren freien Fläche und fängt
-        // Berührungen selbst ab. Deshalb muss auch er leere Taps weiterreichen.
-        binding.root.findViewById<ScrollView>(R.id.converterScrollView)?.apply {
-            isClickable = true
-            setOnClickListener { clearInputFocus() }
-        }
+        // ScrollView verarbeitet selbst keine Klicks; der Inhalt füllt ihn deshalb
+        // vollständig aus (fillViewport) und nimmt leere Taps entgegen.
+        binding.root.findViewById<View>(R.id.converterContent)?.setOnClickListener { clearInputFocus() }
 
         binding.editText1.addTextChangedListener(textWatcher1)
         binding.editText2.addTextChangedListener(textWatcher2)
@@ -226,7 +182,7 @@ class ConverterFragment : Fragment(R.layout.fragment_converter) {
         ArrayAdapter.createFromResource(
             requireContext(),
             unitArray,
-            android.R.layout.simple_spinner_item
+            R.layout.item_unit_spinner
         ).also { unitAdapter ->
             unitAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
             binding.unit1.adapter = unitAdapter

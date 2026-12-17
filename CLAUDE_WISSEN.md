@@ -12,14 +12,14 @@
 
 ## Design
 - Zwei Modi, Form identisch, nur Farben verschieden. Theme-Auswahl (Light/Dark) nur in Material 3.
-- **Material 3:** ausschließlich Theme-/Dynamic-Color-Attribute, keine festen Farben. Eingabefelder: `shapeAppearanceCornerSmall` (8 dp), Fokusrahmen 3 dp.
-- **Legacy:** erzwingt Dark Mode; zuvor gewählte M3-Theme-Einstellung bleibt gespeichert. Farben werden zur Laufzeit in den Fragments gesetzt:
-  - Hintergrund `#1b1b1e`, Text/Ziffern `#fefefe`, Akzent (Operatoren, aktives Tab-Symbol + Unterstrich, History-Griff, Chips, Feldrand `colorOutline`) `#acc7ff`.
-  - Erweiterte Operationen: Feld `#acc7ff`, Text `#17427f`. Unterer Tastenblock `#44474f`.
-  - Aktiver Chip blau gefüllt, schwarze Schrift. Eingabefeld-Ecken 16 dp.
-- Beide: „Aktualisieren“ blau; Kursdatum grün (aktuell) / rot (veraltet). Hochformat-Trennlinie Tastenfeld 56,65 %.
+- **Grundsatz:** Form zentral in `styles.xml`/`dimens.xml`, Farben nur über Theme-Attribute (`?colorPrimary`, `?colorOnSurface` …). Legacy = eigenes Theme `Theme.Calculator.Legacy` in `values/themes.xml`. Keine festen Farben im Kotlin-Code (Ausnahme: Seite 1, s. u.).
+- **Material 3:** Dynamic Color, Light/Dark.
+- **Legacy:** erzwingt Dark Mode; Farben: Fläche `#1b1b1e`, Text `#fefefe`, Primary/Outline `#acc7ff`, OnPrimary `#17427f`.
+- Seite 2/3: Eingabefelder `Widget.Calculator.TextInputLayout.OutlinedBox` (Ecken `field_corner_radius` 16 dp, Fokus 3 dp). Chips `Widget.Material3.Chip.Assist.Inator` (aktiv: Primary/OnPrimary, sonst OnSurface, Rand Outline). Einheiten-Auswahl `item_unit_spinner` = Höhe/Schrift wie `item_spinner`.
+- Seite 1 (Rechner) + Tab-Leiste: Legacy-Farben noch im Kotlin-Code (`CalculatorFragment`, `MainActivity`); auf Nutzerwunsch vorerst unverändert. Unterer Tastenblock `#44474f`, erweiterte Operationen `#acc7ff`/`#17427f`. Hochformat-Trennlinie 56,65 %.
+- Kursdatum grün (Light `#43A047`, Dark `#81C784`) / rot veraltet.
 - Schrift: Poppins lokal (`res/font/poppins.ttf`), Lizenz `assets/licenses/Poppins-OFL.txt`. Kein Fontprovider.
-- Standardwerte: Maßeinheiten `0.0`; Währung `0,00`/`0.00` je nach Locale der Währung.
+- Standardwerte: Maßeinheiten `0.0` (XML; ViewModel-Ausgaben ohne Startwert); Währung `0,00`/`0.00` je nach Locale.
 - Pixel 7 nutzt im Querformat `layout-sw400dp-land` – Layout-IDs in allen Varianten gleich halten.
 
 ## Crash-Protokoll

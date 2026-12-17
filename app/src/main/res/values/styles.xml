@@ -46,12 +46,20 @@
 
     <style name="Widget.Material3.Chip.Assist.Inator" parent="Widget.Material3.Chip.Assist">
         <item name="android:checkable">true</item>
-        <item name="chipIconTint">@color/chip_icon_tint</item>
-
+        <item name="chipBackgroundColor">@color/chip_background</item>
+        <item name="chipIconTint">@color/chip_content</item>
+        <item name="android:textColor">@color/chip_content</item>
+        <item name="chipStrokeColor">?attr/colorOutline</item>
+        <item name="chipStrokeWidth">1dp</item>
     </style>
-    <!-- Gemeinsames Material-3-Feld: gleiche 8-dp-Ecken wie Assist-Chips und klarer Fokusrahmen. -->
+    <!-- Gemeinsames Eingabefeld (Seite 2 und 3, beide Designs): Form zentral, Farben aus dem Theme. -->
     <style name="Widget.Calculator.TextInputLayout.OutlinedBox" parent="Widget.Material3.TextInputLayout.OutlinedBox">
-        <item name="shapeAppearance">?attr/shapeAppearanceCornerSmall</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Calculator.Field</item>
         <item name="boxStrokeWidthFocused">3dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Calculator.Field" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/field_corner_radius</item>
     </style>
 </resources>

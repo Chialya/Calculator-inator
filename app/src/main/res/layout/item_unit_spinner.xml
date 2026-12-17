@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gleiche Höhe und Schrift wie item_spinner (Währungen): 10 dp Padding + 10 dp Rand + 15 dp Flagge. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/text1"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:ellipsize="end"
+    android:gravity="center_vertical"
+    android:maxLines="1"
+    android:minHeight="55dp"
+    android:paddingStart="20dp"
+    android:paddingEnd="10dp"
+    android:textColor="?android:attr/textColorPrimary"
+    android:textSize="20sp" />

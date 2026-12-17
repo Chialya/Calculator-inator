@@ -1,8 +1,6 @@
 package com.inator.calculator.fragments
 
 import android.content.Context
-import android.content.res.ColorStateList
-import android.graphics.Color
 import android.os.Bundle
 import android.text.Editable
 import android.text.InputFilter
@@ -13,7 +11,6 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.AdapterView
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
-import androidx.core.view.children
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.inator.calculator.R
@@ -29,7 +26,6 @@ import java.text.DecimalFormatSymbols
 import java.text.SimpleDateFormat
 import java.util.*
 import com.google.android.material.snackbar.Snackbar
-import com.inator.calculator.util.isLegacyDesign
 
 
 class CurrencyFragment : Fragment(R.layout.fragment_currency) {
@@ -46,7 +42,6 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         _binding = FragmentCurrencyBinding.bind(view)
-        applyLegacyDesign()
 
         val sharedPrefs = requireContext().getSharedPreferences("Exchange-Rates", Context.MODE_PRIVATE)
         val savedUpdateTime = sharedPrefs.getLong("_updated_at", 0L)
@@ -120,25 +115,6 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
         setUpViews()
         // Fußzeile nach dem vollständigen View-Aufbau erneut setzen, auch bei Erstinstallation ohne Cache.
         updateRateInfo()
-    }
-
-    private fun applyLegacyDesign() {
-        if (!isLegacyDesign(requireContext())) return
-
-        val blue = Color.parseColor("#acc7ff")
-        val white = Color.parseColor("#fefefe")
-        binding.root.setBackgroundColor(Color.parseColor("#1b1b1e"))
-        binding.input1.setTextColor(white)
-        binding.input2.setTextColor(white)
-        listOf(binding.textInputLayout2, binding.textInputLayout).forEach { field ->
-            field.setBoxStrokeColorStateList(ColorStateList.valueOf(blue))
-            val radius = 16f * resources.displayMetrics.density
-            field.setBoxCornerRadii(radius, radius, radius, radius)
-        }
-        binding.refreshButton.setTextColor(blue)
-        binding.rateInfoContainer.children.forEach { child ->
-            (child as? android.widget.TextView)?.setTextColor(white)
-        }
     }
 
     private fun selectSavedCurrency(
