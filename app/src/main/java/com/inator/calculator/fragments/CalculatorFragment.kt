@@ -141,6 +141,10 @@ class CalculatorFragment : Fragment() {
                     }
                     disableViewPagerSwipe()
 
+                    // onPanelOpened kann mehrfach kommen (z. B. nach Wischen im Verlauf).
+                    // Ohne vorheriges Entfernen würde der Papierkorb-Provider doppelt
+                    // registriert und bliebe nach dem Schließen sichtbar.
+                    removeMenuProvider(menuProvider)
                     addMenuProvider(menuProvider, viewLifecycleOwner)
                 }
             }

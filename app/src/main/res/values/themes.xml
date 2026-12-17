@@ -51,6 +51,8 @@
         <item name="historyHighlightColor">#55000000</item>
         <item name="historySwipeColor">#005AC5</item>
         <item name="calcSpinnerStyle">@android:style/Widget.Material.Spinner</item>
+        <!-- Menü-Popups heben sich mit dem Legacy-Tastenblockton vom Hintergrund ab. -->
+        <item name="popupMenuBackground">@drawable/bg_legacy_popup</item>
     </style>
 
     <!-- Widget folgt immer Material 3 (Profilfarben, Light/Dark). -->

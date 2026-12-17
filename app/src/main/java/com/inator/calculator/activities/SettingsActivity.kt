@@ -57,6 +57,10 @@ class SettingsActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        recreateIfDesignChanged()
+    }
+
+    fun recreateIfDesignChanged() {
         if (isLegacyDesign(this) != legacyThemeApplied) recreate()
     }
 
@@ -79,6 +83,9 @@ class SettingsActivity : AppCompatActivity() {
                     updateThemePreferenceVisibility(newValue)
                     requireActivity().window.decorView.post {
                         applyAppTheme(requireContext())
+                        // Night-Mode ändert sich nicht immer (z. B. M3 Dark -> Legacy),
+                        // daher das Design-Theme selbst neu anwenden.
+                        (activity as? SettingsActivity)?.recreateIfDesignChanged()
                     }
                     true
                 }

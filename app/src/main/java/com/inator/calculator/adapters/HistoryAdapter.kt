@@ -28,8 +28,8 @@ class HistoryAdapter(
     private val VIEW_CONTENT = 1
     private val VIEW_SECTION = 0
 
-    private var swippableHistoryItems: ArrayList<SwippableHistoryItem> =
-        historyItems.mapTo(ArrayList()) { SwippableHistoryItem.fromHistory(it) }
+    // Enthält Datums-Kopfzeilen (isHeader) als eigene Zeilen vor den Einträgen eines Tages.
+    private var swippableHistoryItems: ArrayList<SwippableHistoryItem> = withHeaders(historyItems)
     private val mainHandler = Handler(Looper.getMainLooper())
     private val pendingRemovalCallbacks = mutableMapOf<Int, Runnable>()
     private val removalDelayMillis = 5_000L
@@ -82,32 +82,18 @@ class HistoryAdapter(
     }
 
     override fun getItemViewType(position: Int): Int {
-        return if (shouldCreateHeader(position)) VIEW_SECTION else VIEW_CONTENT
-    }
-
-    private fun shouldCreateHeader(position: Int): Boolean {
-        //We have to group items by date header
-        return if (position == 0) {
-            true
-        } else {
-            val prevHistory = swippableHistoryItems[position - 1].history
-            val history = swippableHistoryItems[position].history
-            prevHistory.date != history.date
-        }
+        return if (swippableHistoryItems[position].isHeader) VIEW_SECTION else VIEW_CONTENT
     }
 
 
     fun updateList(list: List<History>) {
         // Keep pending removals visible while Room emits updates for new history entries.
         val swipedIds = swippableHistoryItems
-            .filter { it.swiped }
+            .filter { it.swiped && !it.isHeader }
             .mapTo(HashSet()) { it.history.eid }
         swippableHistoryItems.clear()
-        list.mapTo(swippableHistoryItems) {
-            SwippableHistoryItem.fromHistory(it).apply {
-                swiped = it.eid in swipedIds
-            }
-        }
+        swippableHistoryItems.addAll(withHeaders(list))
+        swippableHistoryItems.forEach { if (!it.isHeader) it.swiped = it.history.eid in swipedIds }
         val existingIds = list.mapTo(HashSet()) { it.eid }
         pendingRemovalCallbacks.keys.toList().filterNot { it in existingIds }.forEach(::cancelPendingRemoval)
         notifyDataSetChanged()
@@ -124,26 +110,25 @@ class HistoryAdapter(
         pendingRemovalCallbacks.remove(id)?.let(mainHandler::removeCallbacks)
     }
 
-    private fun deleteItem(position: Int) {
-        if (position !in swippableHistoryItems.indices) return
-        deleteItemById(swippableHistoryItems[position].history.eid)
-    }
-
     private fun deleteItemById(id: Int) {
-        val position = swippableHistoryItems.indexOfFirst { it.history.eid == id }
+        val position = swippableHistoryItems.indexOfFirst { !it.isHeader && it.history.eid == id }
         cancelPendingRemoval(id)
         if (position == -1) return
         swippableHistoryItems.removeAt(position)
         viewModel.deleteHistoryById(id)
         notifyItemRemoved(position)
-        if (position < itemCount) {
-            notifyItemRangeChanged(position, itemCount - position)
+        // Kopfzeile ohne verbleibende Einträge des Tages ebenfalls entfernen.
+        val headerPos = position - 1
+        val nextIsEntry = position < swippableHistoryItems.size && !swippableHistoryItems[position].isHeader
+        if (headerPos >= 0 && swippableHistoryItems[headerPos].isHeader && !nextIsEntry) {
+            swippableHistoryItems.removeAt(headerPos)
+            notifyItemRemoved(headerPos)
         }
     }
 
     fun commitPendingRemovals() {
         val pendingIds = swippableHistoryItems
-            .filter { it.swiped }
+            .filter { it.swiped && !it.isHeader }
             .map { it.history.eid }
         pendingIds.forEach(::deleteItemById)
     }
@@ -190,7 +175,7 @@ class HistoryAdapter(
 
     override fun onItemDismiss(position: Int) {
         if (position !in swippableHistoryItems.indices) return
-        if (getItemViewType(position) != VIEW_SECTION) {
+        if (!swippableHistoryItems[position].isHeader) {
             val item = swippableHistoryItems[position]
             if (item.swiped) return
             item.swiped = true
@@ -206,9 +191,23 @@ interface HistoryItemClickListener {
     fun onItemClicked(history: History)
 }
 
+private fun withHeaders(list: List<History>): ArrayList<SwippableHistoryItem> {
+    val rows = ArrayList<SwippableHistoryItem>()
+    var lastDate: String? = null
+    list.forEach {
+        if (rows.isEmpty() || it.date != lastDate) {
+            rows.add(SwippableHistoryItem(history = it, isHeader = true))
+            lastDate = it.date
+        }
+        rows.add(SwippableHistoryItem.fromHistory(it))
+    }
+    return rows
+}
+
 data class SwippableHistoryItem(
     val history: History,
-    var swiped: Boolean = false
+    var swiped: Boolean = false,
+    val isHeader: Boolean = false
 ) {
     companion object {
         fun fromHistory(history: History): SwippableHistoryItem {
