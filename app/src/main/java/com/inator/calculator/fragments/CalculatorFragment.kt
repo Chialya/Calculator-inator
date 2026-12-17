@@ -398,82 +398,83 @@ class CalculatorFragment : Fragment() {
     private fun applyCalculatorDesign() {
         val legacy = PreferenceManager.getDefaultSharedPreferences(requireContext())
             .getString("calculator_design", "material3") == "legacy"
-        val surface = MaterialColors.getColor(requireView(), MaterialR.attr.colorSurface)
-        val surfaceVariant = MaterialColors.getColor(requireView(), MaterialR.attr.colorSurfaceVariant)
-        val onBackground = MaterialColors.getColor(requireView(), MaterialR.attr.colorOnBackground)
-        val primary = MaterialColors.getColor(requireView(), AppCompatR.attr.colorPrimary)
-        val onPrimary = MaterialColors.getColor(requireView(), MaterialR.attr.colorOnPrimary)
 
-        // Legacy always uses its dark palette, independently of the app theme.
+        if (!legacy) {
+            // Material 3 views retain their XML/theme defaults so dynamic colors
+            // automatically follow Light/Dark mode and the system color scheme.
+            mainActivity.updateCalculatorTabAppearance(false)
+            return
+        }
+
         val legacyWhite = Color.parseColor("#fefefe")
         val legacyBlue = Color.parseColor("#acc7ff")
-        val legacyDisplay = Color.parseColor("#1b1b1e")
-        val legacyKeypad = Color.parseColor("#44474f")
+        val legacyBackground = Color.parseColor("#44474f")
         val legacyAdvancedText = Color.parseColor("#17427f")
 
-        val keypadBackground = if (legacy) legacyKeypad else surfaceVariant
-        val displayBackground = if (legacy) legacyDisplay else surface
-        val digitColor = if (legacy) legacyWhite else onBackground
-        val resultColor = if (legacy) legacyWhite else MaterialColors.getColor(requireView(), MaterialR.attr.colorOnSurface)
-        val operatorColor = if (legacy) legacyBlue else primary
-        val advancedBackground = if (legacy) legacyBlue else primary
-        val advancedText = if (legacy) legacyAdvancedText else onPrimary
-
-        binding.simpleCalcRoot.setBackgroundColor(keypadBackground)
-        // The advanced block stays square in both designs.
+        binding.simpleCalcRoot.setBackgroundColor(legacyBackground)
         binding.advCalcRoot.backgroundTintList = null
-        binding.advCalcRoot.setBackgroundColor(advancedBackground)
-        binding.draggablePanel.setBackgroundColor(displayBackground)
-        binding.inputField.setBackgroundColor(displayBackground)
-        binding.input.setTextColor(digitColor)
-        binding.output.setTextColor(resultColor)
-        binding.header.setTextColor(if (legacy) legacyWhite else onBackground)
-        binding.dragHandle.backgroundTintList = ColorStateList.valueOf(
-            if (legacy) legacyBlue else primary
-        )
-        mainActivity.updateCalculatorTabAppearance(legacy)
+        binding.advCalcRoot.setBackgroundColor(legacyBlue)
+        binding.draggablePanel.setBackgroundColor(legacyBackground)
+        binding.inputField.setBackgroundColor(legacyBackground)
+        binding.input.setTextColor(legacyWhite)
+        binding.output.setTextColor(legacyWhite)
+        binding.header.setTextColor(legacyWhite)
+        binding.dragHandle.backgroundTintList = ColorStateList.valueOf(legacyBlue)
+        mainActivity.updateCalculatorTabAppearance(true)
 
-        val digitButtons = listOf(binding.button0, binding.button1, binding.button2,
-            binding.button3, binding.button4, binding.button5, binding.button6,
-            binding.button7, binding.button8, binding.button9, binding.decimalButton,
-            binding.equalButton)
+        val digitButtons = listOf(
+            binding.button0, binding.button1, binding.button2, binding.button3,
+            binding.button4, binding.button5, binding.button6, binding.button7,
+            binding.button8, binding.button9, binding.decimalButton, binding.equalButton
+        )
         digitButtons.forEach {
             it.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
-            it.setTextColor(digitColor)
+            it.setTextColor(legacyWhite)
         }
-        val operationButtons = listOf(binding.addButton, binding.subButton,
-            binding.multButton, binding.divideButton, binding.clearButton)
+
+        val operationButtons = listOf(
+            binding.addButton, binding.subButton, binding.multButton,
+            binding.divideButton, binding.clearButton
+        )
         operationButtons.forEach {
             it.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
-            it.setTextColor(operatorColor)
+            it.setTextColor(legacyBlue)
         }
-        (binding.clearButton as? MaterialButton)?.iconTint = ColorStateList.valueOf(operatorColor)
+        (binding.clearButton as? MaterialButton)?.iconTint = ColorStateList.valueOf(legacyBlue)
 
-        val advancedButtons = listOf(binding.angleButton, binding.closeBracketButton,
-            binding.cosButton, binding.eulerNumButton, binding.factorialButton,
-            binding.log10Button, binding.naturalLogButton, binding.openBracketButton,
-            binding.percentButton, binding.piButton, binding.rootButton,
-            binding.powerButton, binding.sinButton, binding.tanButton)
+        val advancedButtons = listOf(
+            binding.angleButton, binding.closeBracketButton, binding.cosButton,
+            binding.eulerNumButton, binding.factorialButton, binding.log10Button,
+            binding.naturalLogButton, binding.openBracketButton, binding.percentButton,
+            binding.piButton, binding.rootButton, binding.powerButton,
+            binding.sinButton, binding.tanButton
+        )
         advancedButtons.forEach {
             it.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
-            it.setTextColor(advancedText)
+            it.setTextColor(legacyAdvancedText)
         }
-        (binding.slideButton as? MaterialButton)?.iconTint = ColorStateList.valueOf(advancedText)
-        updateInverseButtonStyle(legacy, advancedText, onPrimary, primary)
+        (binding.slideButton as? MaterialButton)?.iconTint =
+            ColorStateList.valueOf(legacyAdvancedText)
+        updateInverseButtonStyle(
+            legacy = true,
+            advancedText = legacyAdvancedText,
+            onPrimary = legacyAdvancedText,
+            primary = legacyBlue
+        )
     }
 
     private fun updateInverseButtonStyle(
         legacy: Boolean = PreferenceManager.getDefaultSharedPreferences(requireContext())
             .getString("calculator_design", "material3") == "legacy",
-        advancedText: Int = if (legacy) Color.parseColor("#17427f") else MaterialColors.getColor(requireView(), MaterialR.attr.colorOnPrimary),
-        onPrimary: Int = MaterialColors.getColor(requireView(), MaterialR.attr.colorOnPrimary),
-        primary: Int = MaterialColors.getColor(requireView(), AppCompatR.attr.colorPrimary)
+        advancedText: Int = Color.parseColor("#17427f"),
+        onPrimary: Int = Color.parseColor("#17427f"),
+        primary: Int = Color.parseColor("#acc7ff")
     ) {
+        if (!legacy) return
+
         if (inverseMode) {
-            binding.inverseButton.backgroundTintList = ColorStateList.valueOf(
-                if (legacy) Color.parseColor("#17427f") else onPrimary
-            )
-            binding.inverseButton.setTextColor(if (legacy) Color.parseColor("#fefefe") else primary)
+            binding.inverseButton.backgroundTintList = ColorStateList.valueOf(onPrimary)
+            binding.inverseButton.setTextColor(Color.parseColor("#fefefe"))
         } else {
             binding.inverseButton.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
             binding.inverseButton.setTextColor(advancedText)

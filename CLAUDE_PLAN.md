@@ -1,11 +1,11 @@
 # Calculator-inator – Ziel, Status und Modernisierungsplan
 
-## Stand (17.12.2026, Rechner-Design)
-- Design-Auswahl „Material 3“/„Legacy“ in Einstellungen; sie gilt ausschließlich für die Rechner-Seite. App-Theme, Verlauf, Umrechner und Währungsseite bleiben unverändert.
-- Material 3 behält Light-/Dark-Auswahl. Im Legacy-Design wird diese Auswahl ausgeblendet; der Rechner verwendet unabhängig vom App-Theme ausschließlich die dunkle Legacy-Palette.
-- Legacy-Farben: Anzeige und oberer Symbolhintergrund `#1b1b1e`, Ziffernblock `#44474f`, Ziffern/Ergebnis und nicht ausgewählte obere Symbole `#fefefe`, Rechenzeichen sowie ausgewähltes Symbol und History-Griff `#acc7ff`, erweiterter Block `#acc7ff` mit Text `#17427f`.
-- Der erweiterte Tastenblock ist in beiden Designs eckig. Seine ursprüngliche Höhe ist wiederhergestellt und der Block gegenüber der vorherigen Position um 3 Prozentpunkte nach oben verschoben; der untere Ziffernblock beginnt weiterhin bei 59 % der Höhe.
-- Designfarben und Tab-Symbole werden beim Zurückkehren aus den Einstellungen vollständig anhand der aktuellen Designauswahl neu angewendet.
+## Stand (17.12.2026, Rechner-Design – Umsetzung in Arbeit)
+- Material 3 behält vollständig die Theme-/Dynamic-Color-Standardwerte; Light/Dark und die vom System bereitgestellte Farbgebung werden nicht durch feste App-Farben überschrieben.
+- Legacy erzwingt app-weit Dark Mode. Alle App-Hintergründe verwenden `#44474f`; auf der Rechnerseite bleiben nur das mittlere Feld der erweiterten Operationen (`#acc7ff`) und die ausdrücklich festgelegten Tastenfarben abweichend. Die Theme-Auswahl wird in Legacy ausgeblendet; die zuvor gewählte Material-3-Theme-Einstellung bleibt gespeichert und wird beim Zurückwechseln wiederhergestellt.
+- Im Legacy-Modus sind die drei oberen Symbole unselektiert `#fefefe`, ausgewählt einschließlich Unterstrich `#acc7ff`. Im Material-3-Modus kommen Symbol- und Unterstrichfarben aus den Material-3-Theme-Attributen.
+- Der erweiterte Tastenblock bleibt unverändert groß und wird um 3 Prozentpunkte nach oben verschoben; seine untere Begrenzung wandert ebenfalls um 3 Prozentpunkte nach oben. Das untere Tastenfeld erhält dadurch 3 Prozentpunkte mehr Höhe.
+
 ## Ziel
 Die App wird technisch modernisiert und bleibt funktional/optisch möglichst nah am bisherigen Calculator-inator.
 - Kotlin als Hauptsprache.

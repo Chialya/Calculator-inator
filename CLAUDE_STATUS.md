@@ -35,14 +35,11 @@ Branch: main
 - ProGuard-Korrektur `-dontwarn lombok.Generated` ist im Commit `bafec315` enthalten. Build #230 bestätigt den Debug-Build mit dieser Regel; der Release-R8-Pfad muss noch durch einen manuellen Release-Test geprüft werden.
 
 ## Aktuell
-- Rechner-Design-Auswahl Material 3/Legacy überarbeitet: Material 3 behält Light-/Dark-Modus; im Legacy-Design wird die Theme-Auswahl ausgeblendet und die Rechnerseite nutzt immer die dunkle Legacy-Palette. Die App-weite Theme-Einstellung bleibt für Material 3 und die übrigen Seiten erhalten.
-- Legacy-Farben: Ergebnisanzeige und Hintergrund der drei oberen Symbole `#1b1b1e`; Ziffernblock `#44474f`; Ziffern, Ergebnis und nicht ausgewählte obere Symbole `#fefefe`; ausgewähltes Symbol, Rechenzeichen und History-Griff `#acc7ff`; erweiterte Tasten `#acc7ff` mit Text `#17427f`.
-- Erweiterter Tastenblock in Material 3 und Legacy eckig. Ursprüngliche Blockhöhe wiederhergestellt und der Block um 3 Prozentpunkte nach oben verschoben; untere Ziffernfläche beginnt weiterhin bei 59 %.
-- Beim Zurückkehren aus den Einstellungen werden Rechnerfarben, Tab-Symbolfarben und Tab-Hintergrund anhand der aktuellen Designauswahl neu angewendet. Debug-Build nach diesen Korrekturen durch den nachfolgenden Status-Commit ausgelöst.
-- Manrope-Schriftgewichte: normal 500, Medium 600, Bold 700. Android 12+ (values-v31) verwendet jetzt ebenfalls `@font/manrope_family`; Nutzerprüfung des resultierenden Builds ausstehend.
-- Android-SDK-Cache in der Debug-/Release-CI: API-37-Preview-Plattform und Build-Tools 36.0.0 werden gezielt gecacht und nur bei Cache-Miss installiert. Build #230 bestätigte den Cache-Miss-Pfad.
-- Gradle-Cache bleibt aktiv.
-- F-Droid-Workflow cached Android Build-Tools 36.0.0 und ergänzt `aapt` im PATH; Build-Tools-Cache und F-Droid-Indexierung waren in Build #38 erfolgreich.
+- Rechner-Design Material 3/Legacy wird app-weit umgesetzt: Legacy erzwingt Dark Mode und verwendet für App-Hintergründe `#44474f`; die vorherige Material-3-Theme-Auswahl bleibt erhalten.
+- Material 3 verwendet ausschließlich die vorhandenen Material-3-Theme- und Dynamic-Color-Attribute. Keine manuell festgelegten Symbol-, Unterstrich- oder Oberflächenfarben im Material-3-Modus.
+- Legacy-Rechnerpalette: oberer Hintergrund und unteres Tastenfeld `#44474f`; mittleres Feld der erweiterten Operationen `#acc7ff` mit Text `#17427f`; Ziffern/Ergebnis und nicht ausgewählte obere Symbole `#fefefe`; Rechenzeichen, ausgewähltes oberes Symbol samt Unterstrich und History-Griff `#acc7ff`.
+- Der erweiterte Tastenblock bleibt gleich groß und wird um 3 Prozentpunkte nach oben verschoben. Seine untere Begrenzung wird ebenfalls um 3 Prozentpunkte verschoben; das untere Tastenfeld erhält dadurch 3 Prozentpunkte mehr Höhe.
+- Debug-Build und Gerätetest für die vollständige Theme-Umschaltung und Rechnerdarstellung stehen nach der Codeänderung aus.
 ## Nächster Schritt
 - Beim nächsten F-Droid-Lauf prüfen, dass der Build-Tools-Cache wiederhergestellt wird (Cache-Hit).
 - Beim nächsten Calculator-Build prüfen, dass der Android-SDK-Cache wiederhergestellt wird (Cache-Hit).

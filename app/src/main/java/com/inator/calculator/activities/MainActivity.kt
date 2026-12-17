@@ -9,7 +9,6 @@ import android.view.MenuItem
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.preference.PreferenceManager
 import androidx.core.content.getSystemService
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -27,12 +26,15 @@ import com.inator.calculator.fragments.CalculatorFragment
 import com.inator.calculator.fragments.ConverterFragment
 import com.inator.calculator.fragments.CurrencyFragment
 import com.inator.calculator.viewmodel.HistoryViewModel
+import com.inator.calculator.util.applyAppTheme
+import com.inator.calculator.util.isLegacyDesign
 
 
 class MainActivity : AppCompatActivity() {
 
     private val historyViewModel: HistoryViewModel by viewModels()
     private lateinit var binding: ActivityMainBinding
+    private var legacyThemeApplied = false
 
     val topAppBar get() = binding.topAppBar
     val historyBar get() = binding.historyBar
@@ -40,8 +42,11 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         if (::binding.isInitialized) {
-            val legacy = PreferenceManager.getDefaultSharedPreferences(this)
-                .getString("calculator_design", "material3") == "legacy"
+            val legacy = isLegacyDesign(this)
+            if (legacy != legacyThemeApplied) {
+                recreate()
+                return
+            }
             updateCalculatorTabAppearance(legacy)
         }
     }
@@ -56,15 +61,23 @@ class MainActivity : AppCompatActivity() {
         } else {
             null
         }
-        binding.tabLayout.setTabIconTint(tint)
-        binding.tabLayout.setBackgroundColor(
-            if (legacy) Color.parseColor("#1b1b1e") else Color.TRANSPARENT
-        )
+        if (legacy) {
+            binding.tabLayout.setTabIconTint(tint)
+            binding.tabLayout.setSelectedTabIndicatorColor(Color.parseColor("#acc7ff"))
+            binding.tabLayout.setBackgroundColor(Color.parseColor("#44474f"))
+        } else {
+            binding.tabLayout.setBackgroundColor(Color.TRANSPARENT)
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        applyAppTheme(this)
+        legacyThemeApplied = isLegacyDesign(this)
+        setTheme(
+            if (legacyThemeApplied) R.style.Theme_Calculator_Legacy
+            else R.style.Theme_Calculator
+        )
         super.onCreate(savedInstanceState)
-        setTheme(R.style.Theme_Calculator)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         WindowCompat.setDecorFitsSystemWindows(window, false)

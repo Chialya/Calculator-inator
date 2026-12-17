@@ -34,6 +34,36 @@
         <item name="fontFamily">@font/manrope_family</item>
     </style>
 
+    <!-- Fixed dark appearance used only while the calculator design is Legacy. -->
+    <style name="Theme.Calculator.Legacy" parent="Theme.Calculator">
+        <item name="colorPrimary">#acc7ff</item>
+        <item name="colorOnPrimary">#17427f</item>
+        <item name="colorPrimaryContainer">#acc7ff</item>
+        <item name="colorOnPrimaryContainer">#17427f</item>
+        <item name="colorSecondary">#acc7ff</item>
+        <item name="colorOnSecondary">#17427f</item>
+        <item name="colorTertiary">#acc7ff</item>
+        <item name="colorOnTertiary">#17427f</item>
+        <item name="colorSurface">#44474f</item>
+        <item name="colorSurfaceVariant">#44474f</item>
+        <item name="colorSurfaceDim">#44474f</item>
+        <item name="colorSurfaceBright">#44474f</item>
+        <item name="colorSurfaceContainerLowest">#44474f</item>
+        <item name="colorSurfaceContainerLow">#44474f</item>
+        <item name="colorSurfaceContainer">#44474f</item>
+        <item name="colorSurfaceContainerHigh">#44474f</item>
+        <item name="colorSurfaceContainerHighest">#44474f</item>
+        <item name="colorOnSurface">#fefefe</item>
+        <item name="colorOnSurfaceVariant">#fefefe</item>
+        <item name="colorOnBackground">#fefefe</item>
+        <item name="android:colorBackground">#44474f</item>
+        <item name="android:windowBackground">#44474f</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">#44474f</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
     <style name="ThemeOverlay.Calculator.AppWidgetContainer" parent="">
         <item name="appWidgetBackgroundColor">@color/light_blue_600</item>
         <item name="appWidgetTextColor">@color/light_blue_50</item>

@@ -22,6 +22,8 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:tabIndicator="@drawable/bg_round_corners_large"
+            app:tabIconTint="?attr/colorOnSurface"
+            app:tabIndicatorColor="?attr/colorPrimary"
             app:tabIndicatorFullWidth="false"
             app:tabIndicatorHeight="@dimen/height_tab_indicator">
 

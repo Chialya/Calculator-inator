@@ -11,11 +11,20 @@ import androidx.preference.PreferenceFragmentCompat
 import com.inator.calculator.R
 import com.inator.calculator.databinding.ActivitySettingsBinding
 import com.inator.calculator.prefs.dialogs.MaterialListPreferenceDialogFragment
-import com.inator.calculator.util.setTheme
+import com.inator.calculator.util.applyAppTheme
+import com.inator.calculator.util.isLegacyDesign
 
 class SettingsActivity : AppCompatActivity() {
 
+    private var legacyThemeApplied = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        applyAppTheme(this)
+        legacyThemeApplied = isLegacyDesign(this)
+        setTheme(
+            if (legacyThemeApplied) R.style.Theme_Calculator_Legacy
+            else R.style.Theme_Calculator
+        )
         super.onCreate(savedInstanceState)
         val binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -46,6 +55,11 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (isLegacyDesign(this) != legacyThemeApplied) recreate()
+    }
+
     class SettingsFragment : PreferenceFragmentCompat() {
 
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
@@ -63,12 +77,17 @@ class SettingsActivity : AppCompatActivity() {
             calculatorDesign?.onPreferenceChangeListener =
                 Preference.OnPreferenceChangeListener { _, newValue ->
                     updateThemePreferenceVisibility(newValue)
+                    requireActivity().window.decorView.post {
+                        applyAppTheme(requireContext())
+                    }
                     true
                 }
 
             appTheme?.onPreferenceChangeListener =
-                Preference.OnPreferenceChangeListener { _, newValue ->
-                    setTheme(newValue.toString())
+                Preference.OnPreferenceChangeListener { _, _ ->
+                    requireActivity().window.decorView.post {
+                        applyAppTheme(requireContext())
+                    }
                     true
                 }
         }
