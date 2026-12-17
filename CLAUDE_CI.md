@@ -11,7 +11,7 @@
   - workflow_dispatch: Dropdown `debug`/`release`. Release nie per push.
 - Debug: `assembleDebug` + Tests + Lint → Artifact `debug-apk`.
 - Release: lädt Frankfurter-Kurse nach `app/src/release/assets/initial_exchange_rates.json`, dann `assembleRelease testDebugUnitTest lintRelease` → `release-apk` → Job `publish-release`.
-- R8: `app/proguard-rules.pro` enthält nur `-dontwarn lombok.Generated` (EvalEx, Lombok nur `provided`). Lombok nie in die APK.
+- R8 (`app/proguard-rules.pro`): `-dontwarn lombok.Generated`; EvalEx komplett keep (liest Annotationen per Reflection, sonst Crash beim Rechnen im Release); Felder der Gson-Modelle keep. Lombok nie in die APK.
 - Kein SDK-Cache: Installation ~8 s, Cache brachte keinen Gewinn.
 - Gradle: Abhängigkeiten + Build-Cache über `setup-java` (`cache: gradle`); `org.gradle.caching=true`, `org.gradle.parallel=true`.
 
