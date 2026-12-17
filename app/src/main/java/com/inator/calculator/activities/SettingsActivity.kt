@@ -53,6 +53,18 @@ class SettingsActivity : AppCompatActivity() {
             setPreferencesFromResource(R.xml.root_preferences, rootKey)
 
             val appTheme: ListPreference? = findPreference("app_theme")
+            val calculatorDesign: ListPreference? = findPreference("calculator_design")
+
+            fun updateThemePreferenceVisibility(design: Any?) {
+                appTheme?.isVisible = design?.toString() != "legacy"
+            }
+
+            updateThemePreferenceVisibility(calculatorDesign?.value)
+            calculatorDesign?.onPreferenceChangeListener =
+                Preference.OnPreferenceChangeListener { _, newValue ->
+                    updateThemePreferenceVisibility(newValue)
+                    true
+                }
 
             appTheme?.onPreferenceChangeListener =
                 Preference.OnPreferenceChangeListener { _, newValue ->
