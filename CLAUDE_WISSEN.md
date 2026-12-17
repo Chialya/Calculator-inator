@@ -20,7 +20,7 @@
 - Seite 2/3: Eingabefelder `Widget.Calculator.TextInputLayout.OutlinedBox` (Ecken `field_corner_radius` 16 dp, Fokus 3 dp). Chips `Widget.Material3.Chip.Assist.Inator` (aktiv: Primary/OnPrimary, sonst OnSurface, Rand Outline). Einheiten-Auswahl `item_unit_spinner` = Höhe/Schrift wie `item_spinner`.
 - Seite 1 (Rechner) + Tab-Leiste: Legacy-Farben noch im Kotlin-Code (`CalculatorFragment`, `MainActivity`); auf Nutzerwunsch vorerst unverändert. Unterer Tastenblock `#44474f`, erweiterte Operationen `#acc7ff`/`#17427f`. Hochformat-Trennlinie 56,65 %.
 - Kursdatum grün `#43A047` (alle Modi einheitlich) / rot veraltet.
-- Schrift: Poppins lokal (`res/font/poppins.ttf`), Lizenz `assets/licenses/Poppins-OFL.txt`. Kein Fontprovider.
+- Schrift: Poppins lokal (`res/font/poppins.ttf`), Lizenz `licenses/Poppins-OFL.txt` + Kopie in `assets/licenses/`. Kein Fontprovider.
 - Standardwerte: Maßeinheiten `0.0` (XML; ViewModel-Ausgaben ohne Startwert); Währung `0,00`/`0.00` je nach Locale.
 - Pixel 7 nutzt im Querformat `layout-sw400dp-land` – Layout-IDs in allen Varianten gleich halten.
 
@@ -31,4 +31,6 @@
 - Room: In-Memory-DB je Test. `HistoryDao.insert` liefert `Unit`, ID nicht im Entity → aus Abfrage lesen.
 
 ## Lizenz/F-Droid
-- Flaggen und Vektorgrafiken aus GPL-3.0-Upstream. Offizielles F-Droid-Hauptrepo bräuchte reproduzierbaren Build-Eintrag.
+- Flaggen und Vektorgrafiken aus GPL-3.0-Upstream.
+- `dependenciesInfo` in APK/AAB ausgeschaltet (F-Droid-Pflicht).
+- Offizielles F-Droid-Hauptrepo: braucht Versionsnummern im Repo (`versionCode`/`versionName` fest in `app/build.gradle` + Git-Tag), nicht aus CI-Umgebungsvariablen; dazu Build-Rezept in fdroiddata.

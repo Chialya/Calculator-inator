@@ -67,7 +67,7 @@ android {
         buildConfig true
         viewBinding true
     }
-    packagingOptions {
+    packaging {
         resources {
             excludes += ['META-INF/atomicfu.kotlin_module']
         }
@@ -79,6 +79,11 @@ android {
         }
     }
 
+    // F-Droid: keinen verschlüsselten Google-Abhängigkeitsblock in APK/AAB einbetten.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
     testOptions {
         unitTests.includeAndroidResources = true
     }
