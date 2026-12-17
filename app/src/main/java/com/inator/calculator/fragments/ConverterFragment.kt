@@ -1,6 +1,8 @@
 package com.inator.calculator.fragments
 
 import android.annotation.SuppressLint
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -15,6 +17,9 @@ import com.inator.calculator.databinding.FragmentConverterBinding
 import com.inator.calculator.extensions.handleStartingDecimal
 import com.inator.calculator.extensions.isValidNumber
 import com.inator.calculator.viewmodel.ConverterInputViewModel
+import com.inator.calculator.util.isLegacyDesign
+import com.google.android.material.chip.Chip
+import com.google.android.material.textfield.TextInputLayout
 
 class ConverterFragment : Fragment(R.layout.fragment_converter) {
     private lateinit var textWatcher1: TextWatcher
@@ -27,7 +32,44 @@ class ConverterFragment : Fragment(R.layout.fragment_converter) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         _binding = FragmentConverterBinding.bind(view)
+        applyLegacyDesign()
         setUpViews()
+    }
+
+    private fun applyLegacyDesign() {
+        if (!isLegacyDesign(requireContext())) return
+
+        val blue = Color.parseColor("#acc7ff")
+        val white = Color.parseColor("#fefefe")
+        binding.root.setBackgroundColor(Color.parseColor("#1b1b1e"))
+
+        val checked = intArrayOf(android.R.attr.state_checked)
+        val unchecked = intArrayOf()
+        val chipBackground = ColorStateList(arrayOf(checked, unchecked), intArrayOf(blue, Color.TRANSPARENT))
+        val chipText = ColorStateList(arrayOf(checked, unchecked), intArrayOf(Color.BLACK, white))
+        val chipIcon = ColorStateList(arrayOf(checked, unchecked), intArrayOf(Color.BLACK, white))
+        val chipStroke = ColorStateList.valueOf(blue)
+        listOf(
+            R.id.length, R.id.area, R.id.mass, R.id.speed, R.id.pressure,
+            R.id.angle, R.id.data, R.id.volume, R.id.time, R.id.temperature
+        ).forEach { id ->
+            binding.root.findViewById<Chip>(id)?.apply {
+                chipBackgroundColor = chipBackground
+                setTextColor(chipText)
+                chipIconTint = chipIcon
+                chipStrokeColor = chipStroke
+                chipStrokeWidth = resources.displayMetrics.density
+            }
+        }
+
+        listOf(binding.editText1, binding.editText2).forEach { editText ->
+            editText.setTextColor(white)
+            (editText.parent as? TextInputLayout)?.apply {
+                setBoxStrokeColorStateList(chipStroke)
+                val radius = 8f * resources.displayMetrics.density
+                setBoxCornerRadii(radius, radius, radius, radius)
+            }
+        }
     }
 
     @SuppressLint("ClickableViewAccessibility")

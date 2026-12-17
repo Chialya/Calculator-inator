@@ -45,9 +45,12 @@ class ConverterRepository private constructor(context: Context) {
         fromSpinnerPosition: LiveData<Int>,
         toSpinnerPosition: LiveData<Int>,
     ): String {
-        val doubleInput: Double = input.value!!.toDouble()
+        val doubleInput = input.value?.replace(',', '.')?.toDoubleOrNull() ?: return ""
+        val units = resources.getStringArray(R.array.temperature_units)
+        val fromUnit = units.getOrNull(fromSpinnerPosition.value ?: -1) ?: return ""
+        val toUnit = units.getOrNull(toSpinnerPosition.value ?: -1) ?: return ""
         val toMain: Double =
-            when (resources.getStringArray(R.array.temperature_units)[fromSpinnerPosition.value!!]) {
+            when (fromUnit) {
                 //Our Main Unit is Celsius here, we first convert given input to main unit hence toMain and then we'll convert it from main to other unit
                 "Celsius" -> {
                     doubleInput
@@ -60,7 +63,7 @@ class ConverterRepository private constructor(context: Context) {
                 }
                 else -> 0.0
             }
-        return when (resources.getStringArray(R.array.temperature_units)[toSpinnerPosition.value!!]) {
+        return when (toUnit) {
             "Celsius" -> {
                 toMain
             }

@@ -7,6 +7,23 @@ import java.math.BigDecimal
 class ExtensionsTest {
 
     @Test
+    fun convertsDegreesToRadiansWithoutExpressionParser() {
+        val result = convertUnitValue("180", 1.0, Math.PI / 180.0)!!.toDouble()
+        assertEquals(Math.PI, result, 1e-12)
+    }
+
+    @Test
+    fun acceptsCommaDecimalInputForUnitConversions() {
+        assertEquals("3.141592653589793", convertUnitValue("180,0", 1.0, Math.PI / 180.0))
+    }
+
+    @Test
+    fun ignoresIncompleteOrInvalidUnitConversionInput() {
+        assertEquals(null, convertUnitValue("-", 1.0, 2.0))
+        assertEquals(null, convertUnitValue("1", 0.0, 2.0))
+    }
+
+    @Test
     fun convertsVisibleOperatorsAndPi() {
         assertEquals("2 * 3 / 4 + PI", "2 × 3 ÷ 4 + π".toExpression())
     }

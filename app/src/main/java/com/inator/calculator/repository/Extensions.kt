@@ -2,6 +2,17 @@ package com.inator.calculator.repository
 
 import java.math.BigDecimal
 
+/**
+ * Converts a decimal input using the converter's unit-rate convention.
+ * Invalid/incomplete inputs and unusable rates are ignored instead of crashing.
+ */
+fun convertUnitValue(input: String, fromRate: Double, toRate: Double): String? {
+    val value = input.replace(',', '.').toDoubleOrNull() ?: return null
+    if (!fromRate.isFinite() || fromRate == 0.0 || !toRate.isFinite()) return null
+    val result = value * toRate / fromRate
+    return result.takeIf { it.isFinite() }?.toString()
+}
+
 fun String.toExpression(isRadiansMode: Boolean = true): String {
     return replace('×', '*')
         .replace('÷', '/')
