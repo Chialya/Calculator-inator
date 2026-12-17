@@ -1,6 +1,9 @@
 # Calculator-inator – Ziel, Status und Modernisierungsplan
 
-## Stand (17.12.2026, Legacy-Design und Umrechner-Korrekturen)
+## Stand (17.12.2026, Maßeinheiten-Layout an Währungsrechner angeglichen)
+- Auf der Legacy-Maßeinheiten-Seite entsprechen die beiden Eingabefelder jetzt in Farbe, Umrandung und 8-dp-Rundung dem unveränderten Währungsrechner. Material 3 bleibt dynamisch und unberührt.
+- Hochformat: Auswahlfelder erhalten dieselben Seitenabstände (20 dp), Eingabefelder dieselbe Breite/Seitenabstände (16 dp) sowie dieselben engen vertikalen Abstände wie auf der Währungsseite.
+- Querformat: Auswahlfelder sind horizontal auf die Breite und Spaltenausrichtung der Eingabefelder abgestimmt.
 - Material 3 behält vollständig die Theme-/Dynamic-Color-Standardwerte; Light/Dark und die vom System bereitgestellte Farbgebung werden nicht durch feste App-Farben überschrieben.
 - Legacy erzwingt app-weit Dark Mode. Allgemeine App-Hintergründe verwenden `#1b1b1e`; ausdrücklich gestaltete Rechnerbereiche behalten ihre Sonderfarben; auf der Rechnerseite bleiben das mittlere Feld der erweiterten Operationen (`#acc7ff`), das untere Tastenfeld (`#44474f`) und die ausdrücklich festgelegten Tastenfarben abweichend. Die Theme-Auswahl wird in Legacy ausgeblendet; die zuvor gewählte Material-3-Theme-Einstellung bleibt gespeichert und wird beim Zurückwechseln wiederhergestellt.
 - Im Legacy-Modus sind die drei oberen Symbole unselektiert `#fefefe`, ausgewählt einschließlich Unterstrich `#acc7ff`. Im Material-3-Modus kommen Symbol- und Unterstrichfarben aus den Material-3-Theme-Attributen.
