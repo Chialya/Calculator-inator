@@ -35,6 +35,7 @@ Branch: main
 - ProGuard-Korrektur `-dontwarn lombok.Generated` ist im Commit `bafec315` enthalten. Build #230 bestätigt den Debug-Build mit dieser Regel; der Release-R8-Pfad muss noch durch einen manuellen Release-Test geprüft werden.
 
 ## Aktuell
+- Rechner-Schrift auf Poppins zurückgestellt: lokale TTF-Ressource statt Manrope; SIL-OFL-1.1-Lizenz liegt unter `app/src/main/assets/licenses/Poppins-OFL.txt`. Alle Theme-Varianten einschließlich Android 12+ verwenden dieselbe lokale Schrift.
 - Rechner-Design Material 3/Legacy wird app-weit umgesetzt: Legacy erzwingt Dark Mode und verwendet für allgemeine App-Hintergründe `#1b1b1e`; die vorherige Material-3-Theme-Auswahl bleibt erhalten.
 - Material 3 verwendet ausschließlich die vorhandenen Material-3-Theme- und Dynamic-Color-Attribute. Keine manuell festgelegten Symbol-, Unterstrich- oder Oberflächenfarben im Material-3-Modus.
 - Legacy-Rechnerpalette: allgemeine Rechneroberfläche `#1b1b1e`; der untere Tastenblock behält seine Sonderfarbe `#44474f`; mittleres Feld der erweiterten Operationen `#acc7ff` mit Text `#17427f`; Ziffern/Ergebnis und nicht ausgewählte obere Symbole `#fefefe`; Rechenzeichen, ausgewähltes oberes Symbol samt Unterstrich und History-Griff `#acc7ff`.

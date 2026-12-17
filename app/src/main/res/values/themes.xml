@@ -31,7 +31,7 @@
         <item name="android:windowBackground">?colorSurface</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
-        <item name="fontFamily">@font/manrope_family</item>
+        <item name="fontFamily">@font/poppins</item>
     </style>
 
     <!-- Fixed dark appearance used only while the calculator design is Legacy. -->
@@ -69,7 +69,7 @@
     <style name="ThemeOverlay.Calculator.AppWidgetContainer" parent="">
         <item name="appWidgetBackgroundColor">@color/light_blue_600</item>
         <item name="appWidgetTextColor">@color/light_blue_50</item>
-        <item name="fontFamily">@font/manrope_family</item>
+        <item name="fontFamily">@font/poppins</item>
     </style>
 
     <style name="HistoryLayout" parent="">
