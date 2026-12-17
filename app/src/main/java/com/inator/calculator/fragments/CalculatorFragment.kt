@@ -4,7 +4,6 @@ import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.res.ColorStateList
 import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.*
@@ -404,35 +403,35 @@ class CalculatorFragment : Fragment() {
         val onBackground = MaterialColors.getColor(requireView(), MaterialR.attr.colorOnBackground)
         val primary = MaterialColors.getColor(requireView(), AppCompatR.attr.colorPrimary)
         val onPrimary = MaterialColors.getColor(requireView(), MaterialR.attr.colorOnPrimary)
-        val isDarkMode = (resources.configuration.uiMode and
-            android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
-            android.content.res.Configuration.UI_MODE_NIGHT_YES
-        val legacyText = if (isDarkMode) Color.parseColor("#fefefe") else Color.parseColor("#e0dee2")
-        val keypadBackground = if (legacy) Color.parseColor("#44474f") else surfaceVariant
-        val displayBackground = if (legacy && isDarkMode) Color.parseColor("#1b1b1e") else surface
-        val digitColor = if (legacy) legacyText else onBackground
-        val resultColor = if (legacy && !isDarkMode) MaterialColors.getColor(requireView(), MaterialR.attr.colorOnSurface) else digitColor
-        val operatorColor = if (legacy) Color.parseColor("#acc7ff") else primary
-        val advancedBackground = if (legacy) Color.parseColor("#acc7ff") else primary
-        val advancedText = if (legacy) Color.parseColor("#17427f") else onPrimary
+
+        // Legacy always uses its dark palette, independently of the app theme.
+        val legacyWhite = Color.parseColor("#fefefe")
+        val legacyBlue = Color.parseColor("#acc7ff")
+        val legacyDisplay = Color.parseColor("#1b1b1e")
+        val legacyKeypad = Color.parseColor("#44474f")
+        val legacyAdvancedText = Color.parseColor("#17427f")
+
+        val keypadBackground = if (legacy) legacyKeypad else surfaceVariant
+        val displayBackground = if (legacy) legacyDisplay else surface
+        val digitColor = if (legacy) legacyWhite else onBackground
+        val resultColor = if (legacy) legacyWhite else MaterialColors.getColor(requireView(), MaterialR.attr.colorOnSurface)
+        val operatorColor = if (legacy) legacyBlue else primary
+        val advancedBackground = if (legacy) legacyBlue else primary
+        val advancedText = if (legacy) legacyAdvancedText else onPrimary
 
         binding.simpleCalcRoot.setBackgroundColor(keypadBackground)
-        if (legacy) {
-            // Use a plain drawable so no Material shape/tint from a previous mode remains.
-            binding.advCalcRoot.background = ColorDrawable(advancedBackground)
-        } else {
-            binding.advCalcRoot.setBackgroundResource(R.drawable.bg_round_corners_small)
-            binding.advCalcRoot.backgroundTintList = ColorStateList.valueOf(advancedBackground)
-        }
+        // The advanced block stays square in both designs.
+        binding.advCalcRoot.backgroundTintList = null
+        binding.advCalcRoot.setBackgroundColor(advancedBackground)
         binding.draggablePanel.setBackgroundColor(displayBackground)
         binding.inputField.setBackgroundColor(displayBackground)
         binding.input.setTextColor(digitColor)
         binding.output.setTextColor(resultColor)
-        binding.header.setTextColor(if (legacy && isDarkMode) Color.parseColor("#fefefe") else onBackground)
+        binding.header.setTextColor(if (legacy) legacyWhite else onBackground)
         binding.dragHandle.backgroundTintList = ColorStateList.valueOf(
-            if (legacy) Color.parseColor("#acc7ff") else primary
+            if (legacy) legacyBlue else primary
         )
-        mainActivity.updateCalculatorTabAppearance(legacy, isDarkMode)
+        mainActivity.updateCalculatorTabAppearance(legacy)
 
         val digitButtons = listOf(binding.button0, binding.button1, binding.button2,
             binding.button3, binding.button4, binding.button5, binding.button6,
@@ -474,13 +473,7 @@ class CalculatorFragment : Fragment() {
             binding.inverseButton.backgroundTintList = ColorStateList.valueOf(
                 if (legacy) Color.parseColor("#17427f") else onPrimary
             )
-            val isDarkMode = (resources.configuration.uiMode and
-                android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
-                android.content.res.Configuration.UI_MODE_NIGHT_YES
-            binding.inverseButton.setTextColor(
-                if (legacy && isDarkMode) Color.parseColor("#fefefe")
-                else if (legacy) Color.parseColor("#e0dee2") else primary
-            )
+            binding.inverseButton.setTextColor(if (legacy) Color.parseColor("#fefefe") else primary)
         } else {
             binding.inverseButton.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
             binding.inverseButton.setTextColor(advancedText)
