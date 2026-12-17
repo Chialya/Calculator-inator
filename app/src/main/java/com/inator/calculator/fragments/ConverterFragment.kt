@@ -10,6 +10,7 @@ import android.text.TextWatcher
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.AdapterView
+import android.widget.ScrollView
 import android.widget.AdapterView.OnItemSelectedListener
 import android.widget.ArrayAdapter
 import androidx.fragment.app.Fragment
@@ -143,11 +144,18 @@ class ConverterFragment : Fragment(R.layout.fragment_converter) {
             }
         }
         // Freier Hintergrund löst den Fokus und schließt die Tastatur – wie beim Währungsrechner.
-        binding.root.setOnClickListener {
+        val clearInputFocus = {
             binding.editText1.clearFocus()
             binding.editText2.clearFocus()
             (requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager)
                 ?.hideSoftInputFromWindow(binding.root.windowToken, 0)
+        }
+        binding.root.setOnClickListener { clearInputFocus() }
+        // Im Hochformat liegt der ScrollView über der unteren freien Fläche und fängt
+        // Berührungen selbst ab. Deshalb muss auch er leere Taps weiterreichen.
+        binding.root.findViewById<ScrollView>(R.id.converterScrollView)?.apply {
+            isClickable = true
+            setOnClickListener { clearInputFocus() }
         }
 
         binding.editText1.addTextChangedListener(textWatcher1)

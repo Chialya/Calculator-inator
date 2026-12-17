@@ -420,7 +420,7 @@ class CalculatorFragment : Fragment() {
         binding.input.setTextColor(legacyWhite)
         binding.output.setTextColor(legacyWhite)
         binding.header.setTextColor(legacyWhite)
-        binding.dragHandle.backgroundTintList = ColorStateList.valueOf(legacyBlue)
+        binding.dragHandle?.backgroundTintList = ColorStateList.valueOf(legacyBlue)
         mainActivity.updateCalculatorTabAppearance(true)
 
         val digitButtons = listOf(
@@ -505,7 +505,7 @@ class CalculatorFragment : Fragment() {
         val input = binding.inputField.input
         val header = binding.inputField.header
         val output = binding.inputField.output
-        val dragHandle = binding.root.findViewById<View>(R.id.calculatorDragHandle)
+        val dragHandle: View? = binding.root.findViewById(R.id.calculatorDragHandle)
         val button0 = binding.simpleCalc.button0
         val button1 = binding.simpleCalc.button1
         val button2 = binding.simpleCalc.button2

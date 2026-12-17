@@ -1,6 +1,6 @@
 # Calculator-inator – Arbeitsstatus
 
-Stand: 17.12.2026 (gemeinsame Feldgestaltung und Umrechner-Abstände angeglichen)
+Stand: 17.12.2026 (Fokus, Standardwerte und Querformat-Absturz korrigiert)
 Branch: main
 
 ## Abgeschlossen
@@ -45,9 +45,12 @@ Branch: main
 - Legacy-Umrechner: blaue Chip-/Feldkonturen, ausgewählter Chip blau mit schwarzer Schrift, Text weiß; Material 3 unverändert.
 - Währungsrechner: Aktualisieren bleibt blau; Datum/Uhrzeit grün bei aktuellen und rot bei veralteten Kursdaten.
 - Winkel-Crash korrigiert: `π`-Ausdrücke durch numerische Konstanten ersetzt; sichere Zahlen-/Faktorprüfung und Regressionstests ergänzt.
-- Querformat-Crash (Pixel 7, Android 17, Build #285): `CalculatorFragment.applyCalculatorDesign()` greift auf `calculatorDragHandle` zu. Das Querformat-Layout enthält dieselbe Griff-View ohne ID; dadurch liefert `findViewById` `null`. Korrektur: ID im Querformat-Layout ergänzen.
-## Aktuell ergänzt
-- Maßeinheiten-Seite: Tippen auf eine freie Hintergrundfläche entfernt den Fokus aus beiden Eingabefeldern und schließt die Bildschirmtastatur – analog zum Währungsrechner. Umsetzung in `ConverterFragment`; keine Änderung an Eingabe- oder Umrechnungslogik.
+- Querformat-Crash: `layout-sw400dp-land/fragment_calculator.xml` ist auf dem Pixel 7 die tatsächlich verwendete Ressource. Dort fehlte `calculatorDragHandle`; die Legacy-Designroutine lief deshalb bei `setBackgroundTintList()` in eine NullPointerException. ID ergänzt und Zugriff zusätzlich null-sicher gemacht.
+## Korrekturen (17.12.2026 – Fokus, Standardwerte und Querformat)
+- Maßeinheiten: Leere Taps im ScrollView werden jetzt ebenfalls verarbeitet; damit wird der Fokus auch unterhalb der beiden Eingabefelder entfernt und die Tastatur geschlossen.
+- Maßeinheiten: Beide Felder starten mit `0.0`.
+- Währung: Beide Felder starten mit `0,00` oder `0.00`, abhängig von der zur ausgewählten Währung gehörenden Länder-Locale. Beim Wechsel der Währung wird ein noch unveränderter Nullwert entsprechend angepasst.
+- Querformat: In `layout-sw400dp-land/fragment_calculator.xml` fehlte die ID des sichtbaren History-Griffs. ID ergänzt; der Kotlin-Zugriff ist zusätzlich null-sicher.
 
 ## Nächster Schritt
 - Build #292: Debug-CI erfolgreich. Der Hintergrund-Tipp auf der Maßeinheiten-Seite entfernt den Fokus und schließt die Tastatur. Die folgenden gemeinsamen Feld-/Abstandskorrekturen werden im nächsten Debug-Lauf geprüft.

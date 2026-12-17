@@ -24,6 +24,7 @@ import com.inator.calculator.extensions.handleStartingDecimal
 import com.inator.calculator.extensions.isValidNumber
 import com.inator.calculator.viewmodel.CurrencyInputViewModel
 import com.inator.calculator.viewmodel.ExchangeRatesViewModel
+import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.text.SimpleDateFormat
 import java.util.*
@@ -105,6 +106,14 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
                     currencyInputViewModel.getSavedSpinner2(),
                     "USD"
                 )
+                updateDefaultCurrencyInput(
+                    binding.input1,
+                    binding.currencySpinner1.selectedItem as? com.inator.calculator.model.Rate
+                )
+                updateDefaultCurrencyInput(
+                    binding.input2,
+                    binding.currencySpinner2.selectedItem as? com.inator.calculator.model.Rate
+                )
             }
         }
 
@@ -141,6 +150,37 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
         val savedPosition = savedCode?.let { adapter.getPosition(it) } ?: -1
         val fallbackPosition = adapter.getPosition(fallbackCode).takeIf { it >= 0 } ?: 0
         spinner.setSelection(savedPosition.takeIf { it >= 0 } ?: fallbackPosition)
+    }
+
+    private fun updateDefaultCurrencyInput(
+        editText: com.google.android.material.textfield.TextInputEditText,
+        rate: com.inator.calculator.model.Rate?
+    ) {
+        rate ?: return
+        val current = editText.text?.toString().orEmpty()
+        val isZero = current.isBlank() ||
+            current.replace(',', '.').toBigDecimalOrNull()?.compareTo(java.math.BigDecimal.ZERO) == 0
+        if (!isZero) return
+
+        val locale = localeForCurrency(rate.code)
+        val symbols = DecimalFormatSymbols.getInstance(locale)
+        editText.setText(DecimalFormat("0.00", symbols).format(0.0))
+    }
+
+    private fun localeForCurrency(currencyCode: String): Locale {
+        val deviceLocale = Locale.getDefault()
+        if (runCatching { Currency.getInstance(deviceLocale).currencyCode }.getOrNull() == currencyCode) {
+            return deviceLocale
+        }
+        return Locale.getAvailableLocales()
+            .asSequence()
+            .filter { it.country.isNotBlank() }
+            .filter {
+                runCatching { Currency.getInstance(it).currencyCode == currencyCode }
+                    .getOrDefault(false)
+            }
+            .sortedWith(compareBy<Locale>({ it.language != "en" }, { it.country }))
+            .firstOrNull() ?: deviceLocale
     }
 
     // Anbieter und letzter erfolgreicher Abruf stehen dauerhaft in der Fußzeile.
@@ -214,11 +254,9 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
                     position: Int,
                     id: Long
                 ) {
-                    currencyInputViewModel.setSpinner1(
-                        (parent?.adapter as SpinnerAdapter).getItem(
-                            position
-                        )
-                    )
+                    val selectedRate = (parent?.adapter as SpinnerAdapter).getItem(position)
+                    currencyInputViewModel.setSpinner1(selectedRate)
+                    updateDefaultCurrencyInput(binding.input1, selectedRate)
                 }
             }
 
@@ -232,11 +270,9 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
                     position: Int,
                     id: Long
                 ) {
-                    currencyInputViewModel.setSpinner2(
-                        (parent?.adapter as SpinnerAdapter).getItem(
-                            position
-                        )
-                    )
+                    val selectedRate = (parent?.adapter as SpinnerAdapter).getItem(position)
+                    currencyInputViewModel.setSpinner2(selectedRate)
+                    updateDefaultCurrencyInput(binding.input2, selectedRate)
                 }
             }
 
