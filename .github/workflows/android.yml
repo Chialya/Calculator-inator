@@ -44,19 +44,18 @@ jobs:
       - name: Modus bestimmen
         id: mode
         shell: bash
+        # Commit-Text über env statt direkt ins Skript, damit er nicht als Code ausgeführt werden kann.
+        env:
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
           set -euo pipefail
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             MODE="${{ inputs.mode }}"
           elif [ "${{ github.event_name }}" = "push" ]; then
-            MSG=$(cat <<'EOF'
-          ${{ github.event.head_commit.message }}
-          EOF
-          )
             # ^...$ verankert pro Zeile (grep arbeitet zeilenweise) - es zaehlt
             # nur eine Zeile, die GENAU (abgesehen von Leerraum) "Build-Mode: debug"
             # lautet, niemals ein Teiltreffer irgendwo im Fliesstext.
-            if printf '%s\n' "$MSG" | grep -Eqi '^[[:space:]]*Build-Mode:[[:space:]]*debug[[:space:]]*$'; then
+            if printf '%s\n' "$COMMIT_MSG" | grep -Eqi '^[[:space:]]*Build-Mode:[[:space:]]*debug[[:space:]]*$'; then
               MODE="debug"
             else
               MODE="none"

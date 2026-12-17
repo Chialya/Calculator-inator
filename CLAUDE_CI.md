@@ -13,6 +13,7 @@
 - Release: lädt Frankfurter-Kurse nach `app/src/release/assets/initial_exchange_rates.json`, dann `assembleRelease testDebugUnitTest lintRelease` → `release-apk` → Job `publish-release`.
 - R8: `app/proguard-rules.pro` enthält nur `-dontwarn lombok.Generated` (EvalEx, Lombok nur `provided`). Lombok nie in die APK.
 - SDK-Cache via `actions/cache@v4` (Plattformen, Build-Tools, Platform-Tools, Lizenzen). Schlüssel bei SDK-Änderungen erhöhen.
+- Gradle: Abhängigkeiten + Build-Cache über `setup-java` (`cache: gradle`); `org.gradle.caching=true`, `org.gradle.parallel=true`.
 
 ## Fehlerlogs lesen
 - Bei Fehlschlag: letzte 200 Zeilen von `build.log` → `ci-last-error.log` auf Branch `ci-logs` (vor Branchwechsel `git reset --hard` + `git clean -fd`).
