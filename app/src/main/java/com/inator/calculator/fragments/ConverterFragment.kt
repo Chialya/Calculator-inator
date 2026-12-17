@@ -62,13 +62,12 @@ class ConverterFragment : Fragment(R.layout.fragment_converter) {
             }
         }
 
-        listOf(binding.editText1, binding.editText2).forEach { editText ->
-            editText.setTextColor(white)
-            (editText.parent as? TextInputLayout)?.apply {
-                setBoxStrokeColorStateList(chipStroke)
-                val radius = 16f * resources.displayMetrics.density
-                setBoxCornerRadii(radius, radius, radius, radius)
-            }
+        binding.editText1.setTextColor(white)
+        binding.editText2.setTextColor(white)
+        val radius = 16f * resources.displayMetrics.density
+        listOf(binding.textInputLayout1, binding.textInputLayout2).forEach { field ->
+            field.setBoxStrokeColorStateList(chipStroke)
+            field.setBoxCornerRadii(radius, radius, radius, radius)
         }
     }
 
