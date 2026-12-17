@@ -49,9 +49,9 @@
     <!-- Angle - Base: Degrees -->
     <string-array name="angle_rates">
         <item>1</item>
-        <item>π/180</item>
+        <item>0.017453292519943295</item>
         <item>200/180</item>
-        <item>1000π/180</item>
+        <item>17.453292519943295</item>
         <item>60</item>
         <item>3600</item>
     </string-array>

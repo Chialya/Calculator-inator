@@ -17,6 +17,6 @@
     <color name="color_background">#FFFFFFFF</color>
     <color name="color_background_variant">#DDDDDD</color>
     <color name="text_color">#000000</color>
-    <color name="rate_info_error">#BA1B1B</color>
-    <color name="rate_info_normal">#44474F</color>
+    <color name="rate_info_error">#FF6B6B</color>
+    <color name="rate_info_normal">#81C784</color>
 </resources>
