@@ -23,6 +23,14 @@ private fun String.replaceScientific(): String = replace(scientificRegex) { matc
     "*10^($exponent)"
 }
 
+private val sqrtOperandRegex = Regex("√([0-9]+(?:\\.[0-9]+)?|PI|e)")
+
+/** "√49+1" -> "SQRT(49)+1": die Wurzel gilt nur für die direkt folgende Zahl. */
+private fun String.replaceSquareRoots(): String =
+    replace("√(", "SQRT(")
+        .replace(sqrtOperandRegex) { "SQRT(${it.groupValues[1]})" }
+        .replace("√", "SQRT(")
+
 fun String.toExpression(isRadiansMode: Boolean = true): String {
     return replaceScientific()
         .replace('×', '*')
@@ -36,7 +44,7 @@ fun String.toExpression(isRadiansMode: Boolean = true): String {
         .replace("tan(", if (isRadiansMode) "TANR(" else "TAN(")
         .replace("ln", "LOG")
         .replace("log", "LOG10")
-        .replace("√", "SQRT(")
+        .replaceSquareRoots()
         .replace("e", "E")
         .maybeAppendClosedBrackets()
         .replaceFactorials()

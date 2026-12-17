@@ -1,5 +1,6 @@
 ﻿package com.inator.calculator.fragments
 
+import androidx.core.widget.doAfterTextChanged
 import com.inator.calculator.util.toSpanned
 import com.inator.calculator.util.displayPrecision
 import com.inator.calculator.util.NumberDisplay
@@ -187,14 +188,16 @@ class CalculatorFragment : Fragment() {
                 ?: it.answer
         }
         calcViewModel.inputLiveData.observe(viewLifecycleOwner) {
+            updatingFromViewModel = true
             input.setText(withOverline(it))
+            updatingFromViewModel = false
             calcViewModel.calculateOutput()
         }
         calcViewModel.outputLiveData.observe(viewLifecycleOwner) {
             output.text = withOverline(it)
         }
         calcViewModel.cursorLiveData.observe(viewLifecycleOwner) {
-            input.setSelection(it)
+            input.setSelection(it.coerceIn(0, input.length()))
         }
 
         calcViewModel.isInverseLiveData.observe(viewLifecycleOwner) {
@@ -389,6 +392,13 @@ class CalculatorFragment : Fragment() {
             copyToClipboard(exact)
             true
         }
+        // Direkte Änderungen im Feld (Einfügen, Verlauf) ins ViewModel übernehmen,
+        // sonst zeigt dessen Cursor ins Leere (Absturz beim nächsten Tastendruck).
+        input.doAfterTextChanged { text ->
+            if (!updatingFromViewModel) {
+                calcViewModel.syncFromEditor(text?.toString().orEmpty(), input.selectionEnd)
+            }
+        }
         LineFitter.attach(input, fixedHeight = true)
         LineFitter.attach(output, fixedHeight = true)
 
@@ -508,6 +518,8 @@ class CalculatorFragment : Fragment() {
             binding.inverseButton.setTextColor(advancedText)
         }
     }
+
+    private var updatingFromViewModel = false
 
     private fun withOverline(text: String): CharSequence =
         calcViewModel.overlineFor(text)?.let { DisplayNumber(text, it).toSpanned() } ?: text

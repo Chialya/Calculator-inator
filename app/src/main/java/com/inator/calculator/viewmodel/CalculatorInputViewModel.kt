@@ -85,8 +85,35 @@ class CalculatorInputViewModel(application: Application) : AndroidViewModel(appl
     }
 
     fun setCursor(position: Int) {
-        cursorMutableLiveData.value = position
+        cursorMutableLiveData.value = position.coerceIn(0, (inputLiveData.value ?: "").length)
     }
+
+    /** Cursor immer innerhalb des aktuellen Ausdrucks halten (z. B. nach Einfügen). */
+    private fun safeCursor(): Int =
+        (cursorLiveData.value ?: 0).coerceIn(0, (inputLiveData.value ?: "").length)
+
+    /**
+     * Übernimmt Text, der direkt im Eingabefeld geändert wurde (Einfügen, Verlauf),
+     * damit ViewModel und Anzeige nicht auseinanderlaufen.
+     */
+    fun syncFromEditor(text: String, cursor: Int) {
+        val normalized = normalizePasted(text)
+        if (normalized != inputLiveData.value) {
+            isDecimal = false
+            inputMutableLiveData.value = normalized
+        }
+        cursorMutableLiveData.value =
+            (cursor + normalized.length - text.length).coerceIn(0, normalized.length)
+    }
+
+    private fun normalizePasted(text: String): String =
+        text.filterNot { it.isWhitespace() }
+            .replace('*', '×')
+            .replace('/', '÷')
+            .replace(':', '÷')
+            .replace(',', '.')
+            .replace('−', '-')
+            .replace("sqrt", "√")
 
     fun numClicked(num: Char) {
         insert(num.toString())
@@ -124,12 +151,12 @@ class CalculatorInputViewModel(application: Application) : AndroidViewModel(appl
     }
 
     fun backspaceClicked(expression: String, selectionStart: Int) {
-        val oldExpression = inputMutableLiveData.value
-        if (oldExpression!!.replace(expression, "") == ".") {
+        val oldExpression = inputMutableLiveData.value.orEmpty()
+        if (oldExpression.replace(expression, "") == ".") {
             isDecimal = false
         }
         inputMutableLiveData.value = expression
-        cursorMutableLiveData.value = selectionStart
+        cursorMutableLiveData.value = selectionStart.coerceIn(0, expression.length)
     }
 
     fun inverseClicked() {
@@ -192,18 +219,19 @@ class CalculatorInputViewModel(application: Application) : AndroidViewModel(appl
         if (!input.isDigitsOnly() && input != ".") {
             isDecimal = false
         }
+        cursorMutableLiveData.value = safeCursor()
         if (cursorLiveData.value == 0) {
             if (!(input == "×" || input == "÷" || input == "^2" || input == "!" || input == "%" || input == "^" || input == ")")) {
                 if (expression.isEmpty()) {
                     inputMutableLiveData.value = input
-                    cursorMutableLiveData.value = cursorLiveData.value!! + input.length
+                    cursorMutableLiveData.value = input.length
                 } else {
                     add(input)
                 }
             }
         } else {
             //We have to validate user input
-            val cursorPosition = cursorLiveData.value!!
+            val cursorPosition = safeCursor()
 
             val lastChar = expression[cursorPosition - 1]
             if (input.isDigitsOnly()) {
@@ -233,8 +261,8 @@ class CalculatorInputViewModel(application: Application) : AndroidViewModel(appl
     }
 
     private fun add(input: String) {
-        val expression = inputLiveData.value!!
-        val cursorPosition = cursorLiveData.value!!
+        val expression = inputLiveData.value.orEmpty()
+        val cursorPosition = safeCursor()
         if (cursorPosition == expression.length) {
             inputMutableLiveData.value =
                 expression.substring(0, cursorPosition) + input
@@ -244,12 +272,13 @@ class CalculatorInputViewModel(application: Application) : AndroidViewModel(appl
                     cursorPosition
                 )
         }
-        cursorMutableLiveData.value = cursorLiveData.value?.plus(input.length)
+        cursorMutableLiveData.value = cursorPosition + input.length
     }
 
     private fun replace(input: String) {
-        val expression = inputMutableLiveData.value!!
-        val cursorPosition = cursorMutableLiveData.value!!
+        val expression = inputMutableLiveData.value.orEmpty()
+        val cursorPosition = safeCursor()
+        if (cursorPosition == 0) return add(input)
         if (cursorPosition == expression.length) {
             inputMutableLiveData.value =
                 expression.substring(0, cursorPosition - 1) + input

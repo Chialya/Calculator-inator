@@ -70,4 +70,10 @@ class ExtensionsTest {
         assertEquals("1.23*10^(-4)", "1.23×10⁻⁴".toExpression())
         assertEquals("2*10^(12)*3", "2×10¹²×3".toExpression())
     }
+
+    @Test
+    fun squareRootAppliesOnlyToFollowingNumber() {
+        assertEquals("SQRT(49)+1", "√49+1".toExpression())
+        assertEquals("(2^5+SQRT(49)+LOG(E))/(FACT(3)+1)", "(2^5+√49+ln(e))÷(3!+1)".toExpression())
+    }
 }
