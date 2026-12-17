@@ -1,7 +1,6 @@
 package com.inator.calculator.activities
 
 import android.content.Intent
-import android.content.res.Configuration
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.os.Bundle
@@ -43,22 +42,24 @@ class MainActivity : AppCompatActivity() {
         if (::binding.isInitialized) {
             val legacy = PreferenceManager.getDefaultSharedPreferences(this)
                 .getString("calculator_design", "material3") == "legacy"
-            val isDarkMode = (resources.configuration.uiMode and
-                Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-            updateCalculatorTabAppearance(legacy, isDarkMode)
+            updateCalculatorTabAppearance(legacy)
         }
     }
 
-    fun updateCalculatorTabAppearance(legacy: Boolean, isDarkMode: Boolean) {
-        val tint = if (legacy && isDarkMode) {
+    fun updateCalculatorTabAppearance(legacy: Boolean) {
+        val legacyWhite = Color.parseColor("#fefefe")
+        val tint = if (legacy) {
             ColorStateList(
                 arrayOf(intArrayOf(android.R.attr.state_selected), intArrayOf()),
-                intArrayOf(Color.parseColor("#acc7ff"), Color.WHITE)
+                intArrayOf(Color.parseColor("#acc7ff"), legacyWhite)
             )
         } else {
             null
         }
         binding.tabLayout.setTabIconTint(tint)
+        binding.tabLayout.setBackgroundColor(
+            if (legacy) Color.parseColor("#1b1b1e") else Color.TRANSPARENT
+        )
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
