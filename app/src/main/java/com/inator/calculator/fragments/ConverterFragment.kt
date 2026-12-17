@@ -1,12 +1,14 @@
 package com.inator.calculator.fragments
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
+import android.view.inputmethod.InputMethodManager
 import android.widget.AdapterView
 import android.widget.AdapterView.OnItemSelectedListener
 import android.widget.ArrayAdapter
@@ -140,6 +142,14 @@ class ConverterFragment : Fragment(R.layout.fragment_converter) {
                 }
             }
         }
+        // Freier Hintergrund löst den Fokus und schließt die Tastatur – wie beim Währungsrechner.
+        binding.root.setOnClickListener {
+            binding.editText1.clearFocus()
+            binding.editText2.clearFocus()
+            (requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager)
+                ?.hideSoftInputFromWindow(binding.root.windowToken, 0)
+        }
+
         binding.editText1.addTextChangedListener(textWatcher1)
         binding.editText2.addTextChangedListener(textWatcher2)
         binding.unit1.onItemSelectedListener = object : OnItemSelectedListener {
