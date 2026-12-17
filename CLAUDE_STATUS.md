@@ -1,6 +1,6 @@
 # Calculator-inator – Arbeitsstatus
 
-Stand: 17.12.2026 (Fokusverlust bei Hintergrund-Tipp auf Maßeinheiten-Seite ergänzt)
+Stand: 17.12.2026 (gemeinsame Feldgestaltung und Umrechner-Abstände angeglichen)
 Branch: main
 
 ## Abgeschlossen
@@ -50,7 +50,7 @@ Branch: main
 - Maßeinheiten-Seite: Tippen auf eine freie Hintergrundfläche entfernt den Fokus aus beiden Eingabefeldern und schließt die Bildschirmtastatur – analog zum Währungsrechner. Umsetzung in `ConverterFragment`; keine Änderung an Eingabe- oder Umrechnungslogik.
 
 ## Nächster Schritt
-- Build #287 scheiterte beim Ressourcen-Linking: `layout-land/fragment_converter.xml` referenzierte nicht vorhandene IDs `textInputLayout3/4`, obwohl die Felder `textInputLayout1/2` heißen. Die Constraints wurden auf die tatsächlich vorhandenen IDs korrigiert. Build #290 prüft die Korrektur zusammen mit dem Querformat-Crash-Fix.
+- Build #292: Debug-CI erfolgreich. Der Hintergrund-Tipp auf der Maßeinheiten-Seite entfernt den Fokus und schließt die Tastatur. Die folgenden gemeinsamen Feld-/Abstandskorrekturen werden im nächsten Debug-Lauf geprüft.
 - Beim nächsten F-Droid-Lauf prüfen, dass der Build-Tools-Cache wiederhergestellt wird (Cache-Hit).
 - Beim nächsten Calculator-Build prüfen, dass der Android-SDK-Cache wiederhergestellt wird (Cache-Hit).
 - Den offenen Release-Pfad separat weiterprüfen.
@@ -84,3 +84,11 @@ Branch: main
 ## Änderung (17.12.2026 – Tastenfeld)
 - Hochformat-Trennlinie in beiden Layoutvarianten von 56 % auf 56,65 % gesetzt, um das untere Tastenfeld an die im Entwickler-Screenshot gemessenen ca. 544 px anzunähern.
 - Ziffern- und Operator-Schriftgrößen nicht verändert; `DefaultButton` verwendet weiterhin `@dimen/font_size` = 24sp.
+
+
+## Korrektur (17.12.2026 – gemeinsame Eingabefelder und Maßeinheiten-Abstände)
+- Alle Währungs- und Maßeinheiten-Eingabefelder verwenden denselben Material-3-TextInputLayout-Stil.
+- Die Ecken greifen den Material-3-Token `shapeAppearanceCornerSmall` auf (8 dp, wie bei den Assist-Chips); keine manuell gesetzten Kotlin-Radien und keine festen Material-3-Farben.
+- Der Fokusrahmen ist mit 3 dp deutlich stärker als der normale 1-dp-Rahmen. Die Fokusfarbe bleibt weiterhin die jeweilige Theme-/Dynamic-Color-Farbe.
+- Die beiden Maßeinheiten-Auswahlfelder verwenden jetzt denselben Material-Spinner-Stil wie die Währungsseite. Damit stimmen ihre Beschriftungs-/Auswahlhöhen und die Abstände zu den Eingabefeldern in Hoch- und Querformat überein.
+- Die bestehende Legacy-Rundung von 16 dp und die Legacy-Farbgebung bleiben erhalten.

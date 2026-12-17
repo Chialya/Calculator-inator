@@ -49,4 +49,9 @@
         <item name="chipIconTint">@color/chip_icon_tint</item>
 
     </style>
+    <!-- Gemeinsames Material-3-Feld: gleiche 8-dp-Ecken wie Assist-Chips und klarer Fokusrahmen. -->
+    <style name="Widget.Calculator.TextInputLayout.OutlinedBox" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="shapeAppearance">?attr/shapeAppearanceCornerSmall</item>
+        <item name="boxStrokeWidthFocused">3dp</item>
+    </style>
 </resources>
