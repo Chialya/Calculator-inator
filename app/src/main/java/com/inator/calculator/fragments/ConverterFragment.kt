@@ -66,7 +66,7 @@ class ConverterFragment : Fragment(R.layout.fragment_converter) {
             editText.setTextColor(white)
             (editText.parent as? TextInputLayout)?.apply {
                 setBoxStrokeColorStateList(chipStroke)
-                val radius = 8f * resources.displayMetrics.density
+                val radius = 16f * resources.displayMetrics.density
                 setBoxCornerRadii(radius, radius, radius, radius)
             }
         }

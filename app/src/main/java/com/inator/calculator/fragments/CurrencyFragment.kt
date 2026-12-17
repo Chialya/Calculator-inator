@@ -123,7 +123,7 @@ class CurrencyFragment : Fragment(R.layout.fragment_currency) {
         binding.input2.setTextColor(white)
         listOf(binding.textInputLayout2, binding.textInputLayout).forEach { field ->
             field.setBoxStrokeColorStateList(ColorStateList.valueOf(blue))
-            val radius = 8f * resources.displayMetrics.density
+            val radius = 16f * resources.displayMetrics.density
             field.setBoxCornerRadii(radius, radius, radius, radius)
         }
         binding.refreshButton.setTextColor(blue)
