@@ -35,23 +35,14 @@ Branch: main
 - ProGuard-Korrektur `-dontwarn lombok.Generated` ist im Commit `bafec315` enthalten. Build #230 bestätigt den Debug-Build mit dieser Regel; der Release-R8-Pfad muss noch durch einen manuellen Release-Test geprüft werden.
 
 ## Aktuell
-- Rechner-Design-Auswahl „Material 3“/„Legacy“ ergänzt. Einstellung wirkt nur auf die Rechner-Seite. Legacy-Farben und Hochformat-Tastenanordnung orientieren sich am Original-Screenshot 03.png; Querformat-Anordnung bleibt bestehen. Debug-Build #247 erfolgreich; Geräteprüfung durch den Nutzer ausstehend.
-- Manrope-Schriftgewichte: normal 500, Medium 600, Bold 700. Nutzerprüfung von Build #235 zeigte keine sichtbare Änderung. Ursache: Android 12+ verwendet `values-v31/themes.xml` bzw. `values-night-v31/themes.xml`, die weiterhin direkt `@font/manrope` referenzierten. Beide v31-Themes wurden auf `@font/manrope_family` umgestellt; damit greift die Gewichtungszuordnung auch auf Android 17. Neuer Debug-Build ausstehend.
-- Android-SDK-Cache in der Debug-/Release-CI ergänzt: nur die benötigte API-37-Preview-Plattform und Build-Tools 36.0.0 sowie Platform-Tools/Lizenzen werden gezielt verwaltet; SDK-Installation nur bei Cache-Miss. Cache-Pfade sind auf die benötigten SDK-Pakete begrenzt. Build #230 hat den Cache-Miss-Pfad erfolgreich ausgeführt und den Cache gespeichert.
-- Gradle-Cache war bereits aktiv und bleibt bestehen.
-- F-Droid-Workflow cached Android Build-Tools 36.0.0; Platform-Tools werden vom Setup-Action bereitgestellt. Build 34 scheiterte nach erfolgreicher fdroidserver-Installation, weil `aapt` nicht im PATH lag; der Pfad wird jetzt explizit ergänzt. Build 36/37 zeigten zusätzlich, dass `setup-android` ohne explizite Paketliste das veraltete SDK-Paket `tools` anfordert. Korrektur: nur `platform-tools` explizit anfordern. Build 38 erfolgreich: SDK-Setup, Build-Tools-Cache, fdroidserver-Installation, APK-Prüfung, Indexerstellung und Veröffentlichung auf `gh-pages` abgeschlossen.
-- F-Droid-APK-Analysecache (`fdroid/tmp`) war bereits vorhanden und bleibt bestehen. Build-Tools-Cache wurde in Build 38 erfolgreich angelegt. fdroidserver selbst wird auf frischen GitHub-Runnern weiterhin installiert; persistente Runner/Container würden dafür unverhältnismäßig mehr Wartung bedeuten.
-- Plattformbasis: minSdk 36 (Android 16), targetSdk 37 (Android 17).
-- JDK 21 für Gradle/CI und Robolectric; Java-Quell-/Bytecodeziel bleibt 17.
-- CrashLogHandler schreibt nur noch über MediaStore.Downloads.
-- Manrope wird als lokale variable TTF geladen; Google-Play-Services-Fontanbieter und Font-Zertifikate sind entfernt.
-- SIL-OFL-1.1-Lizenz liegt im Repository und wird zusätzlich aus `app/src/main/assets/licenses/` in der APK ausgeliefert.
-- Direkte Laufzeitabhängigkeiten wurden auf FOSS-Lizenzen geprüft; keine proprietäre Bibliothek in den Gradle-Laufzeitabhängigkeiten gefunden.
-- JUnit 4.13.2 (EPL-1.0) ist ausschließlich testImplementation und nicht Teil der Laufzeit.
-- Länderflaggen und App-Vektorgrafiken stammen aus dem GPL-3.0-lizenzierten Upstream-Projekt; kein separates Flaggenpaket eingebunden.
-- Transitive Laufzeitabhängigkeiten aus Build #212 geprüft: AndroidX/Material, Kotlin/Coroutines, Room/SQLite, Retrofit/OkHttp/Okio, Gson, EvalEx sowie Annotation-Hilfsbibliotheken; alle ermittelten Artefakte unter Apache-2.0. Keine GMS-/Play-Services-, Firebase-, Werbe- oder Analytics-Abhängigkeiten im Laufzeitbaum.
-- Release-Pfad: Build #218/#219 bestätigen die Workflow-Korrektur. Build #220 scheiterte bei R8 an der optionalen EvalEx-Metadatenklasse `lombok.Generated`; es wurde keine APK erstellt und nichts veröffentlicht. Die gezielte ProGuard-Korrektur ist committed und Build #230 bestätigt den Debug-Build. R8 im Release muss noch manuell validiert werden.
-
+- Rechner-Design-Auswahl Material 3/Legacy überarbeitet: Material 3 behält Light-/Dark-Modus; im Legacy-Design wird die Theme-Auswahl ausgeblendet und die Rechnerseite nutzt immer die dunkle Legacy-Palette. Die App-weite Theme-Einstellung bleibt für Material 3 und die übrigen Seiten erhalten.
+- Legacy-Farben: Ergebnisanzeige und Hintergrund der drei oberen Symbole `#1b1b1e`; Ziffernblock `#44474f`; Ziffern, Ergebnis und nicht ausgewählte obere Symbole `#fefefe`; ausgewähltes Symbol, Rechenzeichen und History-Griff `#acc7ff`; erweiterte Tasten `#acc7ff` mit Text `#17427f`.
+- Erweiterter Tastenblock in Material 3 und Legacy eckig. Ursprüngliche Blockhöhe wiederhergestellt und der Block um 3 Prozentpunkte nach oben verschoben; untere Ziffernfläche beginnt weiterhin bei 59 %.
+- Beim Zurückkehren aus den Einstellungen werden Rechnerfarben, Tab-Symbolfarben und Tab-Hintergrund anhand der aktuellen Designauswahl neu angewendet. Debug-Build nach diesen Korrekturen ausstehend.
+- Manrope-Schriftgewichte: normal 500, Medium 600, Bold 700. Android 12+ (values-v31) verwendet jetzt ebenfalls `@font/manrope_family`; Nutzerprüfung des resultierenden Builds ausstehend.
+- Android-SDK-Cache in der Debug-/Release-CI: API-37-Preview-Plattform und Build-Tools 36.0.0 werden gezielt gecacht und nur bei Cache-Miss installiert. Build #230 bestätigte den Cache-Miss-Pfad.
+- Gradle-Cache bleibt aktiv.
+- F-Droid-Workflow cached Android Build-Tools 36.0.0 und ergänzt `aapt` im PATH; Build-Tools-Cache und F-Droid-Indexierung waren in Build #38 erfolgreich.
 ## Nächster Schritt
 - Beim nächsten F-Droid-Lauf prüfen, dass der Build-Tools-Cache wiederhergestellt wird (Cache-Hit).
 - Beim nächsten Calculator-Build prüfen, dass der Android-SDK-Cache wiederhergestellt wird (Cache-Hit).
