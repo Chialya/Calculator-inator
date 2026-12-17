@@ -51,6 +51,7 @@ Branch: main
 - Maßeinheiten: Beide Felder starten mit `0.0`.
 - Währung: Beide Felder starten mit `0,00` oder `0.00`, abhängig von der zur ausgewählten Währung gehörenden Länder-Locale. Beim Wechsel der Währung wird ein noch unveränderter Nullwert entsprechend angepasst.
 - Querformat: In `layout-sw400dp-land/fragment_calculator.xml` fehlte die ID des sichtbaren History-Griffs. ID ergänzt; der Kotlin-Zugriff ist zusätzlich null-sicher.
+- Build #295 deckte einen doppelten `android:text`-Eintrag im Hochformat-Umrechner auf. Der vorhandene Nullwert wurde direkt auf `0.0` umgestellt; der doppelte XML-Eintrag ist entfernt.
 
 ## Nächster Schritt
 - Build #292: Debug-CI erfolgreich. Der Hintergrund-Tipp auf der Maßeinheiten-Seite entfernt den Fokus und schließt die Tastatur. Die folgenden gemeinsamen Feld-/Abstandskorrekturen werden im nächsten Debug-Lauf geprüft.

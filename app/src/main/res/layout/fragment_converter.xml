@@ -146,13 +146,12 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/editText1"
-                    android:text="@string/zero_decimal"
                     style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="end"
                     android:inputType="numberDecimal|numberSigned"
-                    android:text="@string/zero"
+                    android:text="@string/zero_decimal"
                     android:textSize="36sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
