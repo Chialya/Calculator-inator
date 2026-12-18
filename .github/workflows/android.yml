@@ -1,8 +1,10 @@
 name: Android CI
 
+# Nur manuell startbar. Commits auf main lösen diesen Workflow NICHT direkt aus,
+# damit run_number (= versionCode / "Build ##") nur bei echten Builds steigt.
+# Die Commit-Zeile für Debug-Builds wertet commit-check.yml aus und startet
+# diesen Workflow dann per workflow_dispatch (mode=debug).
 on:
-  push:
-    branches: [ main ]
   workflow_dispatch:
     inputs:
       mode:
@@ -18,24 +20,8 @@ permissions:
 
 jobs:
   # Einzige Stelle, an der entschieden wird, OB und WAS in diesem Lauf gebaut wird.
-  #
-  # Push (git push / Datei-Upload im Web):
-  #   - Nur ein Debug-Build ist darüber auslösbar, und auch das nur, wenn die
-  #     Commit-Nachricht eine EIGENE, EXAKTE Zeile "Build-Mode: debug" enthält
-  #     (Groß-/Kleinschreibung egal, Leerzeichen drumherum egal). Die Zeile muss
-  #     für sich allein stehen - kommt der Text nur irgendwo in einem Satz vor
-  #     (z. B. in einer Erklärung dieses Mechanismus), zählt das NICHT als Treffer.
-  #     Damit kann z. B. ein Commit, der diesen Workflow selbst beschreibt, sich
-  #     nicht versehentlich selbst auslösen.
-  #   - Release ist über einen Push NIE auslösbar, auch nicht mit irgendeiner
-  #     Commit-Marke. Das verhindert kategorisch ein versehentliches Release.
-  #   - Ohne diese exakte Zeile: mode=none, der build-Job läuft gar nicht erst an
-  #     (kein Checkout, kein Gradle, keine APK) - egal was/wie viele Dateien
-  #     geändert wurden.
-  #
-  # Manueller Lauf ("Run workflow"):
-  #   - mode = Auswahl im Dropdown (debug oder release). Das ist der EINZIGE Weg,
-  #     einen Release-Build + Veröffentlichung anzustoßen.
+  # mode = Auswahl im Dropdown (debug oder release). Läufe kommen entweder von
+  # "Run workflow" oder von commit-check.yml (dann immer mode=debug, nie release).
   determine-mode:
     runs-on: ubuntu-latest
     outputs:
@@ -44,22 +30,10 @@ jobs:
       - name: Modus bestimmen
         id: mode
         shell: bash
-        # Commit-Text über env statt direkt ins Skript, damit er nicht als Code ausgeführt werden kann.
-        env:
-          COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
           set -euo pipefail
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             MODE="${{ inputs.mode }}"
-          elif [ "${{ github.event_name }}" = "push" ]; then
-            # ^...$ verankert pro Zeile (grep arbeitet zeilenweise) - es zaehlt
-            # nur eine Zeile, die GENAU (abgesehen von Leerraum) "Build-Mode: debug"
-            # lautet, niemals ein Teiltreffer irgendwo im Fliesstext.
-            if printf '%s\n' "$COMMIT_MSG" | grep -Eqi '^[[:space:]]*Build-Mode:[[:space:]]*debug[[:space:]]*$'; then
-              MODE="debug"
-            else
-              MODE="none"
-            fi
           else
             MODE="none"
           fi
@@ -218,7 +192,7 @@ jobs:
         } >> "$GITHUB_STEP_SUMMARY"
 
     # Committet den Fehlerausschnitt auf den eigenen Branch "ci-logs".
-    # Dieser Branch ist NICHT in "on: push" eingetragen, löst also keinen neuen Lauf aus.
+    # Dieser Workflow hat keinen push-Trigger; commit-check.yml reagiert nur auf main.
     # Der Inhalt ist als rohe Datei ohne GitHub-Login lesbar, z. B. über
     # https://raw.githubusercontent.com/<owner>/<repo>/ci-logs/ci-last-error.log
     #
@@ -268,7 +242,7 @@ jobs:
 
   # Läuft nur bei mode=release - und das ist ausschliesslich über einen manuellen
   # "Run workflow"-Lauf mit Dropdown-Auswahl "release" erreichbar, niemals über
-  # einen Push. Veröffentlicht die signierte Release-APK aus dem build-Job als
+  # einen Commit. Veröffentlicht die signierte Release-APK aus dem build-Job als
   # GitHub-Release in diesem Repository UND im Repository FDroid-Repository und
   # stößt dort per repository_dispatch die Aktualisierung des F-Droid-Index an.
   publish-release:

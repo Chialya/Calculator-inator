@@ -6,9 +6,8 @@
 - Secrets: `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, `DSK_SIGNING`, `FDROID_REPO_TOKEN`. Nie auslesen/ausgeben.
 
 ## Workflow `.github/workflows/android.yml`
-- Job `determine-mode` → `none` | `debug` | `release`:
-  - push: `debug` nur bei exakter eigener Zeile (grep `^\s*Build-Mode:\s*debug\s*$`), sonst `none` (kein Build).
-  - workflow_dispatch: Dropdown `debug`/`release`. Release nie per push.
+- Nur `workflow_dispatch` (kein push-Trigger), damit `run_number` = versionCode nur bei echten Builds steigt. Job `determine-mode`: Dropdown `debug`/`release`.
+- Push auf main → separater Workflow `commit-check.yml` (eigene Laufnummer, baut nichts). Bei exakter eigener Zeile (grep `^\s*Build-Mode:\s*debug\s*$`) startet er `android.yml` per Dispatch mit `mode=debug`. Release nie per Commit.
 - Debug: `assembleDebug` + Tests + Lint → Artifact `debug-apk`.
 - Release: lädt Frankfurter-Kurse nach `app/src/release/assets/initial_exchange_rates.json`, dann `assembleRelease testDebugUnitTest lintRelease` → `release-apk` → Job `publish-release`.
 - R8 (`app/proguard-rules.pro`): `-dontwarn lombok.Generated`; EvalEx komplett keep (liest Annotationen per Reflection, sonst Crash beim Rechnen im Release); Felder der Gson-Modelle keep. Lombok nie in die APK.
