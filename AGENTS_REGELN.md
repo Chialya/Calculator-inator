@@ -12,7 +12,7 @@
 ## Plattform
 - minSdk 36 (Android 16), compile/targetSdk 37. Keine Kompatibilitätsschichten/Desugaring für ältere Versionen; Altlasten entfernen.
 
-## CI (Details `CLAUDE_CI.md`)
+## CI (Details `AGENTS_CI.md`)
 - Normaler Push baut nichts. Debug-Build nur per eigener Commit-Zeile `Build-Mode: debug`, und nur wenn er die Änderung sinnvoll prüft. Doku-Änderungen: nie bauen.
 - Diese Marke in erklärendem Text **nie als eigene Zeile** schreiben (löste am 15.12.2026 ungewollt einen Release aus).
 - Release nur per manuellem „Run workflow“ (Dropdown „release“) durch den Nutzer, nur nach ausdrücklicher Freigabe.
