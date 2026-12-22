@@ -10,6 +10,7 @@ Technisch modernisieren (Kotlin, Android 16/17), funktional/optisch nah am Origi
 - Tests: EvalEx-Regression, Room-DAO (Robolectric), Offline-Kurscache, Winkel-Umrechnung.
 - Design Material 3 / Legacy app-weit (Spezifikation `AGENTS_WISSEN.md`), lange Zahlen, Einfüge-Fix: Debug auf Gerät getestet.
 - Screenshots/Beschreibung in `fastlane/metadata/android/` (Quelle für README und F-Droid; F-Droid-Repo übernimmt sie beim Release aus `main`).
+- README: Deutsch (`README.md`) als Standard, Englisch (`README.en.md`), App-Logo vor dem Titel, keine CI-Plakette. App-Oberfläche hat kein Deutsch (Hinweis in `README.md`).
 
 ## Offen
 - Seite 1: Legacy-Design nicht verändern.
