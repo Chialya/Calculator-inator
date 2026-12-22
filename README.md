@@ -17,9 +17,15 @@ Freier Taschenrechner mit Einheiten- und Währungsumrechner für Android 16+ –
 - **Währungsrechner:** Kurse über die quelloffene [Frankfurter-API](https://www.frankfurter.dev/), Aktualisierung auf Wunsch, offline verfügbar
 - **Design:** klassisches *Legacy*-Aussehen oder *Material 3* mit dynamischen Farben (hell/dunkel)
 
-## Download
+## 📲 Download über F-Droid
 
-Über die [F-Droid-Quelle von Chialya](https://chialya.github.io/FDroid-Repository/fdroid/repo) oder von den [GitHub Releases](https://github.com/Chialya/Calculator-inator/releases).
+**Empfohlen:** die F-Droid-Quelle von Chialya einmal hinzufügen, dann kommen Updates automatisch. Dafür auf dem Handy antippen:
+
+<p align="center">
+  <a href="https://fdroid.link/#https://chialya.github.io/FDroid-Repository/fdroid/repo?fingerprint=94208AD4C8653C05A89AE233F1CE9675042BC4F81C7D17859355E0921C9487E4"><img src="https://img.shields.io/badge/F--Droid-Quelle_hinzuf%C3%BCgen-1976d2?style=for-the-badge&logo=fdroid&logoColor=white" height="48" alt="F-Droid-Quelle hinzufügen"></a>
+</p>
+
+Alternativ als APK von den [GitHub Releases](https://github.com/Chialya/Calculator-inator/releases).
 
 ## Screenshots
 

@@ -15,9 +15,15 @@ Free calculator, unit and currency converter for Android 16+ – a modernised fo
 - **Currency converter:** rates from the open-source [Frankfurter API](https://www.frankfurter.dev/), updated on demand, available offline
 - **Design:** classic *Legacy* look or *Material 3* with dynamic colours (light/dark)
 
-## Download
+## 📲 Get it via F-Droid
 
-Install via the [Chialya F-Droid repository](https://chialya.github.io/FDroid-Repository/fdroid/repo) or from [GitHub Releases](https://github.com/Chialya/Calculator-inator/releases).
+**Recommended:** add the Chialya F-Droid repository once and updates arrive automatically. Tap on your phone:
+
+<p align="center">
+  <a href="https://fdroid.link/#https://chialya.github.io/FDroid-Repository/fdroid/repo?fingerprint=94208AD4C8653C05A89AE233F1CE9675042BC4F81C7D17859355E0921C9487E4"><img src="https://img.shields.io/badge/F--Droid-Add_repository-1976d2?style=for-the-badge&logo=fdroid&logoColor=white" height="48" alt="Add the F-Droid repository"></a>
+</p>
+
+Alternatively, download the APK from [GitHub Releases](https://github.com/Chialya/Calculator-inator/releases).
 
 ## Screenshots
 
