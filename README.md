@@ -1,22 +1,25 @@
-# Calculator-inator
+<h1><img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="40" align="top" alt=""> Calculator-inator</h1>
 
-[![Latest Release](https://img.shields.io/github/v/release/Chialya/Calculator-inator.svg?logo=github)](https://github.com/Chialya/Calculator-inator/releases/latest)
-[![Android CI](https://github.com/Chialya/Calculator-inator/actions/workflows/android.yml/badge.svg)](https://github.com/Chialya/Calculator-inator/actions/workflows/android.yml)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+**🇬🇧 [English version](README.en.md)**
 
-Free calculator, unit and currency converter for Android 16+ – a modernised fork of [prathameshmm02/Calculator-inator](https://github.com/prathameshmm02/Calculator-inator). No ads, no tracking, no Google services.
+[![Neuester Release](https://img.shields.io/github/v/release/Chialya/Calculator-inator.svg?logo=github)](https://github.com/Chialya/Calculator-inator/releases/latest)
+[![Lizenz: GPL v3](https://img.shields.io/badge/Lizenz-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
-## Features
+Freier Taschenrechner mit Einheiten- und Währungsumrechner für Android 16+ – eine modernisierte Weiterentwicklung von [prathameshmm02/Calculator-inator](https://github.com/prathameshmm02/Calculator-inator). Keine Werbung, kein Tracking, keine Google-Dienste.
 
-- **Calculator:** basic & scientific mode (powers, roots, factorial, logarithms, trigonometry), live result, history with swipe-to-delete, home screen widget
-- **Readable long numbers:** repeating decimals with overline, scientific notation (× 10ⁿ), adjustable display precision
-- **Unit converter:** length, area, mass, speed, pressure, data, volume, time, temperature, angle
-- **Currency converter:** rates from the open-source [Frankfurter API](https://www.frankfurter.dev/), updated on demand, available offline
-- **Design:** classic *Legacy* look or *Material 3* with dynamic colours (light/dark)
+> Die App-Oberfläche ist derzeit nicht auf Deutsch verfügbar.
+
+## Funktionen
+
+- **Rechner:** einfacher und wissenschaftlicher Modus (Potenzen, Wurzeln, Fakultät, Logarithmen, Winkelfunktionen), Ergebnis schon während der Eingabe, Verlauf mit Löschen per Wischen, Startbildschirm-Widget
+- **Lange Zahlen gut lesbar:** Perioden mit Überstrich, wissenschaftliche Schreibweise (× 10ⁿ), einstellbare Anzeigegenauigkeit
+- **Einheitenumrechner:** Länge, Fläche, Masse, Geschwindigkeit, Druck, Daten, Volumen, Zeit, Temperatur, Winkel
+- **Währungsrechner:** Kurse über die quelloffene [Frankfurter-API](https://www.frankfurter.dev/), Aktualisierung auf Wunsch, offline verfügbar
+- **Design:** klassisches *Legacy*-Aussehen oder *Material 3* mit dynamischen Farben (hell/dunkel)
 
 ## Download
 
-Install via the [Chialya F-Droid repository](https://chialya.github.io/FDroid-Repository/fdroid/repo) or from [GitHub Releases](https://github.com/Chialya/Calculator-inator/releases).
+Über die [F-Droid-Quelle von Chialya](https://chialya.github.io/FDroid-Repository/fdroid/repo) oder von den [GitHub Releases](https://github.com/Chialya/Calculator-inator/releases).
 
 ## Screenshots
 
@@ -28,7 +31,7 @@ Install via the [Chialya F-Droid repository](https://chialya.github.io/FDroid-Re
     <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04.png" width=180>
 </p>
 
-**Material 3 – Light**
+**Material 3 – Hell**
 <p align="center">
     <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/05.png" width=180>
     <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/06.png" width=180>
@@ -36,19 +39,19 @@ Install via the [Chialya F-Droid repository](https://chialya.github.io/FDroid-Re
     <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/08.png" width=180>
 </p>
 
-**Material 3 – Dark**
+**Material 3 – Dunkel**
 <p align="center">
     <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/09.png" width=180>
     <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/10.png" width=180>
     <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/11.png" width=180>
 </p>
 
-**Settings**
+**Einstellungen**
 <p align="center">
     <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/12.png" width=180>
     <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/13.png" width=180>
 </p>
 
-## License
+## Lizenz
 
-GPL-3.0 – see [LICENSE](LICENSE). Font: Poppins (SIL Open Font License 1.1, see [licenses/](licenses/)).
+GPL-3.0 – siehe [LICENSE](LICENSE). Schriftart: Poppins (SIL Open Font License 1.1, siehe [licenses/](licenses/)).
